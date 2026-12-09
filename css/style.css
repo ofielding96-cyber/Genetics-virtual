@@ -242,3 +242,20 @@ body.reduce-motion .runner { left: calc(100% - 1.4em); }
 .compare-filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0.5rem 0; }
 .compare-table td, .compare-table th { vertical-align: top; font-size: 0.82rem; }
 .compare-table ul { margin: 0; padding-left: 1rem; }
+
+/* ── Genetic Expedition additions: sequence strips, base-pair builder, Punnett tables */
+.stage-stepper select { max-width: 100%; }
+.seq-strip { display: flex; flex-wrap: wrap; gap: 4px; margin: .3rem 0 .5rem; font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: .92em; }
+.seq-strip .trip { padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--brand); letter-spacing: .06em; }
+.seq-strip .trip.on { background: var(--gold); color: #1a1200; border-color: var(--gold); font-weight: 700; }
+.mono, .readout dd { overflow-wrap: anywhere; }
+.mono { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; }
+.pair-builder { display: flex; flex-wrap: wrap; gap: 6px; margin: .5rem 0; }
+.pair-builder .bp { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border-radius: 8px; border: 2px solid transparent; }
+.pair-builder .bp[data-mark="ok"] { border-color: var(--ok); } .pair-builder .bp[data-mark="bad"] { border-color: var(--bad); }
+.pair-builder .b { display: inline-grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 6px; font-weight: 700; color: #08161a; }
+.pair-builder .bA { background: #3fbf6f; } .pair-builder .bT { background: #e0604f; } .pair-builder .bC { background: #4f8fe0; } .pair-builder .bG { background: #f2c14e; }
+.pair-builder .rung { color: var(--muted); line-height: 1; }
+table.punnett td, table.punnett th { text-align: center; min-width: 4.5em; }
+table.punnett td[data-mark="ok"] { outline: 2px solid var(--ok); } table.punnett td[data-mark="bad"] { outline: 2px solid var(--bad); }
+table.punnett small { color: var(--muted); }

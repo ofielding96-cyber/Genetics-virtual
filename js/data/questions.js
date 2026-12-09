@@ -245,7 +245,7 @@ export const EXTENDED = [
   },
   {
     id: 'er-variation', title: 'Genes and environment', marks: 4, ao: { AO2: 2, AO3: 2 }, command: 'Explain', spec: ['4.6.2.1'],
-    question: 'A student grew cuttings from one plant in sunlight and in shade, and seedlings from many parents in sunlight. The seedlings varied more in height than either group of cuttings, and the shaded cuttings were taller on average. Explain what these results show about the causes of variation.',
+    question: 'A student grew cuttings from one plant in sunlight and in shade, and seedlings from many parents in sunlight. The seedlings varied more in height than either group of cuttings, and the shaded cuttings were shorter on average. Explain what these results show about the causes of variation.',
     guidance: 'Use the data. Compare like with like: which groups differ only in genes, and which only in environment?',
     plan: ['Cuttings = clones, same genes', 'Sun vs shade differ → environment', 'Seedlings different genes, same environment', 'More spread → genetic variation', 'Phenotype = genes + environment'],
     indicative: [
@@ -260,7 +260,7 @@ export const EXTENDED = [
       { level: 1, marks: '1–2', descriptor: 'Identifies one cause with some reference to the data.' },
       { level: 0, marks: '0', descriptor: 'No relevant content.' }
     ],
-    model: 'The cuttings all came from one plant, so they are clones with identical genes. The cuttings in shade were taller on average than those in sunlight, so this difference must have been caused by the environment. The seedlings came from many parents, so they have different genes, but they were grown in the same conditions as the sun cuttings. Because the seedlings varied more, the extra variation must be genetic. So height is affected by both genes and the environment. Even within one group of cuttings the heights varied a little, which shows that small differences in conditions also matter.',
+    model: 'The cuttings all came from one plant, so they are clones with identical genes. The cuttings in shade were shorter on average than those in sunlight, probably because less light meant less photosynthesis, so this difference must have been caused by the environment. The seedlings came from many parents, so they have different genes, but they were grown in the same conditions as the sun cuttings. Because the seedlings varied more, the extra variation must be genetic. So height is affected by both genes and the environment. Even within one group of cuttings the heights varied a little, which shows that small differences in conditions also matter.',
     misconceptions: ['Saying clones should be exactly the same height', 'Saying all variation is genetic']
   },
   {
