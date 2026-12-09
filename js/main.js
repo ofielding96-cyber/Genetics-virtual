@@ -328,7 +328,7 @@ function controlFor(k, stop) {
         liveDL('meiosis', st => [['Stage', `${st.stage + 1} of ${st.stages}: ${st.stageName}`], ['What happens', st.text], ['Cells', st.cells], ['Chromosomes per cell', st.chromosomesPerCell], ['Chromatids per cell', st.chromatidsPerCell], ['Sets of chromosomes', st.ploidy],
           st.stageId === 'gametes' ? ['Gametes (alleles)', st.gameteAlleles.join(' · ')] : null, st.stageId === 'gametes' ? ['Different gametes', `${st.distinctGametes} of 4`] : null]));
     }
-    case 'reroll': return h('div', {}, h('button', { class: 'btn small', onclick: () => { set('reroll', true); announce('New random line-up'); } }, '🎲 New random line-up'),
+    case 'reroll': return h('div', {}, h('button', { class: 'btn small', onclick: () => { set('reroll', true); announce('New random line-up'); } }, '🎲 New random arrangement'),
       liveDL('meiosis', st => [['Line-up (which side the maternal chromosome faces)', st.orientation.map((x, i) => `pair ${i + 1}: ${x ? 'left' : 'right'}`).join(', ')], ['Possible line-ups for 3 pairs', '2 × 2 × 2 = 8'], ['For 23 human pairs', '2²³ ≈ 8.4 million']]));
     case 'crossover': return checkbox({ label: 'Crossing over (enrichment)', checked: o.crossover !== false, onChange: v => set('crossover', v) });
     case 'meiosisMode': return select({ label: 'Division', value: o.mode ?? 'meiosis', options: [['meiosis', 'Meiosis (makes gametes)'], ['mitosis', 'Mitosis (for comparison)']], onChange: x => { set('mode', x); if (current) renderPanel(current); } });
@@ -636,7 +636,7 @@ async function cinematic() {
   if (!env) { cin.hidden = true; document.removeEventListener('keydown', keySkip); return; }
   engine.flyTo(env.views.overview, 0);
   const lines = [
-    'Every cell in your body carries a set of instructions — about 3 billion base pairs of DNA, packed into a nucleus far smaller than a full stop.',
+    'Almost every cell in your body carries the same instructions: two sets of about 3 billion DNA base pairs each, packed into a nucleus far smaller than a full stop.',
     'Inside the nucleus, the DNA is divided into 46 chromosomes. Half came from your mother, half from your father.',
     'Each chromosome is one long DNA molecule carrying hundreds or thousands of genes: codes for making proteins.',
     'Your expedition: from chromosomes to characteristics. Discover how life stores, inherits and expresses genetic information. Begin.'];
