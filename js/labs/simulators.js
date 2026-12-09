@@ -64,7 +64,7 @@ function probabilitySim(app) {
 /* ───────────── Pedigree analysis */
 const FAMILIES = {
   cf: { title: 'Family A: cystic fibrosis', mode: 'recessive', note: 'Two unaffected parents (1, 2) have an affected child (4).', people: [
-    { id: 1, label: 'Grandfather', sex: 'M', gen: 1, affected: false }, { id: 2, label: 'Grandmother', sex: 'F', gen: 1, affected: false },
+    { id: 1, label: 'Father', sex: 'M', gen: 1, affected: false }, { id: 2, label: 'Mother', sex: 'F', gen: 1, affected: false },
     { id: 3, label: 'Son', sex: 'M', gen: 2, affected: false, parents: [1, 2] }, { id: 4, label: 'Daughter', sex: 'F', gen: 2, affected: true, parents: [1, 2] }, { id: 5, label: 'Son', sex: 'M', gen: 2, affected: false, parents: [1, 2] }] },
   poly: { title: 'Family B: polydactyly', mode: 'dominant', note: 'An affected parent (1) and an unaffected parent (2) have affected and unaffected children.', people: [
     { id: 1, label: 'Father', sex: 'M', gen: 1, affected: true }, { id: 2, label: 'Mother', sex: 'F', gen: 1, affected: false },

@@ -88,7 +88,7 @@ export function buildCloning({ quality = 'high' } = {}) {
     group, fog, background: 0x041011, minDistance: 2, maxDistance: 70, near: 0.05, far: 300,
     legend: [{ label: 'Egg / embryo cells', color: GPAL.egg }, { label: 'Egg nucleus (removed)', color: 0xc86a8a }, { label: 'Body-cell nucleus (from the animal cloned)', color: 0x4f8fe0 }],
     legendNote: 'Not to scale. All four methods produce offspring genetically identical to one parent (clones).',
-    views: { overview: { pos: [-1, 3, 46], target: [-1, 0.6, 0], fov: 50 }, cuttings: { pos: [X[0], 0.6, 10], target: [X[0], 0, 0], fov: 46 }, tissue: { pos: [X[1], 0.2, 9], target: [X[1], -0.6, 0], fov: 46 }, embryo: { pos: [X[2], 0.4, 10], target: [X[2], 0, 0], fov: 46 }, adult: { pos: [X[3], 0.8, 10.5], target: [X[3], 0.6, 0], fov: 46 } },
+    views: { overview: { pos: [-1, 3, 46], target: [-1, 0.6, 0], fov: 50 }, cuttings: { pos: [X[0], 0.6, 10], target: [X[0], 0, 0], fov: 46 }, tissue: { pos: [X[1], 0.2, 9], target: [X[1], -0.6, 0], fov: 46 }, embryo: { pos: [X[2], 0.4, 10], target: [X[2], 0, 0], fov: 46 }, adult: { pos: [X[3], 1.4, 13], target: [X[3], 1.2, 0], fov: 46 } },
     anchors: anchors({ parentPlant: [X[0] - 2.2, 1.0, 0.4], cutting: [X[0] + 1.8, -0.6, 0.5], agar: [X[1] - 2.55, -1.8, 0.7], plantlet: [X[1] + 2.55, -0.4, 0.4], earlyEmbryo: [X[2] - 2.8, 1.8, 0.4], split: [X[2] + 0.7, 1.6, 0.3], host: [X[2] + 2.9, -1.3, 0.4], egg: [X[3] - 0.8, 1.7, 0.9], bodyCell: [X[3] - 3.0, 2.8, 0.4], shock: [X[3] + 1.4, 2.3, 0.4], womb: [X[3] + 3.0, -0.4, 0.4] }),
     update(dt) { apply(dt); },
     setOption(k, v) { if (k === 'acc') S.acc = clamp(+v | 0, 0, 4); apply(); },

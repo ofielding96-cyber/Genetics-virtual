@@ -51,7 +51,7 @@ const INV_DNA = {
     { question: r => { const a = r.find(x => x.x === 'A'); return a ? `Mean percentage of A in ${a.series} (from ${a.values.length} fragments)?` : 'Collect data first.'; }, answer: r => r.find(x => x.x === 'A')?.mean, tol: 0.15, unit: '%', working: (r, st, a) => `Add the A percentages and divide by the number of fragments: ${fmt(a, 2)}%.` },
     { question: () => 'Higher Tier: a different DNA sample is 22% A. What percentage is G?', answer: () => 28, tol: 0, unit: '%', working: () => 'T = A = 22%, so A + T = 44%. C + G = 56%, and C = G, so G = 28%.' }
   ],
-  graph: { title: 'Mean percentage of each base', yLabel: 'Mean percentage (%)', categorical: true },
+  graph: { title: 'Mean percentage of each base', yLabel: 'Mean percentage (%)', categorical: true, barLabel: x => x.series.replace(/^Sample (\d+).*$/, 'S$1') + ' ' + x.x, note: 'Bar labels: S1 = Sample 1 (bacterium), S2 = Sample 2 (plant), S3 = Sample 3 (human); then the base.' },
   conclusion: { question: 'Which conclusion is best supported?', options: ['In every sample %A ≈ %T and %C ≈ %G, although the samples differ in how much A + T they contain. This supports A pairing with T and C with G.', 'All DNA contains 25% of each base.', 'The bacterium has more DNA than the human.', 'A pairs with C and G pairs with T.'], best: 0, explain: 'Equal amounts are what complementary pairing predicts. The overall composition differs between species.' },
   evaluation: { options: [
     { text: 'Sequencing more fragments from each sample would give more reliable means.', valid: true, why: 'Valid: more repeats reduce the effect of chance differences between fragments.' },

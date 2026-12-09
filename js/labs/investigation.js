@@ -146,7 +146,7 @@ export function runInvestigation(spec, app) {
     Graph: () => {
       const r = rows().filter(x => Number.isFinite(x.mean));
       const opts = spec.graph.categorical
-        ? { title: spec.graph.title, yLabel: spec.graph.yLabel, bars: r.map(x => ({ label: String(x.series ? x.series + ' ' + x.x : x.x), value: x.mean })) }
+        ? { title: spec.graph.title, yLabel: spec.graph.yLabel, bars: r.map(x => ({ label: spec.graph.barLabel ? spec.graph.barLabel(x) : String(x.series ? x.series + ' ' + x.x : x.x), value: x.mean })) }
         : { title: spec.graph.title, xLabel: spec.graph.xLabel, yLabel: spec.graph.yLabel, xMin: spec.graph.xMin, yMin: 0, series: seriesOf(r) };
       const fig = graphFigure(opts, h);
       const extra = [];
@@ -157,6 +157,7 @@ export function runInvestigation(spec, app) {
         } }, spec.graph.curve ? 'Join points with a line' : 'Add straight line of best fit');
         extra.push(h('div', { class: 'row' }, fitBtn), h('p', { class: 'hint' }, spec.graph.hint || 'Plot the independent variable on the x-axis and the mean of the dependent variable on the y-axis. Draw a line or smooth curve of best fit — do not join the dots dot-to-dot.'));
       }
+      if (spec.graph.note) extra.push(h('p', { class: 'hint' }, spec.graph.note));
       return [fig, ...extra];
     },
     Conclusion: () => choiceStage(spec.conclusion, 'conclusion'),
