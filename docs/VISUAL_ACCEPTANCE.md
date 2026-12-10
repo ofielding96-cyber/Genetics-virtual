@@ -4,6 +4,29 @@
 
 The supplied reference images (karyotype, helix, nucleotide, meiosis, Punnett square, pedigree, plasmid, tissue culture, Dolly, Mendel and others) were used only to check accuracy. None is included in the app or the repository.
 
+## V1.2 camera before and after (10 December 2026)
+
+I captured these with `node tests/camera-shots.mjs <dir> W H <baseUrl>` at 1366×768 and 768×1024 (tablet portrait). The same stop and animation state was loaded from V1.1 (commit c0c51a5, served on a second port) and from V1.2, and I inspected every image myself. Side-by-side sheets: [before-after-1](screenshots/v1.2/before-after-1.jpg), [before-after-2](screenshots/v1.2/before-after-2.jpg). Begin, middle and end frames of every animation stage are in `screenshots/v1.2/stages/`. A recording of the meiosis and protein-synthesis runs is in `camera/videos/`. The measurements for every stop are in [CAMERA_AUDIT.md](CAMERA_AUDIT.md).
+
+| View | Before | After | Checked for | Result |
+|---|---|---|---|---|
+| Organisation journey, step 2 (cell) | [V1.1](screenshots/v1.2/before/01-journey-cell.jpg) | [V1.2](screenshots/v1.2/after/01-journey-cell.jpg) | The cell station is framed from its bounds and fills the usable view, so it is no longer a hand-placed pose. Moving between steps plays the scale banner (Whole organism → Cell, about ×5,000). | Pass |
+| DNA: a gene is a section of DNA | [V1.1](screenshots/v1.2/before/02-dna-gene.jpg) | [V1.2](screenshots/v1.2/after/02-dna-gene.jpg) | Before: a close pose with part of the gene section out of view (181% of the view). After: the whole gene section and its bracket are framed. | Pass |
+| Meiosis, first division | [V1.1](screenshots/v1.2/before/03-meiosis-first-division.jpg) | [V1.2](screenshots/v1.2/after/03-meiosis-first-division.jpg) | The camera follows the stage, framing both daughter cells and the spindle. The view is no longer fixed on the parent-cell position. | Pass |
+| Meiosis, four gametes | [V1.1](screenshots/v1.2/before/04-meiosis-gametes.jpg) | [V1.2](screenshots/v1.2/after/04-meiosis-gametes.jpg) | Before: the four gametes were small at the edges of a pose made for one cell. After: the camera pulls back to all four products. | Pass |
+| Protein synthesis, copying | [V1.1](screenshots/v1.2/before/05-protein-copying.jpg) | [V1.2](screenshots/v1.2/after/05-protein-copying.jpg) | The camera follows the copy from the gene through the nuclear pore. | Pass |
+| Protein synthesis, building the chain | [V1.1](screenshots/v1.2/before/06-protein-translation.jpg) | [V1.2](screenshots/v1.2/after/06-protein-translation.jpg) | Before: the nucleus dominated, with the ribosome small. After: the ribosome, current triplet and growing chain fill the view. The cutaway ribosome shows the triplet inside. | Pass |
+| Genetic engineering, first step | [V1.1](screenshots/v1.2/before/07-ge-opening.jpg) | [V1.2](screenshots/v1.2/after/07-ge-opening.jpg) | Before: a distant row of six small stations (17% fill). After: the current station fills the view. The row is still available through Overview. | Pass |
+| Genetic engineering, gene inserted into the vector | [V1.1](screenshots/v1.2/before/08-ge-recombinant.jpg) | [V1.2](screenshots/v1.2/after/08-ge-recombinant.jpg) | Framed on the plasmid and the gene being inserted, with the step caption in view. | Pass |
+| Adult cell cloning, step 5 | [V1.1](screenshots/v1.2/before/09-cloning-host.jpg) | [V1.2](screenshots/v1.2/after/09-cloning-host.jpg) | Before: the host was off-centre (48% fill). After: it is centred with its caption above it. | Pass |
+| Independent assortment | [V1.1](screenshots/v1.2/before/10-assortment.jpg) | [V1.2](screenshots/v1.2/after/10-assortment.jpg) | Before: a clipped close-up of part of the cell (212%). After: the whole cell at the equator stage. | Pass |
+
+Measured across all 48 stops at five sizes (1366×768, 1280×800, 1920×1080, 1024×768, 768×1024): no stop is clipped, and the principal structure fills 57–89% of the usable view, that is, the area left after the side panel, the camera toolbar and the HUD. The lowest values are deliberate: crossing over (59%) keeps both chromosomes of the pair in view, and the gene-to-trait view (57%) keeps the gene and its protein together.
+
+Known camera compromises:
+- **Large membranes.** At the pairing and lining-up stages, the camera frames the chromosomes, not the whole cell, so the membrane runs off the edge of the view.
+- **Neighbouring stations at the edges.** In the GE and cloning bays, parts of the neighbouring stations can appear at the edge of the view. They are not framed and are not labelled.
+
 ## V1.1 before and after (10 December 2026)
 
 I captured these with `node tests/v11-shots.mjs <dir> W H` at 1366×768, 1280×800, 1536×864 and 1920×1080. Each view was loaded fresh on its pathway in the default Key-labels mode, and I inspected every image myself. The before images are V1.0 (commit 39f1160). Side-by-side sheets: [before-after-1](screenshots/v1.1/before-after-1.jpg), [before-after-2](screenshots/v1.1/before-after-2.jpg). Samples at the other sizes are in `screenshots/v1.1/viewports/`.

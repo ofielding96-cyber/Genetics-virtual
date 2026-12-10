@@ -282,7 +282,7 @@ export function buildMeiosis({ quality = 'high' } = {}) {
   // pairing and lining up (one cell): the chromosomes are the subject, so they are framed (the membrane may run off the
   // edge); otherwise the whole layout of cells for the stage
   const chrStage = k => (S.mode === 'meiosis' ? k === 2 || k === 3 : k === 2);
-  const visChr = () => { const b = new THREE.Box3(); for (const ch of chromos) if (ch.mesh.visible) b.expandByObject(ch.mesh); return b.expandByScalar(0.9); };
+  const visChr = () => { const b = new THREE.Box3(); for (const ch of chromos) if (ch.mesh.visible) b.expandByObject(ch.mesh); b.expandByScalar(0.9); return title.visible ? b.union(new THREE.Box3().setFromCenterAndSize(title.getWorldPosition(new THREE.Vector3()), V(0.3, 0.7, 0.3))) : b; }; // keep the stage caption in view
   const stageSpec = k => (T['s' + k + S.mode] ||= chrStage(k)
     ? { box: visChr, track: true, solid: false, fill: 0.8, label: stageName(stagesOf()[k], S.tier) }
     : { box: () => cellsBox(k).union(cellsBox(Math.floor(S.stage))).union(cellsBox(Math.ceil(S.stage))), track: true, solid: false, fill: 0.8, label: stageName(stagesOf()[k], S.tier) });
