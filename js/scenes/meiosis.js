@@ -279,7 +279,13 @@ export function buildMeiosis({ quality = 'high' } = {}) {
   const cellsBox = k => { const cp = cellPose(k, S.mode); const b = new THREE.Box3(); for (const [x, y, R] of cp.c) b.union(new THREE.Box3(V(x - R, y - R, -R), V(x + R, y + R, R))); return b; };
   const chrBox = ids => () => { const b = new THREE.Box3(); for (const id of ids) { const m = byId[id].mesh; if (m.visible) b.expandByObject(m); } return b.isEmpty() ? cellsBox(Math.round(S.stage)) : b; };
   const T = {};
-  const stageSpec = k => (T['s' + k + S.mode] ||= { box: () => cellsBox(k).union(cellsBox(Math.floor(S.stage))).union(cellsBox(Math.ceil(S.stage))), track: true, solid: false, label: stageName(stagesOf()[k], S.tier) });
+  // pairing and lining up (one cell): the chromosomes are the subject, so they are framed (the membrane may run off the
+  // edge); otherwise the whole layout of cells for the stage
+  const chrStage = k => (S.mode === 'meiosis' ? k === 2 || k === 3 : k === 2);
+  const visChr = () => { const b = new THREE.Box3(); for (const ch of chromos) if (ch.mesh.visible) b.expandByObject(ch.mesh); return b.expandByScalar(0.9); };
+  const stageSpec = k => (T['s' + k + S.mode] ||= chrStage(k)
+    ? { box: visChr, track: true, solid: false, fill: 0.8, label: stageName(stagesOf()[k], S.tier) }
+    : { box: () => cellsBox(k).union(cellsBox(Math.floor(S.stage))).union(cellsBox(Math.ceil(S.stage))), track: true, solid: false, fill: 0.8, label: stageName(stagesOf()[k], S.tier) });
   Object.assign(T, {
     pair1: { box: chrBox(['1M-a', '1M-b', '1P-a', '1P-b']), track: true, fill: 0.6, label: 'one homologous pair' },
     chr: { box: chrBox(['1M-a']), fill: 0.45, label: 'one chromosome' },

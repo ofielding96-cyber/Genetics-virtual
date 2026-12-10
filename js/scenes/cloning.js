@@ -74,6 +74,7 @@ export function buildCloning({ quality = 'high' } = {}) {
   const host = new THREE.Mesh(blobGeo(1, { seg: 28, amp: 0.05, sx: 1.4, sy: 1.6, sz: 0.9 }), membraneMat(0xd88a9a, 0.4, 0.4)); host.position.set(3.0, -1.6, 0); host.userData.pick = 'womb (uterus) of the host mother'; s3.add(host);
   const accLab = lab('', V(X[3], 4.4, 0), { kind: 'status' });
   lab('Adult cell cloning (e.g. Dolly the sheep, 1996)', V(X[3], 5.4, 0), { kind: 'title' });
+  let placeAcc = null; // set once the camera boxes exist: the step's status line sits just above the structures framed
   function apply(dt = 0) {
     S.T += dt; const k = S.acc;
     eggNuc.visible = k === 0; eggNuc.position.set(0.4 + (k === 0 ? 0.6 * (0.5 + 0.5 * Math.sin(S.T)) : 0), 1.1, 0.95);
@@ -82,6 +83,7 @@ export function buildCloning({ quality = 'high' } = {}) {
     needle.visible = k <= 1; needle.position.set(k === 0 ? 1.8 : -1.4, k === 0 ? 1.6 : 1.4, 0.6); needle.rotation.z = k === 0 ? 1.2 : -1.2;
     spark.visible = k === 2; spark.rotation.y = S.T * 3; spark.scale.setScalar(0.8 + 0.3 * Math.abs(Math.sin(S.T * 6)) * (k === 2 ? 1 : 0));
     setLabelText(accLab, `${k + 1}/5 · ${ACC_STEPS[k]}`);
+    placeAcc?.(k);
   }
   apply();
   const env = {
@@ -101,7 +103,9 @@ export function buildCloning({ quality = 'high' } = {}) {
   const ACC = [box(egg, eggNuc, needle), box(egg, bodyCell, needle, bNuc), box(egg, spark), box(embryo), box(embryo, host)];
   const T = { cuttings: { objs: () => [s0], label: 'cuttings' }, tissue: { objs: () => [s1], label: 'tissue culture', solid: false }, embryo: { objs: () => [s2], label: 'embryo transplants' },
     adult: { objs: () => [s3], label: 'adult cell cloning', solid: false }, all: { objs: () => [s0, s1, s2, s3], label: 'all four methods', fill: 0.92 } };
-  ACC.forEach((b, i) => { T['acc' + i] = { box: b, label: ACC_STEPS[i], fill: 0.62, solid: false }; });
+  placeAcc = k => { const b = ACC[k](); if (!b.isEmpty()) accLab.position.set((b.min.x + b.max.x) / 2, b.max.y + 0.35, 0); };
+  placeAcc(S.acc);
+  ACC.forEach((b, i) => { T['acc' + i] = { box: () => b().union(new THREE.Box3().setFromCenterAndSize(accLab.position, V(0.2, 0.7, 0.2))), label: ACC_STEPS[i], fill: 0.66, solid: false }; });
   env.camera = {
     views: { cuttings: 'cuttings', tissue: 'tissue', embryo: 'embryo' },
     current: view => (view === 'adult' ? 'acc' + S.acc : null),

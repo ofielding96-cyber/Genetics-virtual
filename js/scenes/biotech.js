@@ -117,7 +117,7 @@ export function buildBiotech({ quality = 'high' } = {}) {
      recipient bacteria → expression; GM crop); the row of stations is the optional Overview */
   const stations = [s0, s1, s2, s3, s4, s5, s6];
   // the whole station: its parts, the highlight ring and the step title above it
-  const T = Object.fromEntries(GE_STEPS.map((g, i) => [g.id, { box: () => new THREE.Box3().setFromObject(stations[i]).union(new THREE.Box3(V(X[i] - 3.9, -2.6, -1.2), V(X[i] + 3.9, 4.9, 1.2))), label: geName(g, S.tier), fill: 0.8, solid: false }]));
+  const T = Object.fromEntries(GE_STEPS.map((g, i) => [g.id, { box: () => new THREE.Box3().setFromObject(stations[i]).union(new THREE.Box3(V(X[i] - 3.2, -1.9, -1.2), V(X[i] + 3.2, 4.9, 1.2))), label: geName(g, S.tier), fill: 0.86, solid: false }]));
   T.row = { objs: () => stations, label: 'all seven steps', fill: 0.92 };
   env.camera = {
     current: view => (view === 'overview' || GE_STEPS.some(g => g.id === view) ? GE_STEPS[S.step].id : null),

@@ -38,6 +38,26 @@ node tests/perf.mjs
 node tests/stops-shots.mjs docs/screenshots c6-punnett c3-crossing
 ```
 
+Camera scripts (V1.2). Each takes the viewport size; `camera-flow.mjs` also takes `--panel-closed` and `--video`.
+
+```bash
+node tests/camera-audit.mjs 1366 768 docs/camera/audit-1366x768.json
+```
+
+```bash
+node tests/camera-flow.mjs /tmp/flow 1366 768
+```
+
+```bash
+node tests/camera-shots.mjs /tmp/shots 1366 768 http://localhost:8123
+```
+
+```bash
+node tools/gen-camera-audit.mjs
+```
+
+`camera-audit.mjs` loads every stop and measures how much of the usable view the principal structure fills, whether it is clipped, and how the V1.1 static pose would have framed it. `camera-flow.mjs` captures begin, middle and end frames of every animation stage and runs the behaviour checks. `camera-shots.mjs` captures the ten before/after views from any build, so it can be pointed at an older version served on another port. `gen-camera-audit.mjs` turns the saved JSON into `docs/CAMERA_AUDIT.md`.
+
 `tests/viewer.html?env=dna` shows a single environment on its own, which is useful for scene work. `node tools/gen-docs.mjs` regenerates the data-derived documents.
 
 ## V1.1 results (10 December 2026)

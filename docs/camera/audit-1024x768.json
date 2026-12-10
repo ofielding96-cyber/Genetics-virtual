@@ -1,0 +1,1057 @@
+[
+ {
+  "mode": "follow",
+  "key": "body",
+  "labels": 2,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 27,
+  "fh": 72,
+  "fill": 72,
+  "clipped": false,
+  "rect": [
+   178,
+   126,
+   306,
+   542
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 40,
+   "fh": 108,
+   "clipped": true,
+   "underHud": 0,
+   "offCentre": 21,
+   "visibleShare": 99,
+   "fill": 108
+  },
+  "stop": "c1-arrival"
+ },
+ {
+  "mode": "follow",
+  "key": "nucleus",
+  "labels": 3,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 84,
+  "fh": 66,
+  "fill": 84,
+  "clipped": false,
+  "rect": [
+   20,
+   157,
+   415,
+   540
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 173,
+   "fh": 153,
+   "clipped": true,
+   "underHud": 14,
+   "offCentre": 12,
+   "visibleShare": 62,
+   "fill": 173
+  },
+  "stop": "c1-nucleus"
+ },
+ {
+  "mode": "follow",
+  "key": "karyotype",
+  "labels": 3,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 82,
+  "fh": 49,
+  "fill": 82,
+  "clipped": false,
+  "rect": [
+   50,
+   194,
+   436,
+   475
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 171,
+   "fh": 101,
+   "clipped": true,
+   "underHud": 18,
+   "offCentre": 15,
+   "visibleShare": 78,
+   "fill": 171
+  },
+  "stop": "c1-karyotype"
+ },
+ {
+  "mode": "follow",
+  "key": "packaging",
+  "labels": 5,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 72,
+  "fh": 48,
+  "fill": 72,
+  "clipped": false,
+  "rect": [
+   71,
+   195,
+   410,
+   473
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 157,
+   "fh": 104,
+   "clipped": true,
+   "underHud": 20,
+   "offCentre": 17,
+   "visibleShare": 84,
+   "fill": 157
+  },
+  "stop": "c1-packaging"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 6,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c1-genome"
+ },
+ {
+  "mode": "follow",
+  "key": "whole",
+  "labels": 5,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 12,
+  "fh": 74,
+  "fill": 74,
+  "clipped": false,
+  "rect": [
+   215,
+   121,
+   270,
+   547
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 18,
+   "fh": 117,
+   "clipped": false,
+   "underHud": 0,
+   "offCentre": 15,
+   "visibleShare": 100,
+   "fill": 117
+  },
+  "stop": "c2-helix"
+ },
+ {
+  "mode": "follow",
+  "key": "nucleotide",
+  "labels": 4,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 78,
+  "fh": 47,
+  "fill": 78,
+  "clipped": false,
+  "rect": [
+   55,
+   197,
+   423,
+   471
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 175,
+   "fh": 106,
+   "clipped": true,
+   "underHud": 16,
+   "offCentre": 20,
+   "visibleShare": 71,
+   "fill": 175
+  },
+  "stop": "c2-nucleotide"
+ },
+ {
+  "mode": "follow",
+  "key": "pairs",
+  "labels": 2,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 70,
+  "fh": 74,
+  "fill": 74,
+  "clipped": false,
+  "rect": [
+   53,
+   127,
+   383,
+   556
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 138,
+   "fh": 145,
+   "clipped": true,
+   "underHud": 18,
+   "offCentre": 13,
+   "visibleShare": 81,
+   "fill": 145
+  },
+  "stop": "c2-pairing"
+ },
+ {
+  "mode": "follow",
+  "key": "gene",
+  "labels": 3,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 20,
+  "fh": 72,
+  "fill": 72,
+  "clipped": false,
+  "rect": [
+   198,
+   125,
+   291,
+   542
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 48,
+   "fh": 179,
+   "clipped": true,
+   "underHud": 0,
+   "offCentre": 20,
+   "visibleShare": 69,
+   "fill": 179
+  },
+  "stop": "c2-gene"
+ },
+ {
+  "mode": "follow",
+  "key": "meiosis:0",
+  "labels": 1,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 80,
+  "fh": 65,
+  "fill": 80,
+  "clipped": false,
+  "rect": [
+   40,
+   148,
+   416,
+   522
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 121,
+   "fh": 97,
+   "clipped": false,
+   "underHud": 21,
+   "offCentre": 16,
+   "visibleShare": 100,
+   "fill": 121
+  },
+  "stop": "c3-why"
+ },
+ {
+  "mode": "follow",
+  "key": "meiosis:1",
+  "labels": 1,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 80,
+  "fh": 65,
+  "fill": 80,
+  "clipped": false,
+  "rect": [
+   40,
+   148,
+   416,
+   522
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 121,
+   "fh": 97,
+   "clipped": false,
+   "underHud": 21,
+   "offCentre": 16,
+   "visibleShare": 100,
+   "fill": 121
+  },
+  "stop": "c3-divisions"
+ },
+ {
+  "mode": "follow",
+  "key": "meiosis:3",
+  "labels": 17,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 43,
+  "fh": 79,
+  "fill": 79,
+  "clipped": false,
+  "rect": [
+   136,
+   107,
+   339,
+   565
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 64,
+   "fh": 125,
+   "clipped": true,
+   "underHud": 0,
+   "offCentre": 16,
+   "visibleShare": 96,
+   "fill": 125
+  },
+  "stop": "c3-assortment"
+ },
+ {
+  "mode": "follow",
+  "key": "pair1",
+  "labels": 13,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 38,
+  "fh": 59,
+  "fill": 59,
+  "clipped": false,
+  "rect": [
+   151,
+   164,
+   332,
+   508
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 39,
+   "fh": 60,
+   "clipped": false,
+   "underHud": 0,
+   "offCentre": 47,
+   "visibleShare": 100,
+   "fill": 60
+  },
+  "stop": "c3-crossing"
+ },
+ {
+  "mode": "follow",
+  "key": "mitosis:0",
+  "labels": 1,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 80,
+  "fh": 65,
+  "fill": 80,
+  "clipped": false,
+  "rect": [
+   40,
+   148,
+   416,
+   522
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 121,
+   "fh": 97,
+   "clipped": false,
+   "underHud": 21,
+   "offCentre": 16,
+   "visibleShare": 100,
+   "fill": 121
+  },
+  "stop": "c3-compare"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 4,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c4-sexual"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 5,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c4-fertilisation"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 0,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c4-asexual"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 2,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c4-microbes"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 3,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c4-compare"
+ },
+ {
+  "mode": "follow",
+  "key": "instructions",
+  "labels": 3,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 72,
+  "fh": 34,
+  "fill": 72,
+  "clipped": false,
+  "rect": [
+   69,
+   234,
+   408,
+   432
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 144,
+   "fh": 68,
+   "clipped": true,
+   "underHud": 0,
+   "offCentre": 63,
+   "visibleShare": 42,
+   "fill": 144
+  },
+  "stop": "c5-code"
+ },
+ {
+  "mode": "follow",
+  "key": "copying",
+  "labels": 3,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 72,
+  "fh": 10,
+  "fill": 72,
+  "clipped": false,
+  "rect": [
+   76,
+   306,
+   416,
+   365
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 80,
+   "fh": 12,
+   "clipped": false,
+   "underHud": 29,
+   "offCentre": 37,
+   "visibleShare": 100,
+   "fill": 80
+  },
+  "stop": "c5-synthesis"
+ },
+ {
+  "mode": "follow",
+  "key": "folding",
+  "labels": 2,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 72,
+  "fh": 42,
+  "fill": 72,
+  "clipped": false,
+  "rect": [
+   68,
+   213,
+   407,
+   454
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 109,
+   "fh": 63,
+   "clipped": false,
+   "underHud": 16,
+   "offCentre": 18,
+   "visibleShare": 100,
+   "fill": 109
+  },
+  "stop": "c5-folding"
+ },
+ {
+  "mode": "follow",
+  "key": "enzyme",
+  "labels": 1,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 59,
+  "fh": 57,
+  "fill": 59,
+  "clipped": false,
+  "rect": [
+   92,
+   178,
+   371,
+   505
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 141,
+   "fh": 132,
+   "clipped": true,
+   "underHud": 21,
+   "offCentre": 16,
+   "visibleShare": 88,
+   "fill": 141
+  },
+  "stop": "c5-gene-trait"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 12,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c6-terms"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 9,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c6-punnett"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 10,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c6-probability"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 12,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c6-mendel"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 12,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c6-many-genes"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 1,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c7-cf"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 2,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c7-poly"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 1,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c7-family"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 2,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c7-screening"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 10,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c7-sex"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 8,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c7-variation"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 6,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c7-mutation-variants"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 27,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c8-lab"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 25,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c8-substitution"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 17,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c8-frameshift"
+ },
+ {
+  "mode": "follow",
+  "key": "gene",
+  "labels": 3,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 20,
+  "fh": 72,
+  "fill": 72,
+  "clipped": false,
+  "rect": [
+   198,
+   125,
+   291,
+   542
+  ],
+  "usable": [
+   8,
+   46,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 48,
+   "fh": 179,
+   "clipped": true,
+   "underHud": 0,
+   "offCentre": 20,
+   "visibleShare": 69,
+   "fill": 179
+  },
+  "stop": "c8-noncoding"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 2,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c9-breeding"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 1,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c9-inbreeding"
+ },
+ {
+  "mode": "follow",
+  "key": "gene",
+  "labels": 2,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 86,
+  "fh": 82,
+  "fill": 86,
+  "clipped": false,
+  "rect": [
+   27,
+   119,
+   432,
+   575
+  ],
+  "usable": [
+   8,
+   68,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 23,
+   "fh": 17,
+   "clipped": true,
+   "underHud": 0,
+   "offCentre": 58,
+   "visibleShare": 23,
+   "fill": 23
+  },
+  "stop": "c9-ge"
+ },
+ {
+  "mode": "follow",
+  "key": "cutGene",
+  "labels": 1,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 86,
+  "fh": 76,
+  "fill": 86,
+  "clipped": false,
+  "rect": [
+   34,
+   134,
+   439,
+   558
+  ],
+  "usable": [
+   8,
+   68,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 119,
+   "fh": 106,
+   "clipped": true,
+   "underHud": 20,
+   "offCentre": 20,
+   "visibleShare": 98,
+   "fill": 119
+  },
+  "stop": "c9-ge-steps"
+ },
+ {
+  "mode": "follow",
+  "key": "crop",
+  "labels": 2,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 86,
+  "fh": 82,
+  "fill": 86,
+  "clipped": false,
+  "rect": [
+   34,
+   118,
+   439,
+   573
+  ],
+  "usable": [
+   8,
+   68,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 119,
+   "fh": 113,
+   "clipped": true,
+   "underHud": 20,
+   "offCentre": 18,
+   "visibleShare": 98,
+   "fill": 119
+  },
+  "stop": "c9-gm-crops"
+ },
+ {
+  "mode": "follow",
+  "key": "tissue",
+  "labels": 1,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 72,
+  "fh": 17,
+  "fill": 72,
+  "clipped": false,
+  "rect": [
+   71,
+   291,
+   410,
+   388
+  ],
+  "usable": [
+   8,
+   53,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 133,
+   "fh": 32,
+   "clipped": true,
+   "underHud": 23,
+   "offCentre": 24,
+   "visibleShare": 99,
+   "fill": 133
+  },
+  "stop": "c9-cloning-plants"
+ },
+ {
+  "mode": "follow",
+  "key": "acc0",
+  "labels": 2,
+  "view": [
+   624,
+   713
+  ],
+  "fw": 66,
+  "fh": 43,
+  "fill": 66,
+  "clipped": false,
+  "rect": [
+   80,
+   216,
+   391,
+   459
+  ],
+  "usable": [
+   8,
+   53,
+   479,
+   624
+  ],
+  "before": {
+   "fw": 83,
+   "fh": 53,
+   "clipped": false,
+   "underHud": 27,
+   "offCentre": 31,
+   "visibleShare": 100,
+   "fill": 83
+  },
+  "stop": "c9-cloning-animals"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 5,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c9-history"
+ },
+ {
+  "mode": "follow",
+  "key": null,
+  "labels": 6,
+  "view": [
+   624,
+   713
+  ],
+  "stop": "c9-debrief"
+ }
+]
