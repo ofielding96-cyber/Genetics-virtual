@@ -4,7 +4,40 @@
 
 The supplied reference images (karyotype, helix, nucleotide, meiosis, Punnett square, pedigree, plasmid, tissue culture, Dolly, Mendel and others) were used only to check accuracy. None is included in the app or the repository.
 
-## Gallery
+## V1.1 before and after (10 December 2026)
+
+I captured these with `node tests/v11-shots.mjs <dir> W H` at 1366×768, 1280×800, 1536×864 and 1920×1080. Each view was loaded fresh on its pathway in the default Key-labels mode, and I inspected every image myself. The before images are V1.0 (commit 39f1160). Side-by-side sheets: [before-after-1](screenshots/v1.1/before-after-1.jpg), [before-after-2](screenshots/v1.1/before-after-2.jpg). Samples at the other sizes are in `screenshots/v1.1/viewports/`.
+
+| View | Before | After | Checked for | Result |
+|---|---|---|---|---|
+| Organisation journey, step 1 (body) | [V1.0](screenshots/v1.1/before/01-organisation.jpg) | [V1.1](screenshots/v1.1/after/01-organisation.jpg) | Previously 16 labels across 6 stations in one view. Now one station fills the view, with 1 label and 1 marker. Steps go body → cell → nucleus → chromosome → DNA → gene through the Journey control. Sizes are marked approximate. | Pass |
+| Nucleus | [V1.0](screenshots/v1.1/before/02-nucleus.jpg) | [V1.1](screenshots/v1.1/after/02-nucleus.jpg) | Fine, irregular chromatin threads through the whole nucleus, not 6 bundles. Labels: nucleus, chromosomes as long thin threads, nuclear envelope. The condense control is offered. | Pass |
+| DNA, Foundation | [V1.0](screenshots/v1.1/before/03-dna-foundation.jpg) | [V1.1](screenshots/v1.1/after/03-dna-foundation.jpg) | Previously 15 labels, including 5′/3′ ends, scale bars and a nucleotide beside the helix. Now 4 GCSE labels (double helix, gene, backbone, bases) plus the nucleotide ring. No nucleotide inset, no scale bars. | Pass |
+| DNA, Higher (pairing) | [V1.0](screenshots/v1.1/before/04-dna-higher.jpg) | [V1.1](screenshots/v1.1/after/04-dna-higher.jpg) | Adds the HT label "complementary pairs: A with T, C with G". The gold gene bracket no longer cuts across the close-up. | Pass |
+| DNA, Advanced Exploration | [V1.0](screenshots/v1.1/before/05-dna-advanced.jpg) | [V1.1](screenshots/v1.1/after/05-dna-advanced.jpg) | Adds 5′/3′ ends, the major groove, and the turn and width scale bars. The Advanced Exploration paragraph is shown. | Pass |
+| Nucleotide, simple model (GCSE) | [V1.0](screenshots/v1.1/before/06-nucleotide-simple.jpg) | [V1.1](screenshots/v1.1/after/06-nucleotide-simple.jpg) | Circle, pentagon and rectangle (phosphate, sugar, base) in their own view. No atoms. | Pass |
+| Nucleotide, detailed model (optional) | [V1.0](screenshots/v1.1/before/07-nucleotide-detailed.jpg) | [V1.1](screenshots/v1.1/after/07-nucleotide-detailed.jpg) | Corrected dAMP: ring sugar on the N9–C1′ axis and a tetrahedral phosphate. The title says no atom identification is needed. | Pass |
+| Protein stage 1 | [V1.0](screenshots/v1.1/before/08-protein-1-instructions.jpg) | [V1.1](screenshots/v1.1/after/08-protein-1-instructions.jpg) | One highlighted triplet (G C T) → one amino acid (Ala). No codon table. | Pass |
+| Protein stage 2 | [V1.0](screenshots/v1.1/before/09-protein-2-copying.jpg) | [V1.1](screenshots/v1.1/after/09-protein-2-copying.jpg) | A copy of the gene leaves the nucleus. Only template, ribosome and compartment labels. | Pass |
+| Protein stage 3 | [V1.0](screenshots/v1.1/before/10-protein-3-building.jpg) | [V1.1](screenshots/v1.1/after/10-protein-3-building.jpg) | Only the current triplet is highlighted, the newest amino acid is named and the carrier gives "amino acid 5: Phe". Previously every codon was labelled. | Pass |
+| Protein stage 4 | [V1.0](screenshots/v1.1/before/11-protein-4-folding.jpg) | [V1.1](screenshots/v1.1/after/11-protein-4-folding.jpg) | Enzyme, hormone and collagen examples. The "model, not a prediction" note is shown. The template and ribosome are hidden. | Pass |
+| Meiosis | [V1.0](screenshots/v1.1/before/12-meiosis.jpg) | [V1.1](screenshots/v1.1/after/12-meiosis.jpg) | GCSE wording ("Copies of the genetic information are made"). Allele letters are off by default and there are no chromatid or phase names. Previously 17 labels. | Pass |
+| Punnett square | [V1.0](screenshots/v1.1/before/13-inheritance.jpg) | [V1.1](screenshots/v1.1/after/13-inheritance.jpg) | Parent gametes and the PP/Pp/pp entries are kept as specimen readouts. The hotspot text appears only on selection. | Pass |
+| Genetic engineering | [V1.0](screenshots/v1.1/before/14-genetic-engineering.jpg) | [V1.1](screenshots/v1.1/after/14-genetic-engineering.jpg) | "Enzymes are used to isolate (cut out) the gene". Sticky ends and restriction enzyme appear only on Advanced Exploration. | Pass |
+
+`node tests/labels.mjs` applies the label rules to all 181 stop views: every stop on Foundation, Higher and Advanced Exploration, plus Higher in All-labels mode. The rules are:
+- at most 5 principal labels (7 on Advanced Exploration) and at most 3 markers;
+- no overlapping labels and no crossing leader lines;
+- nothing outside the view;
+- no principal label on the specimen's core.
+
+Result: **all pass, no errors**.
+
+Known compromise: some labels sit beside the specimen with a leader that crosses part of it, for example "base" in the simple nucleotide. Crossing the specimen is allowed; covering its core is not.
+
+The V1.0 gallery below shows the V1.0 views. Where V1.1 changed a view, the V1.1 table above takes precedence.
+
+## Gallery (V1.0)
 
 | Image | Checked for | Result |
 |---|---|---|

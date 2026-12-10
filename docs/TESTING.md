@@ -40,7 +40,19 @@ node tests/stops-shots.mjs docs/screenshots c6-punnett c3-crossing
 
 `tests/viewer.html?env=dna` shows a single environment on its own, which is useful for scene work. `node tools/gen-docs.mjs` regenerates the data-derived documents.
 
-## Results (last run, 9 December 2026)
+## V1.1 results (10 December 2026)
+
+| Suite | What it checks | Result |
+|---|---|---|
+| `node --test tests/*.test.mjs` | The V1.0 genetics and data tests, plus `tests/v11.test.mjs`. The new file checks dAMP composition, bond lengths and clashes; that every stop's label keys exist in its scene; that no GCSE stop text, hotspot or question needs one of 30 advanced terms; that Advanced Exploration questions are never in a challenge; pathway visibility; the four protein stages; and the corrected DNA-length statement. | **29 pass, 0 fail** |
+| `node tests/labels.mjs [W H]` | Label regression on 181 stop views: Foundation, Higher and Advanced Exploration, plus Higher in All-labels mode | **All label rules pass, no errors** (1366×768) |
+| `node tests/v11-shots.mjs <dir> [W H]` | The 14 acceptance views (organisation, nucleus, DNA ×3, nucleotide ×2, protein ×4, meiosis, inheritance, genetic engineering) | Captured at 1366×768, 1280×800, 1536×864 and 1920×1080 with **no errors**. Inspected; see VISUAL_ACCEPTANCE.md |
+
+**Pathway checks.** `tests/v11-shots.mjs` and `tests/labels.mjs` both show that changing the pathway changes what is shown. On `c2-helix`, Foundation shows the GCSE labels only, while Advanced Exploration adds ends, grooves, scale bars and the Advanced paragraph. The meiosis and genetic-engineering steppers switch between GCSE and technical wording. `challengeFor()` excludes tier-A questions on every pathway, and `questionTierOk()` hides them outside Advanced Exploration.
+
+**Preserved.** Simulations, investigations, missions, accessibility settings and saved progress are unchanged. The storage keys are the same, and the old `labels: true/false` setting migrates to `labelMode`.
+
+## V1.0 results (9 December 2026)
 
 | Suite | What it checks | Result |
 |---|---|---|
