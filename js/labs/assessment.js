@@ -1,16 +1,16 @@
 /** Exam practice, checkpoint challenges, extended responses and maths skills. */
 import { h, fmt, table, select, announce } from '../ui/dom.js';
-import { QUESTIONS, EXTENDED, challengeFor } from '../data/questions.js';
+import { QUESTIONS, EXTENDED, challengeFor, questionTierOk } from '../data/questions.js';
 import { CHECKPOINTS } from '../data/stops.js';
 import { MISCONCEPTIONS } from '../data/misconceptions.js';
 import { graphFigure } from '../ui/graph.js';
 
-const tierOk = (q, pathway) => q.tier !== 'H' || pathway === 'higher' || pathway === 'advanced';
+const tierOk = questionTierOk;
 
 /** Render one question item; onAnswer(correct:boolean). */
 export function questionCard(q, { onAnswer, n } = {}) {
   const fb = h('div', { class: 'feedback', 'aria-live': 'polite' });
-  const tags = h('p', { class: 'qtags' }, h('span', { class: 'tag' }, q.ao), h('span', { class: 'tag' }, q.marks + (q.marks === 1 ? ' mark' : ' marks')), q.tier === 'H' ? h('span', { class: 'tag ht' }, 'Higher Tier') : null, q.sep ? h('span', { class: 'tag sep' }, 'Biology only') : null, ...q.spec.map(s => h('span', { class: 'tag ghost' }, s)));
+  const tags = h('p', { class: 'qtags' }, h('span', { class: 'tag' }, q.ao), h('span', { class: 'tag' }, q.marks + (q.marks === 1 ? ' mark' : ' marks')), q.tier === 'H' ? h('span', { class: 'tag ht' }, 'Higher Tier') : q.tier === 'A' ? h('span', { class: 'tag beyond' }, 'Advanced Exploration (not needed for GCSE marks)') : null, q.sep ? h('span', { class: 'tag sep' }, 'Biology only') : null, ...q.spec.map(s => h('span', { class: 'tag ghost' }, s)));
   const name = 'q_' + q.id;
   let body, getAnswer;
   if (q.type === 'mcq') {

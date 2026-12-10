@@ -23,7 +23,7 @@ Expedition 9 of the *Biology Expeditions* series. It is an interactive 3D field 
 | Investigations | 6, each with 11 stages from objective to feedback. Data are simulated and labelled as such. This topic has **no AQA required practical**, and none is labelled as one. |
 | Assessment | 116 questions (AO1 / AO2 / AO3 ≈ 42 / 38 / 20 % of marks), 9 extended responses with levels mark schemes and self-assessment, a maths-skills set and 9 checkpoint challenges |
 | Support | 69-term glossary (syllables and word roots), 29 misconceptions linked to the content, field journal (print and export), certificate |
-| Pathways | KS3 bridge, Foundation, Higher, Advanced, each in Express, Core or Full length, in guided or free mode, plus 14 missions |
+| Pathways | KS3 bridge, Foundation, Higher (the default: all examinable content) and Advanced Exploration (optional detail beyond GCSE, never needed for marks), each in Express, Core or Full length, in guided or free mode, plus 14 missions |
 
 Tiers are labelled throughout as **Core**, **HT** (Higher Tier only), **Supporting** and **Beyond**. Separate-Biology-only content is marked separately from tier.
 
@@ -41,6 +41,7 @@ Mitosis and stem cells are taught in the Cellular Expedition, hormones and IVF i
 - Full keyboard control. **N** / **P** move to the next or previous stop, **M** opens the map, **H** jumps to hotspots and **Esc** closes panels.
 - Settings for reduced motion, high contrast, large text, a dyslexia-friendly font, read-aloud and syllable splitting.
 - Every 3D view has a text list of its hotspots. Every graph has a text description.
+- Labels (V1.1): each stop shows 3–5 key labels for its one objective; the **🏷 Labels** button cycles Key labels / All labels / Labels off. Labels never overlap, never cover the specimen's centre, and leader lines never cross.
 - Information is never carried by colour alone (letters, patterns and labels too), and nothing flashes.
 - There is a low-graphics mode (`?quality=low` or Settings) and a text-only fallback if WebGL is unavailable.
 

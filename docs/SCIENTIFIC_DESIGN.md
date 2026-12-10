@@ -2,6 +2,22 @@
 
 This document records the modelling decisions behind each environment. The aim is that what students see is accurate at GCSE level. Where a simplification is needed, it is stated in the app, not hidden.
 
+## V1.1: progressive disclosure
+
+- **Labels.** Each scene label has a key and a curriculum tier (`labelSprite(text, { key, tier, data })`). Each stop lists its 3–5 principal keys. The label manager (`js/ui/labels.js`):
+  - shows only those keys in Key-labels mode;
+  - hides HT labels on Foundation and Advanced labels outside Advanced Exploration;
+  - keeps the specimen's projected core clear (`view.focus`);
+  - rejects leader lines that cross other leaders or pass through labels.
+
+  Specimen readouts (Punnett entries, allele letters, status lines) are data labels: always shown, never counted in the budget.
+- **Genome journey.** One scene with six stations, each at its own scale and labelled so. Chromatin is 46 thin random-walk threads seeded from territory centres. This is a simplified model of chromosome territories, not real 3-D positions. The condensation transition replaces each thread with a copied, condensed chromosome.
+- **Nucleotide.** The schematic uses the textbook convention: circle (phosphate), pentagon (sugar), rectangle (base). The detailed dAMP model has correct composition (C10 N5 O6 P, H omitted) and connectivity. Its ribose is a regular pentagon on the N9–C1′ axis and its phosphate a true tetrahedron. Bond lengths are 1.34–1.60 Å and no non-bonded pair is closer than 2.27 Å (unit-tested). The layout is flattened for legibility, so it is not a crystal conformation.
+- **Protein synthesis.** The same `translate(MODEL_GENE)` result drives all four stages:
+  - 13 triplets code for amino acids, and the 14th codes for none;
+  - the readouts state this without the word "codon" (except on Advanced Exploration);
+  - the folded shape is schematic, and the scene says it does not predict folding.
+
 ## One model, many views
 
 Everything that involves a sequence, a chromosome, a cross or a population is computed in **`js/sim/genetics.js`**. That file contains pure functions with no DOM and no Three.js. The 3D scenes, activities, simulators, investigations and answer keys all call the same functions, so an animation can never disagree with the numbers beside it or with the marked answer. The core is unit-tested in `tests/genetics.test.mjs` (17 tests).

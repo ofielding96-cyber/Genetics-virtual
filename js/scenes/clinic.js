@@ -74,7 +74,7 @@ export function buildClinic({ quality = 'high' } = {}) {
   for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
     if (!r && !c) continue; const p = V((c - 1) * T, 0.2 + (1 - r) * T, 0);
     const t = new THREE.Mesh(new THREE.BoxGeometry(T - 0.08, T - 0.08, 0.05), bioMat({ color: r && c ? (sq.cells[r - 1][c - 1] === 'XY' ? 0x2d5a6a : 0x6a4a2a) : 0x2a5856 })); t.position.copy(p); s3.add(t);
-    const l = labelSprite(!r ? sq.cols[c - 1] : !c ? sq.rows[r - 1] : `${sq.cells[r - 1][c - 1]} ${sq.cells[r - 1][c - 1] === 'XY' ? 'boy' : 'girl'}`, { kind: 'small', priority: 6 }); l.position.copy(p).add(V(0, 0, 0.1)); s3.add(l);
+    const l = labelSprite(!r ? sq.cols[c - 1] : !c ? sq.rows[r - 1] : `${sq.cells[r - 1][c - 1]} ${sq.cells[r - 1][c - 1] === 'XY' ? 'boy' : 'girl'}`, { kind: 'small', priority: 6, data: true }); l.position.copy(p).add(V(0, 0, 0.1)); s3.add(l);
   }
   lab('Sex determination: 23rd pair · probability of a boy = 1/2', V(X[3], 5.0, 0), { kind: 'title' });
 

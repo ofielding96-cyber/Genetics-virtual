@@ -17,10 +17,11 @@ import { load, save, clearAll, DEFAULT_PROGRESS, DEFAULT_SETTINGS } from './ui/s
 import { h, $, $$, dialog, announce, slider, select, checkbox, topDialog, fmt } from './ui/dom.js';
 import { resolveLab } from './labs/index.js';
 import { LabelManager } from './ui/labels.js';
-import { MEIOSIS_STAGES, MITOSIS_STAGES } from './scenes/meiosis.js';
-import { PROTEIN_STEPS } from './scenes/protein.js';
-import { GE_STEPS } from './scenes/biotech.js';
+import { MEIOSIS_STAGES, MITOSIS_STAGES, stageName } from './scenes/meiosis.js';
+import { PROTEIN_STAGES } from './scenes/protein.js';
+import { GE_STEPS, geName } from './scenes/biotech.js';
 import { ACC_STEPS } from './scenes/cloning.js';
+import { JOURNEY } from './scenes/genome.js';
 import { MODEL_GENE, TRAITS, BREEDING_SCENARIOS, clean, compareMutation, substitute, insertBase, deleteBase, translate, aa3 } from './sim/genetics.js';
 
 const params = new URLSearchParams(location.search);
@@ -70,14 +71,35 @@ const app = {
 window.__app = app;
 
 /* ────────────────────────────── settings */
+/**
+ * Label modes (V1.1 progressive disclosure): 'key' = the stop's principal labels only (default); 'all' = every label the
+ * pathway allows (independent exploration); 'off'. The pathway sets the curriculum tier of labels (see js/ui/labels.js).
+ */
+const LABEL_MODES = ['key', 'all', 'off'];
+const LABEL_MODE_TEXT = { key: 'Key labels', all: 'All labels', off: 'Labels off' };
+/** Curriculum tier used by scenes and labels: KS3 and Foundation hide HT detail; only Advanced Exploration shows 'adv'. */
+const tierOf = p => (p === 'ks3' ? 'foundation' : p);
+function applyLabelContext() {
+  const stop = current && stopById(current);
+  const view = stop && env?.views?.[stop.view];
+  labels?.setContext({ mode: settings.labelMode, tier: tierOf(app.pathway), keys: stop?.labels || [], focus: view?.focus || null });
+  if (env && stop) env.setOption?.('tier', tierOf(app.pathway));
+  if (markerEls.length) applyMarkerCap();
+}
+/** At most MAX_MARKERS hotspot markers at once in key-label mode; all of them in 'all' mode (the panel list always has every one). */
+const MAX_MARKERS = 3;
+function applyMarkerCap() { markerEls.forEach((m, i) => { m.capped = settings.labelMode !== 'all' && i >= MAX_MARKERS && !m.selected; }); }
 function applySettings() {
   const b = document.body.classList;
   b.toggle('reduce-motion', !!settings.reducedMotion); b.toggle('high-contrast', !!settings.highContrast);
+  if (!LABEL_MODES.includes(settings.labelMode)) settings.labelMode = settings.labels === false ? 'off' : 'key';
+  settings.labels = settings.labelMode !== 'off';
   b.toggle('large-text', !!settings.largeText); b.toggle('dyslexia', !!settings.dyslexia); b.toggle('no-labels', !settings.labels);
   if (engine) engine.reducedMotion = !!settings.reducedMotion;
   env?.setOption?.('labels', !!settings.labels);
-  if (labels) { labels.setEnabled(!!settings.labels); requestAnimationFrame(() => labels.measure()); }
-  const lt = document.getElementById('btn-labels'); if (lt) { lt.setAttribute('aria-pressed', settings.labels ? 'true' : 'false'); lt.querySelector('.tl').textContent = settings.labels ? 'Labels on' : 'Labels off'; }
+  applyLabelContext();
+  if (labels) requestAnimationFrame(() => labels.measure());
+  const lt = document.getElementById('btn-labels'); if (lt) { lt.setAttribute('aria-pressed', settings.labels ? 'true' : 'false'); lt.querySelector('.tl').textContent = LABEL_MODE_TEXT[settings.labelMode]; }
   save('settings', settings);
 }
 applySettings();
@@ -88,7 +110,7 @@ function settingsDialog() {
     checkbox({ label: t('settingsContrast'), checked: settings.highContrast, onChange: v => { settings.highContrast = v; applySettings(); } }),
     checkbox({ label: t('settingsLarge'), checked: settings.largeText, onChange: v => { settings.largeText = v; applySettings(); engine?.resize(); } }),
     checkbox({ label: t('settingsDyslexia'), checked: settings.dyslexia, onChange: v => { settings.dyslexia = v; applySettings(); } }),
-    checkbox({ label: t('settingsLabels'), checked: settings.labels, onChange: v => { settings.labels = v; applySettings(); } }),
+    select({ label: t('settingsLabels'), value: settings.labelMode, options: LABEL_MODES.map(m => [m, LABEL_MODE_TEXT[m] + (m === 'key' ? ' (recommended)' : m === 'all' ? ' (independent exploration)' : '')]), onChange: v => { settings.labelMode = v; applySettings(); } }),
     checkbox({ label: t('settingsSyllables'), checked: settings.syllables, onChange: v => { settings.syllables = v; applySettings(); } }),
     slider({ label: t('settingsRate'), min: 0.6, max: 1.4, step: 0.1, value: settings.rate, format: v => v.toFixed(1) + '×', onInput: v => { settings.rate = v; applySettings(); } }),
     checkbox({ label: t('settingsLow'), checked: quality === 'low', onChange: v => { settings.lowGraphics = v; applySettings(); const u = new URL(location.href); u.searchParams.delete('quality'); if (v) u.searchParams.set('quality', 'low'); location.href = u.toString(); } })
@@ -209,14 +231,14 @@ function buildMarkers(stop) {
     layer.append(b, lbl); markerEls.push({ el: b, lbl, anchor, id: hs.id, name: hs.anchor });
     hsl.push({ id: hs.id, anchor, el: lbl, dot: b });
   });
-  labels?.setHotspots(hsl);
+  labels?.setHotspots(hsl); applyMarkerCap();
 }
 function updateMarkers() {
   if (!engine) return;
   const w = engine.container.clientWidth, hgt = engine.container.clientHeight;
   for (const m of markerEls) {
     const p = engine.project(m.anchor);
-    const vis = p.visible && p.x > 8 && p.x < w - 8 && p.y > 8 && p.y < hgt - 8 && !env?.anchorHidden?.(m.name);
+    const vis = !m.capped && p.visible && p.x > 8 && p.x < w - 8 && p.y > 8 && p.y < hgt - 8 && !env?.anchorHidden?.(m.name);
     m.el.style.display = vis ? '' : 'none';
     if (vis) m.el.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`, m.el.style.left = '0', m.el.style.top = '0';
   }
@@ -231,7 +253,7 @@ function stopText(stop) {
   else {
     parts.push(h('p', {}, T.gcse));
     if (T.higher && (p === 'higher' || p === 'advanced' || session.mission)) parts.push(h('p', { class: 'extra' }, h('span', { class: 'tag higher' }, 'HT'), ' ', T.higher));
-    if (T.advanced && p === 'advanced') parts.push(h('p', { class: 'extra adv' }, h('span', { class: 'tag beyond' }, 'Enrichment'), ' ', T.advanced));
+    if (T.advanced && p === 'advanced') parts.push(h('p', { class: 'extra adv' }, h('span', { class: 'tag beyond' }, 'Advanced Exploration'), ' ', T.advanced));
   }
   return parts;
 }
@@ -310,35 +332,56 @@ function controlFor(k, stop) {
   const o = stop.options || {};
   const set = (key, val) => app.setEnvOption(key, val);
   switch (k) {
+    /* genome: the organisation journey (V1.1) */
+    case 'journey': {
+      const fly = v => { const vw = env?.views?.[v]; if (vw && envId === 'genome') engine.flyTo(vw, settings.reducedMotion ? 0 : 1.4); };
+      const more = h('details', { class: 'more' }, h('summary', {}, 'More detail about this step'), h('p', { id: 'journey-more' }, JOURNEY[o.journey ?? 0].more));
+      const go = v => { set('journey', v); fly(JOURNEY[v].view); const mp = more.querySelector('p'); mp.textContent = JOURNEY[v].more; };
+      return h('div', {}, stepper({ label: 'Journey', names: JOURNEY.map(j => j.name), value: o.journey ?? 0, onSet: go, getStep: () => envId === 'genome' ? env?.getState?.().journey : null }),
+        liveDL('genome', st => [['Now', st.journeyStep], ['How it fits', st.journeyText]]), more,
+        h('div', { class: 'row' }, h('button', { class: 'btn small ghost', onclick: () => { set('gene', true); fly('overview'); announce('Overview: the whole hierarchy from body to gene.'); } }, '🔭 Show the whole hierarchy')));
+    }
+    case 'condense': {
+      let on = false; const b = h('button', { class: 'btn small', 'aria-pressed': 'false' }, '▶ Show chromosomes condensing before division');
+      b.onclick = () => { on = !on; set('condense', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? '↺ Back to long, thin chromatin' : '▶ Show chromosomes condensing before division'; };
+      return h('div', {}, b, h('p', { class: 'hint' }, 'Between divisions, chromosomes are long and thin (chromatin). Before a cell divides, each one is copied and coils up into a short, thick chromosome.'));
+    }
+    case 'chrNumbers': return h('div', {}, checkbox({ label: 'Chromosome inspector: show the chromosome numbers', checked: !!o.numbers, onChange: v => { set('numbers', v); labels?.setContext({ keys: [...(stopById(current)?.labels || []), ...(v ? ['chrNum'] : [])] }); labels?.measure(); } }),
+      h('p', { class: 'hint' }, 'Chromosomes are numbered roughly from largest (1) to smallest; pair 23 is the sex chromosomes.'));
     /* genome */
     case 'sex': return h('div', {}, select({ label: 'Sex chromosomes', value: o.sex ?? 'XX', options: [['XX', 'XX (female)'], ['XY', 'XY (male)']], onChange: x => set('sex', x) }),
       liveDL('genome', st => [['Chromosomes', `${st.chromosomes} (${st.pairs} pairs)`], ['Pairs that only control characteristics', st.autosomePairs], ['Sex chromosomes', st.sexChromosomes]]));
     /* DNA */
     case 'dnaSpin': return checkbox({ label: 'Rotate the helix', checked: settings.reducedMotion ? false : o.spin !== false, onChange: v => set('spin', v) });
     case 'dnaPart': return select({ label: 'Highlight', value: o.part ?? 'all', options: [['all', 'Everything'], ['backbone', 'Sugar–phosphate backbones'], ['bases', 'Bases (pairs across the middle)'], ['phosphate', 'Phosphate groups'], ['sugar', 'Sugars']], onChange: x => set('part', x) });
-    case 'hbonds': return h('div', {}, checkbox({ label: 'Show the weak bonds between paired bases (enrichment: 2 for A–T, 3 for C–G)', checked: !!o.hbonds, onChange: v => set('hbonds', v) }),
+    case 'hbonds': return h('div', {}, app.pathway === 'advanced' ? checkbox({ label: 'Advanced Exploration: show the hydrogen bonds between paired bases (2 for A–T, 3 for C–G)', checked: !!o.hbonds, onChange: v => set('hbonds', v) }) : null,
       h('p', { class: 'hint' }, 'Try the Base-pair builder activity to make the second strand yourself.'));
+    case 'nucleotideView': return h('div', {}, select({ label: 'Nucleotide model', value: o.nucleotideView ?? 'schematic', options: [['schematic', 'Simple model (GCSE): phosphate, sugar, base'], ['detailed', 'Detailed molecular model (optional, beyond GCSE)']], onChange: x => set('nucleotideView', x) }),
+      h('p', { class: 'hint' }, 'For GCSE you need to know that a nucleotide is a sugar, a phosphate group and one of four bases. You never need to identify atoms.'));
+    case 'dnaScale': return checkbox({ label: 'Scale inspector: show the width of the helix and one complete turn', checked: !!o.scale, onChange: v => set('scale', v) });
     case 'geneToggle': return h('div', {}, checkbox({ label: 'Mark the gene', checked: o.gene !== false, onChange: v => set('gene', v) }),
       liveDL('dna', st => [['Length shown', `${st.bp} base pairs`], ['Model gene', `${st.geneLength} base pairs → ${st.geneLength / 3} triplets`], ['Real genes', 'usually thousands of base pairs']]));
     /* meiosis */
     case 'meiosisStep': {
-      const names = () => (env?.getState?.().mode === 'mitosis' || o.mode === 'mitosis' ? MITOSIS_STAGES : MEIOSIS_STAGES).map(s => s.name);
+      const names = () => (env?.getState?.().mode === 'mitosis' || o.mode === 'mitosis' ? MITOSIS_STAGES : MEIOSIS_STAGES).map(s => stageName(s, tierOf(app.pathway)));
       return h('div', {}, stepper({ label: 'Stage', names: names(), value: o.jump ?? 0, onSet: v => set('stage', v), getStep: () => envId === 'meiosis' ? env?.getState?.().stage : null }),
         h('div', { class: 'row' }, playButton(stop, { label: 'Play all stages' }), h('button', { class: 'btn small ghost', onclick: () => set('replay', true) }, '↺ Replay')),
-        liveDL('meiosis', st => [['Stage', `${st.stage + 1} of ${st.stages}: ${st.stageName}`], ['What happens', st.text], ['Cells', st.cells], ['Chromosomes per cell', st.chromosomesPerCell], ['Chromatids per cell', st.chromatidsPerCell], ['Sets of chromosomes', st.ploidy],
+        liveDL('meiosis', st => [['Stage', `${st.stage + 1} of ${st.stages}: ${st.stageName}`], ['What happens', st.text], ['Cells', st.cells], ['Chromosomes per cell', st.chromosomesPerCell], app.pathway === 'advanced' ? ['Chromatids per cell', st.chromatidsPerCell] : null, ['Sets of chromosomes', st.ploidy],
           st.stageId === 'gametes' ? ['Gametes (alleles)', st.gameteAlleles.join(' · ')] : null, st.stageId === 'gametes' ? ['Different gametes', `${st.distinctGametes} of 4`] : null]));
     }
     case 'reroll': return h('div', {}, h('button', { class: 'btn small', onclick: () => { set('reroll', true); announce('New random line-up'); } }, '🎲 New random arrangement'),
       liveDL('meiosis', st => [['Line-up (which side the maternal chromosome faces)', st.orientation.map((x, i) => `pair ${i + 1}: ${x ? 'left' : 'right'}`).join(', ')], ['Possible line-ups for 3 pairs', '2 × 2 × 2 = 8'], ['For 23 human pairs', '2²³ ≈ 8.4 million']]));
-    case 'crossover': return checkbox({ label: 'Crossing over (enrichment)', checked: o.crossover !== false, onChange: v => set('crossover', v) });
+    case 'alleles': return checkbox({ label: 'Show the alleles on each chromosome', checked: !!o.alleles, onChange: v => set('alleles', v) });
+    case 'crossover': return checkbox({ label: 'Crossing over (Advanced Exploration, beyond GCSE)', checked: o.crossover !== false, onChange: v => set('crossover', v) });
     case 'meiosisMode': return select({ label: 'Division', value: o.mode ?? 'meiosis', options: [['meiosis', 'Meiosis (makes gametes)'], ['mitosis', 'Mitosis (for comparison)']], onChange: x => { set('mode', x); if (current) renderPanel(current); } });
     /* reproduction */
     case 'fert': return h('div', {}, select({ label: 'Fertilisation', value: o.fert ?? 0, options: [[0, '1. Sperm swim towards the egg in the oviduct'], [1, '2. One sperm nucleus enters the egg'], [2, '3. Nuclei fuse: a zygote with 46 chromosomes']], onChange: x => set('fert', +x) }),
       liveDL('reproduction', st => [['Now', st.text], ['Egg', `${st.eggN} chromosomes`], ['Sperm', `${st.spermN} chromosomes`], ['Zygote', `${st.zygote2n} chromosomes (23 pairs)`], ['Where', 'oviduct (not the uterus)']]));
     /* protein */
-    case 'proteinStep': return h('div', {}, stepper({ label: 'Step', names: PROTEIN_STEPS.map(s => s.name), value: o.jump ?? 0, onSet: v => set('step', v), getStep: () => envId === 'protein' ? env?.getState?.().step : null }),
-      liveDL('protein', st => [['Gene (DNA)', st.gene.match(/.{3}/g).join(' ')], ['Amino acids joined', `${st.aminoAcidsJoined} of ${st.protein.length}`], st.complete ? ['Protein', st.protein.join('–')] : null]));
-    case 'proteinPlay': return h('div', { class: 'row' }, playButton(stop, { label: 'Play translation' }), h('button', { class: 'btn small ghost', onclick: () => set('codon', 0) }, '↺ Restart reading'));
+    case 'proteinStep':
+    case 'proteinStage': return h('div', {}, stepper({ label: 'Stage', names: PROTEIN_STAGES.map(s => s.name), value: o.pStage ?? 0, onSet: v => set('pStage', v), getStep: () => envId === 'protein' ? env?.getState?.().pStage : null }),
+      liveDL('protein', st => [['Stage', `${st.pStage + 1} of 4`], ['Amino acids joined', `${st.aminoAcidsJoined} of ${st.protein.length}`], st.complete ? ['Protein (amino acid order)', st.protein.join('–')] : null]));
+    case 'proteinPlay': return h('div', { class: 'row' }, playButton(stop, { label: 'Play: build the chain' }), h('button', { class: 'btn small ghost', onclick: () => set('codon', 0) }, '↺ Restart reading'));
     /* garden */
     case 'parents': {
       const tr = o.trait ?? 'flower'; const g = GENOTYPES(tr); const T = TRAITS[tr];
@@ -379,7 +422,7 @@ function controlFor(k, stop) {
         h('p', { class: 'hint' }, t('simulated')));
     }
     /* biotech and cloning */
-    case 'geStep': return h('div', {}, stepper({ label: 'Step', names: GE_STEPS.map(s => s.name), value: o.step ?? 0, onSet: v => { set('step', v); const vw = env?.views?.[GE_STEPS[v].id]; if (vw && engine) engine.flyTo(vw, settings.reducedMotion ? 0 : 1.2); }, getStep: () => envId === 'biotech' ? env?.getState?.().step : null }));
+    case 'geStep': return h('div', {}, stepper({ label: 'Step', names: GE_STEPS.map(s => geName(s, tierOf(app.pathway))), value: o.step ?? 0, onSet: v => { set('step', v); const vw = env?.views?.[GE_STEPS[v].id]; if (vw && engine) engine.flyTo(vw, settings.reducedMotion ? 0 : 1.2); }, getStep: () => envId === 'biotech' ? env?.getState?.().step : null }));
     case 'acc': return h('div', {}, stepper({ label: 'Adult cell cloning', names: ACC_STEPS, value: o.acc ?? 0, onSet: v => set('acc', v), getStep: () => envId === 'cloning' ? env?.getState?.().acc : null }),
       h('p', { class: 'hint' }, 'The clone gets its nucleus (its genes) from the body cell donor — not from the egg donor or the host mother.'));
   }
@@ -393,7 +436,7 @@ function mutateControl(stop) {
   const out = h('div', { 'aria-live': 'polite' });
   let pos = 13;
   const posSel = h('select', { id: 'mut-pos' });
-  const kind = select({ label: 'Change', value: 'sub', options: [['sub', 'Substitution (swap one base)'], ['ins', 'Insertion (add one base) — enrichment'], ['del', 'Deletion (remove one base) — enrichment']] });
+  const kind = select({ label: 'Change', value: 'sub', options: [['sub', 'Substitution (swap one base)'], ['ins', 'Insertion (add one base): modelling, HT'], ['del', 'Deletion (remove one base): modelling, HT']] });
   const baseSel = select({ label: 'New base', value: 'G', options: ['A', 'T', 'C', 'G'].map(b => [b, b]) });
   const drawSeq = () => {
     posSel.replaceChildren(...seq.split('').map((b, i) => h('option', { value: i, selected: i === pos ? true : null }, `Base ${i + 1} (${b}) in triplet ${Math.floor(i / 3) + 1}`)));
@@ -418,8 +461,8 @@ function mutateControl(stop) {
 function openHotspot(stop, hs, fromMarker) {
   state.hotspots[hs.id] = Date.now(); app.saveProgressSoon();
   $$('#hs-list button').forEach(b => { const on = b.dataset.hs === hs.id; b.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) b.classList.add('seen'); });
-  markerEls.forEach(m => { m.el.classList.toggle('on', m.id === hs.id); m.lbl?.classList.toggle('on', m.id === hs.id); if (m.id === hs.id) m.el.classList.add('seen'); });
-  labels?.select(hs.id);
+  markerEls.forEach(m => { m.selected = m.id === hs.id; m.el.classList.toggle('on', m.selected); m.lbl?.classList.toggle('on', m.selected); if (m.selected) m.el.classList.add('seen'); });
+  labels?.select(hs.id); applyMarkerCap();
   const ins = $('#inspector'); if (!ins) return;
   const parts = [h('h4', { tabindex: '-1' }, hs.title), h('p', { class: 'crumb' }, ...levelTag(hs.level, hs.sep), ...(hs.spec || []).map(s => h('span', { class: 'tag ghost' }, s))), h('p', {}, hs.body)];
   if (hs.check) parts.push(miniCheck(hs));
@@ -463,10 +506,10 @@ async function goto(stopId, { fly = true } = {}) {
   await showEnvironment(stop.env, stop);
   if (current !== stop.id) return;
   if (env) {
-    applyStopOptions(stop);
+    applyStopOptions(stop); applyLabelContext();
     const view = env.views[stop.view] || env.views.overview;
     if (fly) await engine.flyTo(view, settings.reducedMotion ? 0 : 1.6); else engine.flyTo(view, 0);
-    buildMarkers(stop); updateHud(stop.env, stop);
+    buildMarkers(stop); applyLabelContext(); updateHud(stop.env, stop);
   }
 }
 function step(d) {
@@ -553,7 +596,7 @@ function toolsMenu() {
   });
   document.addEventListener('click', e => { if (!m.hidden && !m.contains(e.target) && !b.contains(e.target)) closeMenu(); });
 }
-const SHORTCUTS = [['N', 'Next stop'], ['P', 'Previous stop'], ['M', 'Route map'], ['L', 'Labels on / off'], ['J', 'Field journal'], ['G', 'Glossary'], ['S', 'Genetics simulators'], ['R', 'Read aloud / stop'], ['H', 'Jump to points of interest'], ['K', 'Pause / play animation'], ['1–9', 'Go to checkpoint'], ['V', 'Focus the 3D view; then arrow keys rotate and + / − zoom'], ['Esc', 'Close a dialog or menu'], ['?', 'This list']];
+const SHORTCUTS = [['N', 'Next stop'], ['P', 'Previous stop'], ['M', 'Route map'], ['L', 'Labels: key / all / off'], ['J', 'Field journal'], ['G', 'Glossary'], ['S', 'Genetics simulators'], ['R', 'Read aloud / stop'], ['H', 'Jump to points of interest'], ['K', 'Pause / play animation'], ['1–9', 'Go to checkpoint'], ['V', 'Focus the 3D view; then arrow keys rotate and + / − zoom'], ['Esc', 'Close a dialog or menu'], ['?', 'This list']];
 function shortcutsDialog() { dialog({ title: t('shortcuts'), content: h('table', { class: 'data' }, h('tbody', {}, SHORTCUTS.map(([k, d]) => h('tr', {}, h('th', { scope: 'row' }, h('kbd', {}, k)), h('td', {}, d))))) }); }
 export function rendererInfo(renderer) {
   try { const gl = renderer.getContext(); const ext = gl.getExtension('WEBGL_debug_renderer_info'); const name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
@@ -604,14 +647,14 @@ function showStart() {
 }
 function readStartForm() {
   const f = new FormData($('#start-form'));
-  state.pathway = f.get('pathway') || 'foundation'; state.length = f.get('length') || 'core'; state.mode = f.get('mode') || 'guided';
+  state.pathway = f.get('pathway') || 'higher'; state.length = f.get('length') || 'core'; state.mode = f.get('mode') || 'guided';
   session.pathway = session.length = session.mode = null; session.mission = null;
 }
 async function enterApp(firstStop, { intro = false, lab = null } = {}) {
   $('#start').hidden = true; $('#app').hidden = false;
   if (hasGL && !engine) {
     engine = new Engine($('#gl'), { quality, reducedMotion: !!settings.reducedMotion });
-    labels = new LabelManager($('#labels'), { getHudRects }); labels.setEnabled(!!settings.labels); window.__labels = labels;
+    labels = new LabelManager($('#labels'), { getHudRects }); applyLabelContext(); window.__labels = labels;
     engine.onFrame(dt => { updateMarkers(); if (current && env) updateScaleBarThrottled(); });
     $('.view').setAttribute('tabindex', '0'); $('.view').setAttribute('aria-describedby', 'env-title view-alt');
     window.__engine = engine;
@@ -670,7 +713,7 @@ function wire() {
   $('#btn-scale').addEventListener('click', toggleScaleMenu);
   $('#ladder').addEventListener('keydown', e => { if (e.key === 'Escape') { closeScaleMenu(); $('#btn-scale').focus(); } });
   document.addEventListener('pointerdown', e => { if (!e.target.closest?.('.scale-menu')) closeScaleMenu(); });
-  $('#btn-labels').addEventListener('click', () => { settings.labels = !settings.labels; applySettings(); announce(settings.labels ? 'Labels shown' : 'Labels hidden'); });
+  $('#btn-labels').addEventListener('click', () => { settings.labelMode = LABEL_MODES[(LABEL_MODES.indexOf(settings.labelMode) + 1) % LABEL_MODES.length]; applySettings(); announce({ key: 'Key labels: the main labels for this stop', all: 'All labels shown', off: 'Labels hidden' }[settings.labelMode]); });
   $('#btn-journal').addEventListener('click', () => openLab('journal'));
   $('#btn-settings').addEventListener('click', settingsDialog);
   $('#btn-pause').addEventListener('click', () => setPaused(!app.paused));

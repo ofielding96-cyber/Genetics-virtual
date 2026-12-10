@@ -14,23 +14,25 @@ import { THREE, V, backdrop, lightRig, anchors, labelSprite, setLabelText, membr
 import { GPAL, chromatidMesh, colourChromatid } from './genkit.js';
 import { MODEL_PAIRS, modelCell, meiosis, mitosis, counts, chromatidAlleles, originAt, mulberry32, resetIds } from '../sim/genetics.js';
 
+/** name: the full description (Advanced Exploration); gcse: the GCSE wording (no stage or phase names needed: AQA 4.6.1.2). */
+export const stageName = (stg, tier) => (tier === 'advanced' ? stg.name : stg.gcse || stg.name);
 export const MEIOSIS_STAGES = [
-  { id: 'start', name: 'A body cell: 3 pairs of chromosomes (2n = 6)', text: 'One chromosome of each pair came from the mother (teal, plain) and one from the father (amber, banded).' },
-  { id: 'replicate', name: 'DNA is copied: each chromosome now has two identical sister chromatids', text: 'Still 6 chromosomes, but now 12 chromatids. The copies stay joined at the centromere.' },
-  { id: 'pair', name: 'Homologous chromosomes pair up', text: 'Each maternal chromosome lies beside its paternal partner. With crossing over on, matching sections are exchanged between non-sister chromatids (beyond GCSE).' },
-  { id: 'alignI', name: 'Meiosis I: the pairs line up across the middle of the cell', text: 'Which side each maternal chromosome faces is random for every pair: independent assortment.' },
-  { id: 'separateI', name: 'Meiosis I: chromosomes of each pair are pulled to opposite ends', text: 'Whole chromosomes (still two chromatids each) move apart. Sister chromatids stay together.' },
-  { id: 'twoCells', name: 'Two cells, each with 3 chromosomes: one from each pair', text: 'The chromosome number has halved. There is no DNA replication before the second division.' },
-  { id: 'alignII', name: 'Meiosis II: chromosomes line up in each cell', text: 'Each cell has one chromosome from each pair, made of two chromatids.' },
-  { id: 'separateII', name: 'Meiosis II: sister chromatids are pulled apart', text: 'The chromatids of each chromosome separate to opposite ends of each cell.' },
-  { id: 'gametes', name: 'Four haploid gametes (n = 3): one chromosome from each pair', text: 'Without crossing over, the two gametes from each cell of meiosis I are identical, but the two cells differ. With crossing over, all four are different. Across many cells, independent assortment alone gives 2³ = 8 combinations (2²³ in humans). In humans each gamete has 23 chromosomes.' }
+  { id: 'start', gcse: 'A body cell with 3 pairs of chromosomes', name: 'A body cell: 3 pairs of chromosomes (2n = 6)', text: 'One chromosome of each pair came from the mother (teal, plain) and one from the father (amber, banded).' },
+  { id: 'replicate', gcse: 'Copies of the genetic information are made', name: 'DNA is copied: each chromosome now has two identical sister chromatids', text: 'Still 6 chromosomes, but now 12 chromatids. The copies stay joined at the centromere.' },
+  { id: 'pair', gcse: 'Chromosomes line up beside their partners', name: 'Homologous chromosomes pair up', text: 'Each maternal chromosome lies beside its paternal partner. With crossing over on, matching sections are exchanged between non-sister chromatids (beyond GCSE).' },
+  { id: 'alignI', gcse: 'First division: the pairs line up in the middle', name: 'Meiosis I: the pairs line up across the middle of the cell', text: 'Which side each maternal chromosome faces is random for every pair: independent assortment.' },
+  { id: 'separateI', gcse: 'First division: one chromosome from each pair goes to each end', name: 'Meiosis I: chromosomes of each pair are pulled to opposite ends', text: 'Whole chromosomes (still two chromatids each) move apart. Sister chromatids stay together.' },
+  { id: 'twoCells', gcse: 'Two cells: the chromosome number has halved', name: 'Two cells, each with 3 chromosomes: one from each pair', text: 'The chromosome number has halved. There is no DNA replication before the second division.' },
+  { id: 'alignII', gcse: 'Second division: chromosomes line up in each cell', name: 'Meiosis II: chromosomes line up in each cell', text: 'Each cell has one chromosome from each pair, made of two chromatids.' },
+  { id: 'separateII', gcse: 'Second division: the copies of each chromosome separate', name: 'Meiosis II: sister chromatids are pulled apart', text: 'The chromatids of each chromosome separate to opposite ends of each cell.' },
+  { id: 'gametes', gcse: 'Four gametes, each with a single set of chromosomes: all different', name: 'Four haploid gametes (n = 3): one chromosome from each pair', text: 'Without crossing over, the two gametes from each cell of meiosis I are identical, but the two cells differ. With crossing over, all four are different. Across many cells, independent assortment alone gives 2³ = 8 combinations (2²³ in humans). In humans each gamete has 23 chromosomes.' }
 ];
 export const MITOSIS_STAGES = [
-  { id: 'start', name: 'Mitosis (for comparison): a body cell, 2n = 6', text: 'Mitosis makes body cells for growth and repair (Cellular Expedition).' },
-  { id: 'replicate', name: 'DNA is copied: 6 chromosomes, 12 chromatids', text: 'The same first step as meiosis.' },
-  { id: 'align', name: 'Chromosomes line up one by one (no pairing of homologues)', text: 'Homologous chromosomes do not pair up and there is no crossing over.' },
-  { id: 'separate', name: 'Sister chromatids are pulled apart', text: 'One division only.' },
-  { id: 'twoCells', name: 'Two genetically identical diploid cells (2n = 6)', text: 'Each daughter cell has the same chromosomes as the parent cell.' }
+  { id: 'start', gcse: 'Mitosis (for comparison): a body cell with 3 pairs', name: 'Mitosis (for comparison): a body cell, 2n = 6', text: 'Mitosis makes body cells for growth and repair (Cellular Expedition).' },
+  { id: 'replicate', gcse: 'Copies of the genetic information are made', name: 'DNA is copied: 6 chromosomes, 12 chromatids', text: 'The same first step as meiosis.' },
+  { id: 'align', gcse: 'Chromosomes line up one by one in the middle', name: 'Chromosomes line up one by one (no pairing of homologues)', text: 'Homologous chromosomes do not pair up and there is no crossing over.' },
+  { id: 'separate', gcse: 'The copies of each chromosome separate', name: 'Sister chromatids are pulled apart', text: 'One division only.' },
+  { id: 'twoCells', gcse: 'Two identical body cells, each with pairs of chromosomes', name: 'Two genetically identical diploid cells (2n = 6)', text: 'Each daughter cell has the same chromosomes as the parent cell.' }
 ];
 
 const PAIR_Y = [2.0, -0.5, -2.6];             // pair centres at the metaphase I equator
@@ -67,7 +69,7 @@ export function buildMeiosis({ quality = 'high' } = {}) {
       const rings = [], labels = [];
       p.loci.forEach(loc => {
         const y = (c - loc.pos) * L; const r = new THREE.Mesh(ringGeo, ringMat); r.position.y = y; r.userData.noOcclude = true; mesh.add(r); rings.push(r);
-        const l = labelSprite(loc[origin], { kind: 'small' }); l.position.set(0, y, 0.2); mesh.add(l); labels.push(l);
+        const l = labelSprite(loc[origin], { kind: 'small', data: true }); l.position.set(0, y, 0.2); mesh.add(l); labels.push(l);
       });
       chromos.push({ id, pair: p.pair, pi, origin, sis, mesh, L, c, rings, labels, colouredFor: null });
     }
@@ -88,8 +90,8 @@ export function buildMeiosis({ quality = 'high' } = {}) {
 
   // ── labels
   const title = labelSprite('', { kind: 'status', priority: 5 }); title.position.set(0, 4.9, 0); group.add(title);
-  const gameteLabels = [0, 1, 2, 3].map(() => { const l = labelSprite('', { kind: 'small', priority: 3 }); group.add(l); return l; });
-  const cellLabels = [0, 1].map(() => { const l = labelSprite('', { kind: 'small', priority: 2 }); group.add(l); return l; });
+  const gameteLabels = [0, 1, 2, 3].map(() => { const l = labelSprite('', { kind: 'small', priority: 3, data: true }); group.add(l); return l; });
+  const cellLabels = [0, 1].map(() => { const l = labelSprite('', { kind: 'small', priority: 2, data: true }); group.add(l); return l; });
 
   /* ───── layouts: each returns { p: centromere position, q: orientation, s: scale, v: visibility } for a chromatid */
   const qUp = new THREE.Quaternion();
@@ -191,7 +193,7 @@ export function buildMeiosis({ quality = 'high' } = {}) {
     pos.needsUpdate = true; spindle.visible = w > 0; poles.forEach((m, i) => { m.visible = !!pl[i]; if (pl[i]) m.position.copy(pl[i]); });
     // labels
     const near = Math.round(x); const stg = st[near];
-    setLabelText(title, `${near + 1}/${st.length} · ${stg.name}`);
+    setLabelText(title, `${near + 1}/${st.length} · ${stageName(stg, S.tier)}`);
     const gl = S.mode === 'meiosis' && x > 7.8;
     gameteLabels.forEach((l, i) => {
       l.visible = gl; if (!gl) return;
@@ -256,13 +258,14 @@ export function buildMeiosis({ quality = 'high' } = {}) {
       else if (k === 'orientation') { S.orientation = Array.isArray(v) ? v.map(x => (x ? 1 : 0)) : null; runSim(); }
       else if (k === 'reroll') { S.seed = (S.seed * 7 + 13) % 100003; S.orientation = null; runSim(); for (const ch of chromos) ch.colouredFor = null; }
       else if (k === 'alleles') S.alleles = !!v;
+      else if (k === 'tier') S.tier = v;
       else if (k === 'replay') { S.stage = S.target = 0; S.playing = true; }
       apply();
     },
     getState() {
       const st = stagesOf(); const k = Math.round(S.stage); const c = stateCounts();
       const gam = sim.gametes.map(g => g.chromosomes.map(ch => ({ id: ch.id, chromatid: ch.chromatids[0].id, alleles: chromatidAlleles(ch, ch.chromatids[0]).join(''), recombinant: !!ch.chromatids[0].recombinant })));
-      return { mode: S.mode, stage: k, stageId: st[k].id, stageName: st[k].name, text: st[k].text, stages: st.length, settled: Math.abs(S.stage - S.target) < 1e-3, playing: S.playing,
+      return { mode: S.mode, stage: k, stageId: st[k].id, stageName: stageName(st[k], S.tier), text: st[k].text, stages: st.length, settled: Math.abs(S.stage - S.target) < 1e-3, playing: S.playing,
         cells: c.cells, chromosomesPerCell: c.perCell.chromosomes, chromatidsPerCell: c.perCell.chromatids, ploidy: c.perCell.ploidy,
         orientation: sim.orientation.slice(), crossover: S.crossover, gametes: gam, gameteAlleles: gam.map(g => g.map(x => x.alleles).join(' ')), distinctGametes: new Set(gam.map(g => g.map(x => x.alleles).join(' '))).size,
         mitosisIdentical: JSON.stringify(mito.cells[0].chromosomes.map(c => c.id)) === JSON.stringify(mito.cells[1].chromosomes.map(c => c.id)) };

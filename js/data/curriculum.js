@@ -100,7 +100,7 @@ export const LEVELS = {
   core: { label: 'GCSE Core', short: 'Core', desc: 'Required for both tiers.' },
   higher: { label: 'Higher Tier only', short: 'HT', desc: 'Assessed on Higher Tier papers only.' },
   support: { label: 'Supporting scientific context', short: 'Context', desc: 'Helps understanding; not directly required by these specification points (or taught mainly in another expedition).' },
-  beyond: { label: 'Beyond GCSE', short: 'Enrichment', desc: 'A-level style enrichment. Never needed for GCSE missions or assessments.' }
+  beyond: { label: 'Beyond GCSE', short: 'Advanced Exploration', desc: 'Advanced Exploration: optional molecular detail beyond GCSE. Never needed for GCSE missions, questions or completion.' }
 };
 
 /** Cross-expedition coverage: which app in the series is the main home for each topic. */

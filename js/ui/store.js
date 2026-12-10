@@ -18,9 +18,9 @@ export function clearAll() {
   for (const k of Object.keys(mem)) delete mem[k];
 }
 export const DEFAULT_PROGRESS = {
-  version: 1, started: false, pathway: 'foundation', length: 'core', mode: 'guided', current: null,
+  version: 1, started: false, pathway: 'higher', length: 'core', mode: 'guided', current: null,
   visited: {}, hotspots: {}, checks: {}, challenges: {}, badges: {}, labs: {}, exam: {}, er: {}, journal: [], name: ''
 };
 export const DEFAULT_SETTINGS = {
-  reducedMotion: null, highContrast: false, largeText: false, dyslexia: false, labels: true, syllables: true, rate: 1, lowGraphics: false
+  reducedMotion: null, highContrast: false, largeText: false, dyslexia: false, labels: true, labelMode: 'key', syllables: true, rate: 1, lowGraphics: false
 };

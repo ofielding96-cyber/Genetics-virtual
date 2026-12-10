@@ -257,10 +257,18 @@ export function lightRig(group, { sky = 0xeef2ff, ground = 0x2a2040, intensity =
  * the markers or the interface, and get leader lines when they have to move. `px` is ignored (kept for old calls).
  * Options: bg (background colour), priority (higher = placed first), kind ('status' | 'title' | 'small').
  */
-export function labelSprite(text, { bg = null, priority = 0, kind = null } = {}) {
+/**
+ * A label anchor. key: the name a stop uses to choose its principal labels (stop.labels); several anchors may share a key
+ * (e.g. all chromosome numbers). tier: 'core' (both tiers), 'ht' (Higher Tier) or 'adv' (Advanced Exploration only).
+ * data: true for a readout that is part of the specimen itself (a Punnett square entry, a status line, a bar value):
+ * free: a readout that points at nothing (no leader line is drawn to its anchor).
+ * occlude: false for a label whose anchor sits inside a see-through or spinning specimen (never hidden by occlusion).
+ * it is shown whenever its tier allows (not filtered by the stop's key list, not counted in the 3–5 label budget).
+ */
+export function labelSprite(text, { bg = null, priority = 0, kind = null, key = null, tier = 'core', data = kind === 'status', occlude = true, free = kind === 'status' } = {}) {
   const o = new THREE.Object3D();
   o.userData.label = true; o.userData.labelText = text; o.userData.labelBg = bg; o.userData.labelPriority = priority + (kind === 'status' ? 20 : kind === 'title' ? 12 : 0);
-  o.userData.labelKind = kind;
+  o.userData.labelKind = kind; o.userData.labelKey = key; o.userData.labelTier = tier; o.userData.labelData = !!data; o.userData.labelNoOcclude = !occlude; o.userData.labelFree = !!free;
   return o;
 }
 /** Change a label's text (and optionally its background); the LabelManager notices and re-measures. */

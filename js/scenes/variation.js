@@ -35,9 +35,9 @@ export function buildVariation({ quality = 'high' } = {}) {
   const chart = new THREE.Group(); chart.position.set(0, 0.2, -5.5); group.add(chart);
   const back = new THREE.Mesh(new THREE.PlaneGeometry(14, 6.5), new THREE.MeshStandardMaterial({ color: 0x0c2626, roughness: 0.9 })); back.position.set(0, 3.1, -0.3); back.userData.pick = 'histogram'; chart.add(back);
   const barMat = bioMat({ color: 0xf2a541, roughness: 0.5 }); let bars = []; const tickL = [];
-  const title = labelSprite('', { kind: 'title' }); title.position.set(0, 6.8, 0); chart.add(title);
-  const axisX = labelSprite('height / cm', { kind: 'small' }); axisX.position.set(0, -0.5, 0); chart.add(axisX);
-  const axisY = labelSprite('number of plants', { kind: 'small' }); axisY.position.set(-7.2, 3, 0); chart.add(axisY);
+  const title = labelSprite('', { kind: 'title', data: true }); title.position.set(0, 6.8, 0); chart.add(title);
+  const axisX = labelSprite('height / cm', { kind: 'small', data: true }); axisX.position.set(0, -0.5, 0); chart.add(axisX);
+  const axisY = labelSprite('number of plants', { kind: 'small', data: true }); axisY.position.set(-7.2, 3, 0); chart.add(axisY);
   function draw() {
     bars.forEach(b => chart.remove(b)); tickL.forEach(l => chart.remove(l)); bars = []; tickL.length = 0;
     const bins = histogram(data[S.show], 2, 8); const w = 12 / bins.length;

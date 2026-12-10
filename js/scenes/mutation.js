@@ -17,7 +17,7 @@ export function buildMutation({ quality = 'high' } = {}) {
   backdrop(group, '#123638', '#020a0b');
   lightRig(group, { sky: 0xeafff9, ground: 0x10282a, keyPos: [6, 12, 14] });
   const fog = new THREE.FogExp2(0x031012, 0.01);
-  const S = { seq: MODEL_GENE, highlight: -1, cmp: null, out: null, shapeT: 1, T: 0 };
+  const S = { seq: MODEL_GENE, highlight: -1, cmp: null, out: null, shapeT: 1, T: 0, tier: 'higher' };
   const lab = (t, p, o) => { const l = labelSprite(t, o); l.position.copy(p); group.add(l); return l; };
 
   // gene tiles
@@ -25,10 +25,10 @@ export function buildMutation({ quality = 'high' } = {}) {
   const tiles = new THREE.InstancedMesh(tileGeo, bioMat({ color: 0xffffff, roughness: 0.5 }), MAXB); tiles.frustumCulled = false; tiles.userData.pick = 'gene: base sequence (coding strand)'; group.add(tiles);
   const hi = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.6, 0.05), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 })); hi.userData.noOcclude = true; group.add(hi);
   const changed = new THREE.InstancedMesh(new THREE.BoxGeometry(0.26, 0.08, 0.16), new THREE.MeshBasicMaterial({ color: 0xff5a5a }), MAXB); changed.count = 0; changed.frustumCulled = false; changed.userData.pick = 'changed base'; group.add(changed);
-  const tripLabels = Array.from({ length: 20 }, () => { const l = labelSprite('', { kind: 'small' }); group.add(l); return l; });
+  const tripLabels = Array.from({ length: 20 }, () => { const l = labelSprite('', { kind: 'small', data: true }); group.add(l); return l; });
   // amino acids
   const beadGeo = new THREE.SphereGeometry(0.24, low ? 12 : 18, low ? 8 : 12);
-  const beads = Array.from({ length: 20 }, () => { const m = new THREE.Mesh(beadGeo, bioMat({ color: 0xffffff, roughness: 0.45 })); group.add(m); const l = labelSprite('', { kind: 'small' }); l.position.set(0, -0.42, 0); m.add(l); m.userData.l = l; return m; });
+  const beads = Array.from({ length: 20 }, () => { const m = new THREE.Mesh(beadGeo, bioMat({ color: 0xffffff, roughness: 0.45 })); group.add(m); const l = labelSprite('', { kind: 'small', data: true }); l.position.set(0, -0.42, 0); m.add(l); m.userData.l = l; return m; });
   const ring = new THREE.InstancedMesh(new THREE.TorusGeometry(0.32, 0.03, 6, 20), new THREE.MeshBasicMaterial({ color: 0xff5a5a }), 20); ring.count = 0; ring.frustumCulled = false; group.add(ring);
   // enzyme
   const EC = V(9.4, 0.3, 0);
@@ -38,8 +38,8 @@ export function buildMutation({ quality = 'high' } = {}) {
   const site = V(0, 1, 0.25).normalize(); // active-site direction (top front)
   const sub = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42), bioMat({ color: GPAL.substrate, roughness: 0.4 })); sub.userData.pick = 'substrate'; group.add(sub);
   const outLab = lab('', V(EC.x, EC.y + 2.9, 0), { kind: 'status' });
-  const kindLab = lab('', V(2.0, 3.4, 0), { kind: 'title' });
-  lab('gene (DNA, coding strand)', V(-8.4, 1.6, 0), { kind: 'small' }); lab('amino-acid chain', V(-8.2, 0, 0), { kind: 'small' }); lab('active site', V(EC.x + 0.6, EC.y + 1.75, 0.8), { kind: 'small' });
+  const kindLab = lab('', V(2.0, 3.4, 0), { kind: 'title', data: true });
+  lab('gene (DNA)', V(-8.4, 1.6, 0), { kind: 'small' }); lab('amino-acid chain', V(-8.2, 0, 0), { kind: 'small' }); lab('active site', V(EC.x + 0.6, EC.y + 1.75, 0.8), { kind: 'small' });
 
   const col = new THREE.Color(); const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = V(), Sc = V(1, 1, 1);
   const bx = i => -6.4 + i * 0.24 + Math.floor(i / 3) * 0.1;
@@ -66,7 +66,9 @@ export function buildMutation({ quality = 'high' } = {}) {
       if (orig[j] !== a) { M.compose(P.set(b.position.x, 0, 0), Q.identity(), Sc.set(1, 1, 1)); ring.setMatrixAt(nr++, M); }
     });
     ring.count = nr; ring.instanceMatrix.needsUpdate = true;
-    const names = { none: 'No mutation', silent: 'Substitution: silent (same amino acid)', missense: 'Substitution: one amino acid changed', nonsense: 'Substitution: a new stop codon', frameshift: 'Insertion or deletion: frameshift', inframe: 'Whole codon(s) inserted or deleted', startLost: 'Start codon lost', stopLost: 'Stop codon lost' };
+    const names = S.tier === 'advanced'
+      ? { none: 'No mutation', silent: 'Substitution: silent (same amino acid)', missense: 'Substitution: missense (one amino acid changed)', nonsense: 'Substitution: nonsense (a new stop codon)', frameshift: 'Insertion or deletion: frameshift', inframe: 'In-frame: whole codon(s) inserted or deleted', startLost: 'Start codon lost', stopLost: 'Stop codon lost' }
+      : { none: 'No mutation', silent: 'One base changed: same amino acid (no effect on the protein)', missense: 'One base changed: one amino acid changed', nonsense: 'One base changed: the chain now ends early', frameshift: 'One base added or removed: every triplet after it is read differently', inframe: 'Three bases added or removed: one amino acid added or lost', startLost: 'The start of the gene is changed: no protein made', stopLost: 'The end of the gene is changed: the chain carries on' };
     setLabelText(kindLab, names[cmp.kind] || cmp.kind);
     setLabelText(outLab, `Enzyme activity (model): ${Math.round(out.activity * 100)}% · ${out.fits ? 'substrate fits' : 'substrate does not fit'}`);
     S.shapeT = 0;
@@ -88,7 +90,7 @@ export function buildMutation({ quality = 'high' } = {}) {
     views: { overview: { pos: [1.2, 0.8, 18], target: [1.2, 0.8, 0], fov: 48 }, gene: { pos: [-2.5, 1.4, 7.5], target: [-2.5, 1.0, 0], fov: 46 }, enzyme: { pos: [9.4, 1.2, 6], target: [9.4, 0.6, 0], fov: 46 } },
     anchors: anchors({ gene: [-5.9, 2.0, 0.2], triplet: [bx(1), 2.4, 0.1], chain: [-5.0, -0.6, 0.3], enzyme: [EC.x - 1.3, EC.y - 0.9, 0.9], activeSite: [EC.x, EC.y + 1.3, 0.6], substrate: [EC.x + 1.2, EC.y + 2.2, 1.0] }),
     update(dt) { apply(dt); },
-    setOption(k, v) { if (k === 'seq') { S.seq = v ? clean(v).replace(/U/g, 'T').slice(0, MAXB) : MODEL_GENE; rebuild(); } else if (k === 'highlight') S.highlight = +v; apply(); },
+    setOption(k, v) { if (k === 'seq') { S.seq = v ? clean(v).replace(/U/g, 'T').slice(0, MAXB) : MODEL_GENE; rebuild(); } else if (k === 'highlight') S.highlight = +v; else if (k === 'tier') S.tier = v; apply(); },
     getState() { return { seq: S.seq, kind: S.cmp.kind, changes: S.cmp.changes, activity: S.out.activity, fits: S.out.fits, shape: S.out.shape, text: S.out.text, protein: translate(S.seq).aa.map(aa3) }; },
     dispose() { }
   };

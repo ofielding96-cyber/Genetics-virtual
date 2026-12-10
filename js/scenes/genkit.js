@@ -112,7 +112,9 @@ export function buildDNA({ seq, bottom = null, gene = null, quality = 'high', y0
  * (phosphate–sugar–base), with bond lengths about 1.4–1.6 Å and gentle puckering. 1 unit = 1 Å.
  * part: 'phosphate' | 'sugar' | 'base'.
  */
-export function dAMP() {
+/** Direction (±1) in which the sugar pentagon is drawn; +1 keeps O4′ clear of the base. */
+export let DAMP_ROT = 1;
+export function dAMP(rot = DAMP_ROT) {
   const a = 1.4, atoms = {}, P = (id, el, x, y, z, part) => { atoms[id] = { id, el, p: V(x, y, z), part }; };
   // adenine: hexagon N1 C2 N3 C4 C5 C6 (C6 at top), fused pentagon C4 C5 N7 C8 N9 on the left (mirrored textbook layout)
   const hx = ang => [-a * Math.cos(ang * Math.PI / 180), a * Math.sin(ang * Math.PI / 180)];
@@ -123,18 +125,26 @@ export function dAMP() {
   const pc = [xe - d, 0]; let ang0 = Math.atan2(a / 2, xe - pc[0]);
   ['C5', 'N7', 'C8', 'N9', 'C4'].forEach((id, k) => { if (k === 0 || k === 4) return; const ang = ang0 + k * 72 * Math.PI / 180; P(id, id[0], bx + pc[0] + Rp * Math.cos(ang), by + pc[1] + Rp * Math.sin(ang), 0, 'base'); });
   const c6 = atoms.C6.p; P('N6', 'N', c6.x, c6.y + 1.34, 0, 'base');
-  // deoxyribose ring: O4′ top, C1′, C2′, C3′, C4′ (regular pentagon, slightly puckered), C1′ bonded to N9
-  const n9 = atoms.N9.p; const c1 = V(n9.x - 0.9, n9.y - 1.16, 0.2); const Rs = 1.2;
-  const sc = V(c1.x - Rs * Math.cos(18 * Math.PI / 180), c1.y - Rs * Math.sin(18 * Math.PI / 180), 0);
-  const sug = { "C1'": 18, "C2'": -54, "C3'": -126, "C4'": 162, "O4'": 90 };
-  const pucker = { "C1'": 0.2, "C2'": -0.45, "C3'": 0.25, "C4'": 0.1, "O4'": 0.05 };
-  for (const [id, ag] of Object.entries(sug)) P(id, id[0], sc.x + Rs * Math.cos(ag * Math.PI / 180), sc.y + Rs * Math.sin(ag * Math.PI / 180), pucker[id], 'sugar');
-  const c4 = atoms["C4'"].p, c3 = atoms["C3'"].p;
-  P("C5'", 'C', c4.x - 0.75, c4.y + 1.3, 0.3, 'sugar');
-  P("O3'", 'O', c3.x - 0.3, c3.y - 1.38, 0.2, 'sugar');
-  const c5 = atoms["C5'"].p; P("O5'", 'O', c5.x - 1.38, c5.y + 0.35, 0.1, 'phosphate');
-  const o5 = atoms["O5'"].p; P('P', 'P', o5.x - 1.55, o5.y - 0.2, 0, 'phosphate');
-  const pp = atoms.P.p; P('OP1', 'O', pp.x + 0.15, pp.y + 1.5, 0.1, 'phosphate'); P('OP2', 'O', pp.x - 1.45, pp.y - 0.35, 0.3, 'phosphate'); P('OP3', 'O', pp.x + 0.1, pp.y - 1.2, -0.9, 'phosphate');
+  // deoxyribose and phosphate, built from ideal bond lengths and angles in the drawing plane (a textbook layout):
+  // the N9–C1′ bond points away from the imidazole ring; the sugar is a regular pentagon (side 1.45 Å) whose centre lies
+  // along that bond; C5′–O5′–P is a zig-zag (120° drawn angles); P carries three oxygens (two in plane, one out of it).
+  // `rot` picks which way round the pentagon runs (±1). Checked: every non-bonded pair ≥ 2.4 Å (see tests/data.test.mjs).
+  const rot2 = (v, deg) => { const c = Math.cos(deg * Math.PI / 180), s2 = Math.sin(deg * Math.PI / 180); return V(v.x * c - v.y * s2, v.x * s2 + v.y * c, 0); };
+  const n9 = atoms.N9.p, imC = ['C4', 'C5', 'N7', 'C8', 'N9'].reduce((acc, k) => acc.add(atoms[k].p), V()).multiplyScalar(1 / 5);
+  const u = n9.clone().sub(imC).setZ(0).normalize();
+  const c1 = n9.clone().add(u.clone().multiplyScalar(1.47)); const Rs = 1.45 / (2 * Math.sin(Math.PI / 5)); const sc = c1.clone().add(u.clone().multiplyScalar(Rs));
+  const order = ["C1'", "O4'", "C4'", "C3'", "C2'"]; const from = c1.clone().sub(sc);
+  const pucker = { "C1'": 0.1, "C2'": -0.35, "C3'": 0.2, "C4'": 0.05, "O4'": 0 };
+  order.forEach((id, k) => { const q = rot2(from, rot * 72 * k); P(id, id[0], sc.x + q.x, sc.y + q.y, pucker[id], 'sugar'); });
+  const out = id => atoms[id].p.clone().sub(sc).setZ(0).normalize();
+  const c4 = atoms["C4'"].p, c3 = atoms["C3'"].p, dd = out("C4'");
+  P("C5'", 'C', c4.x + dd.x * 1.51, c4.y + dd.y * 1.51, 0.1, 'sugar');
+  const d3 = out("C3'"); P("O3'", 'O', c3.x + d3.x * 1.43, c3.y + d3.y * 1.43, 0.2, 'sugar');
+  const zz = rot2(dd, -rot * 60), c5 = atoms["C5'"].p; P("O5'", 'O', c5.x + zz.x * 1.43, c5.y + zz.y * 1.43, 0.1, 'phosphate');
+  const o5 = atoms["O5'"].p; P('P', 'P', o5.x + dd.x * 1.60, o5.y + dd.y * 1.60, 0, 'phosphate');
+  // phosphate oxygens: a true tetrahedron about P (O5′ is the fourth corner), so every O–P–O angle is 109.5°
+  const pp = atoms.P.p, nrm = rot2(dd, 90), Z = V(0, 0, 1);
+  ['OP1', 'OP2', 'OP3'].forEach((id, k) => { const a = k * 2 * Math.PI / 3; const q = dd.clone().multiplyScalar(1 / 3).add(nrm.clone().multiplyScalar(0.9428 * Math.cos(a))).add(Z.clone().multiplyScalar(0.9428 * Math.sin(a))); P(id, 'O', pp.x + q.x * 1.5, pp.y + q.y * 1.5, pp.z + q.z * 1.5, 'phosphate'); });
   const bonds = [['N1', 'C2'], ['C2', 'N3'], ['N3', 'C4'], ['C4', 'C5'], ['C5', 'C6'], ['C6', 'N1'], ['C5', 'N7'], ['N7', 'C8'], ['C8', 'N9'], ['N9', 'C4'], ['C6', 'N6'],
     ['N9', "C1'"], ["C1'", "C2'"], ["C2'", "C3'"], ["C3'", "C4'"], ["C4'", "O4'"], ["O4'", "C1'"], ["C4'", "C5'"], ["C3'", "O3'"], ["C5'", "O5'"], ["O5'", 'P'], ['P', 'OP1'], ['P', 'OP2'], ['P', 'OP3']];
   return { atoms, bonds };

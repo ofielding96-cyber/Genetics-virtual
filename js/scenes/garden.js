@@ -31,8 +31,8 @@ export function buildGarden({ quality = 'high' } = {}) {
   const potMat = bioMat({ color: 0xb4643c, roughness: 0.75 });
   const parentHolders = [-4.6, 4.6].map(x => { const g = new THREE.Group(); g.position.set(x, 0, -0.6); const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.42, 0.7, 24), potMat); pot.position.y = 0.35; pot.userData.pick = 'pot'; g.add(pot); const soil = new THREE.Mesh(new THREE.CircleGeometry(0.5, 24), bedMat); soil.rotation.x = -Math.PI / 2; soil.position.y = 0.69; g.add(soil); group.add(g); return g; });
   const parentPlants = [null, null];
-  const parentLabels = [0, 1].map(i => { const l = labelSprite('', { priority: 6 }); l.position.set(i ? 4.6 : -4.6, 3.9, -0.6); group.add(l); return l; });
-  const cross = labelSprite('×', { kind: 'title' }); cross.position.set(0, 0.9, -0.6); group.add(cross);
+  const parentLabels = [0, 1].map(i => { const l = labelSprite('', { priority: 6, data: true }); l.position.set(i ? 4.6 : -4.6, 3.9, -0.6); group.add(l); return l; });
+  const cross = labelSprite('×', { kind: 'title', data: true }); cross.position.set(0, 0.9, -0.6); group.add(cross);
 
   // ── Punnett board: header row and column for gametes, 2 × 2 offspring tiles
   const board = new THREE.Group(); board.position.set(0, 2.6, -0.8); group.add(board);
@@ -43,10 +43,10 @@ export function buildGarden({ quality = 'high' } = {}) {
     if (r === 0 && c === 0) continue;
     const m = new THREE.Mesh(new THREE.BoxGeometry(T - 0.06, T - 0.06, 0.06), bioMat({ color: 0x1d4a48, roughness: 0.6 }));
     m.position.set((c - 1) * T, (1 - r) * T, 0); board.add(m);
-    const l = labelSprite('', { priority: 8, kind: r === 0 || c === 0 ? 'small' : null }); l.position.set((c - 1) * T, (1 - r) * T, 0.1); board.add(l);
+    const l = labelSprite('', { priority: 8, kind: r === 0 || c === 0 ? 'small' : null, data: true }); l.position.set((c - 1) * T, (1 - r) * T, 0.1); board.add(l);
     tiles.push({ r, c, m }); tileLabels.push({ r, c, l });
   }
-  const boardTitle = labelSprite('Punnett square: gametes from each parent → possible offspring', { kind: 'small', priority: 2 }); boardTitle.position.set(0, 1.85 * T, 0); board.add(boardTitle);
+  const boardTitle = labelSprite('Punnett square: gametes from each parent → possible offspring', { kind: 'small', priority: 2, data: true }); boardTitle.position.set(0, 1.85 * T, 0); board.add(boardTitle);
   // gamete beads on the headers (each gamete carries ONE allele)
   const beadGeo = new THREE.SphereGeometry(0.11, 14, 10); const beadMat = bioMat({ color: 0xf2e6c8, roughness: 0.4 });
   const beads = [0, 1, 2, 3].map(() => { const b = new THREE.Mesh(beadGeo, beadMat); b.userData.pick = 'gamete: carries one allele of the gene'; board.add(b); return b; });
@@ -67,7 +67,7 @@ export function buildGarden({ quality = 'high' } = {}) {
   [stems, leaves, flowers, tags, roundSeeds, wrinkledSeeds].forEach(m => { m.frustumCulled = false; m.count = 0; group.add(m); });
   const slot = i => V(-2.8 + (i % 8) * 0.8, 0.15, 2.0 + Math.floor(i / 8) * 0.68);
   const jitter = Array.from({ length: SHOW }, () => [R() * 0.16 - 0.08, R() * 0.16 - 0.08, R() * 6.28, 0.85 + R() * 0.3]);
-  const bedTitle = labelSprite('', { priority: 6 }); bedTitle.position.set(0, 1.6, 8.0); group.add(bedTitle);
+  const bedTitle = labelSprite('', { priority: 6, data: true }); bedTitle.position.set(0, 1.6, 8.0); group.add(bedTitle);
 
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = V(), Sc = V(), col = new THREE.Color();
   function setParents() {

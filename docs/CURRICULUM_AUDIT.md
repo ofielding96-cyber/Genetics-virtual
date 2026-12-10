@@ -6,10 +6,51 @@ I checked each statement in scope against the app's stops, hotspots, activities 
 
 | Column | Values |
 |---|---|
-| **Tier** | Core (both tiers), HT (Higher Tier only), Supporting, Beyond |
+| **Tier** | Core (both tiers), HT (Higher Tier only), Supporting, Beyond (Advanced Exploration pathway only) |
 | **Sep** | Biology only: not in Combined Science Trilogy |
 
 Tier and Sep are independent. For example, the description of protein synthesis is both HT and Sep.
+
+## V1.1 recheck (10 December 2026): what was simplified, retained, reclassified or moved
+
+I rechecked 4.6.1.4 and 4.6.1.5 against the AQA specification text. Key points:
+- 4.6.1.4 (DNA, chromosomes, genes, genome) is core for both tiers.
+- In 4.6.1.5 (Separate Biology), nucleotides, the four bases, the triplet code and the sugar–phosphate backbone are for both tiers.
+- Complementary pairing, the simple description of protein synthesis (ribosomes, template, carrier molecules, folding into a unique shape, collagen), mutations and non-coding DNA switching genes on and off are Higher Tier.
+- Students are "not expected to know mRNA, tRNA, detailed structure of amino acids or proteins".
+- For meiosis, "knowledge of the stages of meiosis is not required".
+
+Five classes are now kept apart in the data:
+- **Core:** both tiers.
+- **HT:** Higher Tier only.
+- **Separate Biology:** the `sep` flag, independent of tier.
+- **Supporting:** context from other sections.
+- **Beyond:** shown only on the Advanced Exploration pathway.
+
+Beyond content is never part of a GCSE mission, checkpoint challenge, compulsory question, default label or default narration. `tests/v11.test.mjs` checks every GCSE stop text, hotspot and question for 30 advanced terms; a term is allowed only inside an aside marked "beyond GCSE".
+
+| Item | V1.0 | V1.1 | Change |
+|---|---|---|---|
+| DNA length in a nucleus | "2 m of DNA" | "approximately two metres of DNA in a typical human diploid nucleus" | Corrected |
+| Cell and nucleus sizes | single values | "about …; sizes vary" | Qualified |
+| Chromosome numbers in the karyotype | always shown | chromosome inspector only | Simplified |
+| Chromatin | bundles of thread | fine, irregular threads; territories labelled "simplified model" | Retained, redrawn |
+| 5′/3′ ends, grooves, bp per turn, pitch, hydrogen bonds | default labels | Advanced Exploration labels; scale through the inspector | Moved |
+| Nucleotide | ball-and-stick beside the helix | GCSE schematic in its own view; detailed dAMP optional | Simplified; detail retained |
+| Deoxyribose, purines and pyrimidines | GCSE text | Advanced paragraph | Moved |
+| Triplet code | "ATG marks the start; TAA means stop" | "the last triplet codes for no amino acid: it marks the end of the gene" | Simplified; start/stop codons moved |
+| "900 bases including the stop triplet → 299" | GCSE check | "a 900-base section from the middle of a gene → 300" | Reworded |
+| Codons, mRNA, tRNA, U-for-T, code table | partly GCSE | Advanced Exploration (the code-reader activity gives its key "as in an exam question") | Moved |
+| Protein synthesis | 6 steps | 4 GCSE stages; only the current triplet and amino acid are named | Simplified |
+| Folding | enzyme only | enzyme, hormone and collagen; "a model, not a prediction of real folding" | Extended (spec examples) |
+| Meiosis stage names, chromatid, homologous pair | GCSE wording | Advanced Exploration names; GCSE says "copies", "first/second division", "pairs" | Moved |
+| Independent assortment, crossing over | GCSE text and question | "random lining up" (GCSE); crossing over is Beyond, and its question has tier A | Reworded / moved |
+| Restriction enzyme, sticky ends, ligase | HT text and check | Advanced Exploration; GCSE: "enzymes isolate the gene … vector … early stage" | Moved |
+| Insertions and deletions (`c8-frameshift`) | Beyond | HT, Separate Biology (AQA: "modelling insertions and deletions in chromosomes to illustrate mutations") | Reclassified |
+| Mutation-lab outcome names | silent / missense / nonsense / frameshift | GCSE descriptions; technical names on Advanced Exploration | Simplified |
+| Punnett squares, probability, genotype and phenotype | unchanged | unchanged | Retained |
+
+No examinable statement was removed. Every 4.6 statement keeps at least one stop, hotspot or question; see the matrix.
 
 ## 4.6.1 Reproduction
 

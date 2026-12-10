@@ -27,7 +27,7 @@ export function buildBreeding({ quality = 'high' } = {}) {
   [stems, heads, rings, affected].forEach(m => { m.frustumCulled = false; group.add(m); });
   const pos = Array.from({ length: N }, (_, i) => V(-9.5 + (i % 20) * 1.0 + ((i / 20 | 0) % 2) * 0.5, 0, -4.5 + Math.floor(i / 20) * 1.0));
   const status = lab('', V(0, 5.6, -4), { kind: 'status' });
-  const statLab = lab('', V(0, 4.6, -4), { priority: 4 });
+  const statLab = lab('', V(0, 4.6, -4), { priority: 4, data: true });
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = V(), Sc = V(), col = new THREE.Color();
   function choose() { const ranked = [...S.pop.individuals].sort((a, b) => b.value - a.value); S.chosen = new Set(S.select ? ranked.slice(0, S.parents) : []); }
   function reset() { S.pop = createPopulation({ scenario: S.scenario, seed: S.seed }); S.history = [popStats(S.pop)]; choose(); S.grow = 0; draw(); }

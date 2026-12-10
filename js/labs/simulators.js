@@ -134,7 +134,7 @@ function assortment(app) {
     app.envSet('meiosis', { reroll: true }); if (seen.size >= 6) app.completeLab('assortment');
   };
   return h('div', { class: 'sim' }, h('p', {}, `The model cell has 3 pairs of chromosomes, each pair with a gene (${MODEL_PAIRS.map(p => p.loci.map(l => l.gene || l.name).join(', ')).join('; ')}). Each pair lines up at random, so different cells make different gametes.`),
-    checkbox({ label: 'Crossing over (enrichment): makes even more combinations', checked: false, onChange: v => { crossover = v; seen.clear(); out.replaceChildren(); } }),
+    checkbox({ label: 'Crossing over (beyond GCSE): makes even more combinations', checked: false, onChange: v => { crossover = v; seen.clear(); out.replaceChildren(); } }),
     h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: make }, 'Run meiosis in one cell'), h('button', { class: 'btn', onclick: () => { for (let i = 0; i < 10; i++) make(); } }, 'Run 10 cells')), out,
     h('p', { class: 'hint' }, 'With n pairs there are 2ⁿ possible line-up combinations: 2²³ ≈ 8.4 million for the 23 human pairs — before crossing over.'));
 }
@@ -142,12 +142,12 @@ function assortment(app) {
 /* ───────────── Codon reader */
 function codonReader(app) {
   const tri = triplets(MODEL_GENE); const fb = h('div', { class: 'feedback', 'aria-live': 'polite' });
-  const table3 = table('Model code (part of the real genetic code, DNA coding strand triplets)', ['Triplet', 'Amino acid'], [...new Set(tri)].map(c => { const a = codonToAA(c); return [c, a === '*' ? 'STOP' : `${aa3(a)} (${AMINO[a][1]})`]; }));
+  const table3 = table('Key, given to you as in an exam question (you do not need to learn it)', ['Triplet of bases', 'Amino acid'], [...new Set(tri)].map(c => { const a = codonToAA(c); return [c, a === '*' ? 'end of gene: no amino acid' : `${aa3(a)} (${AMINO[a][1]})`]; }));
   const ask = [1, 3, 4, 6].map(i => ({ i, c: tri[i], a: aa3(codonToAA(tri[i])) }));
   const rows = ask.map(q => { const s = h('select', { id: 'cr' + q.i }, h('option', { value: '' }, 'Choose…'), [...new Set(tri.slice(0, -1).map(c => aa3(codonToAA(c))))].map(x => h('option', { value: x }, x))); return { q, s, row: h('div', { class: 'ctrl sort-row' }, h('label', { for: 'cr' + q.i }, `Triplet ${q.i + 1}: ${q.c}`), s) }; });
-  return h('div', { class: 'sim' }, h('p', {}, `The model gene: ${tri.join(' ')}. A sequence of three bases codes for one amino acid. Use the code table to translate the triplets below.`), table3, h('div', { class: 'sort-list' }, rows.map(r => r.row)),
+  return h('div', { class: 'sim' }, h('p', {}, `The model gene: ${tri.join(' ')}. A sequence of three bases codes for one amino acid. Use the key to work out the amino acid for each triplet below (an AO2 skill: applying a given key).`), table3, h('div', { class: 'sort-list' }, rows.map(r => r.row)),
     h('button', { class: 'btn primary', onclick: () => { let ok = 0; rows.forEach(r => { const g = r.s.value === r.q.a; r.row.dataset.mark = g ? 'ok' : 'bad'; if (g) ok++; }); fb.textContent = `${ok} of ${rows.length} correct. The whole protein: ${translate(MODEL_GENE).aa.map(aa3).join('–')}.`; if (ok === rows.length) app.completeLab('codonReader'); } }, 'Check'), fb,
-    h('p', { class: 'hint' }, 'GCSE does not require the code table or the names of the amino acids. Several triplets can code for the same amino acid, which is why some mutations have no effect.'));
+    h('p', { class: 'hint' }, 'GCSE does not require you to learn the code or the names of amino acids. Several triplets can code for the same amino acid, which is why some mutations have no effect. Advanced Exploration: the triplets of the copy are called codons, and the last one is a stop codon.'));
 }
 
 /* ───────────── Variation chart */
@@ -178,7 +178,7 @@ const PRESET_MUTATIONS = [
   ['ATGGCTAAAGGCTTCCGTGAATGGCTGTCTGGTCGCGACTAA', 'Substitution, triplet 6: CAT → CGT'],
   ['ATGGCTAAAGGCTAACATGAATGGCTGTCTGGTCGCGACTAA', 'Substitution, triplet 5: TTC → TAA (a stop triplet)'],
   ['ATGGCTAAAGGCTTCCATGAATGACTGTCTGGTCGCGACTAA', 'Substitution, triplet 8: TGG → TGA'],
-  ['ATGGCTAAAGCTTCCATGAATGGCTGTCTGGTCGCGACTAA', 'Deletion of one base in triplet 4 (enrichment)']
+  ['ATGGCTAAAGCTTCCATGAATGGCTGTCTGGTCGCGACTAA', 'Deletion of one base in triplet 4 (modelling a mutation)']
 ];
 function mutationLab(app) {
   const out = h('div', { 'aria-live': 'polite' }); const log = []; const logBox = h('div');

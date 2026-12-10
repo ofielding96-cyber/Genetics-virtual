@@ -14,6 +14,9 @@
 - **Single-gene traits** (pea flower colour, seed shape, fur colour) are used for crosses. The app says most characteristics are controlled by several genes.
 - **Selective breeding** has no new mutations, no linkage and no dominance between trait alleles. Its environment effect is random noise.
 - **Protein synthesis** follows the AQA level of description: a template, a ribosome and carrier molecules. RNA processing, introns, tRNA anticodons and post-translational modification are Beyond, or not shown.
+- **Chromatin and territories (V1.1)** are a simplified model: random-walk threads around territory centres, not measured positions. Low-graphics mode draws 23 threads and its label says so.
+- **Detailed nucleotide (V1.1)** is laid out flat for legibility: correct atoms and bonds, not a measured 3-D conformation. Hydrogen atoms are omitted.
+- **Folding (V1.1)** is schematic and does not predict structure. The hormone and collagen shapes are icons.
 - **Scales.** Several environments show different scales side by side. They are labelled "not to scale" or "each station has its own scale" rather than given a misleading scale bar.
 
 ## Content and scope
@@ -28,6 +31,9 @@
 - **Extended responses are not auto-marked.** Students compare their answer with the levels mark scheme and model answer, then self-assess. This is by design: keyword matching is unreliable.
 
 ## Known interface issues
+
+- **Key-labels mode (V1.1)** shows at most 5 principal labels (7 on Advanced Exploration) and 3 hotspot markers. Some stops show fewer, because a label with no free slot beside the specimen is hidden rather than overlapped. Use **All labels** or the hotspot list to see everything.
+- Station scenes (reproduction, clinic, variation, breeding, cloning, gallery) use the nearest labels of the framed station rather than a hand-picked list.
 
 - In the karyotype, the label manager can hide one or two pair numbers at the default camera angle.
 - Long option texts in some panel selects are truncated; the full text appears in the readout below.

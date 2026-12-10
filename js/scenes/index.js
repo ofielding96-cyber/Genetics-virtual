@@ -1,7 +1,7 @@
 /** Environment registry: id → lazily loaded builder, HUD title, biological scale and scale bar. */
 export const ENVIRONMENTS = {
   dna: { module: './dna.js', fn: 'buildDNAScene', title: 'DNA: a double helix of two strands (molecular model)', scale: 'molecule', scaleBar: '1 nm', scaleUnits: 1 },
-  meiosis: { module: './meiosis.js', fn: 'buildMeiosis', title: 'Meiosis: one diploid cell → four genetically different haploid gametes', scale: 'cell', scaleBar: 'not to scale (cell about 15 µm)', scaleUnits: 0 },
+  meiosis: { module: './meiosis.js', fn: 'buildMeiosis', title: 'Meiosis: one body cell → four genetically different gametes', scale: 'cell', scaleBar: 'not to scale (cell about 15 µm)', scaleUnits: 0 },
   genome: { module: './genome.js', fn: 'buildGenome', title: 'The genome: body → cell → nucleus → chromosomes → DNA', scale: 'cell', scaleBar: 'each station has its own scale', scaleUnits: 0 },
   reproduction: { module: './reproduction.js', fn: 'buildReproduction', title: 'Sexual and asexual reproduction', scale: 'cell', scaleBar: 'each station has its own scale', scaleUnits: 0 },
   protein: { module: './protein.js', fn: 'buildProtein', title: 'Protein synthesis: from a gene to a folded protein', scale: 'molecule', scaleBar: 'not to scale (ribosome about 25 nm)', scaleUnits: 0 },

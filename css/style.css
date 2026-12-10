@@ -119,11 +119,11 @@ body.high-contrast .env-title, body.high-contrast .scalebar, body.high-contrast 
 .labels-layer { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
 .labels-layer .leaders { position: absolute; left: 0; top: 0; overflow: visible; }
 .leaders line { stroke: rgba(236,238,255,.75); stroke-width: 1.4; } .leaders line.hotspot { stroke: var(--green2); stroke-width: 1.6; }
-.slabel, .hs-lbl { position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none; font-size: 12px; line-height: 1.35; padding: 1px 7px; border-radius: 6px; color: #fff; background: rgba(10,12,36,.86); border: 1px solid #3f7a78; will-change: transform; }
-.slabel.status { font-size: 13px; font-weight: 700; border-color: var(--leaf); } .slabel.title { font-weight: 700; } .slabel.small { font-size: 11px; }
+.slabel, .hs-lbl { position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none; font-size: 13px; line-height: 1.35; padding: 2px 8px; border-radius: 6px; color: #fff; background: rgba(6,26,28,.9); border: 1px solid #3f7a78; will-change: transform; }
+.slabel.status { font-size: 13px; font-weight: 700; border-color: var(--leaf); } .slabel.title { font-weight: 700; } .slabel.small { font-size: 12px; }
 .hs-lbl { pointer-events: auto; cursor: pointer; border-color: var(--green2); z-index: 2; }
 .hs-lbl.on { background: var(--primary); border-color: #fff; }
-.labels-off .slabel { display: none !important; }
+.labels-off .slabel:not(.data) { display: none !important; }
 body.no-labels .hs-lbl:not(.on) { display: none !important; }
 body.large-text .slabel, body.large-text .hs-lbl { font-size: 14px; }
 body.high-contrast .slabel, body.high-contrast .hs-lbl { background: #000; border-color: #fff; } body.high-contrast .leaders line { stroke: #fff; }

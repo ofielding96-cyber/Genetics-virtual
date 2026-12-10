@@ -27,28 +27,31 @@ const q = (question, options, answer, explain, ao = 'AO1') => ({ question, optio
 export const STOPS = [
   // ───────────────────────── CHECKPOINT 1 — the genome
   {
-    id: 'c1-arrival', cp: 'cp1', title: 'Mission briefing: where is the code of life?', env: 'genome', view: 'overview', scale: 'organism', length: 'express', level: 'core', spec: ['4.1.2.1', '4.6.1.4'],
+    id: 'c1-arrival', cp: 'cp1', title: 'Where is the code of life? From body to gene', env: 'genome', view: 'body', scale: 'organism', length: 'express', level: 'core', spec: ['4.1.2.1', '4.6.1.4'],
     text: {
-      gcse: 'Every living thing carries instructions for building and running its cells. In you, almost every one of about 30 trillion cells contains a full set. Follow the dashed line from the body to a cell, into its nucleus, to the chromosomes and finally to DNA. The nucleus contains chromosomes. Each chromosome is one very long DNA molecule (wound around proteins), and each chromosome carries a large number of genes.',
+      gcse: 'Your genetic instructions are stored inside your cells. Follow the journey in six steps: body → cell → nucleus → chromosome → DNA → gene. At each step the view enlarges one part of the step before. Remember the order: the nucleus contains chromosomes; each chromosome is one long DNA molecule; a gene is a small section of that DNA.',
       ks3: 'Your body is made of cells. Inside most cells is a nucleus. The nucleus contains chromosomes made of DNA. DNA holds the instructions (genes) for making you.',
       advanced: 'Mature red blood cells have no nucleus, and mitochondria carry a small circular DNA of their own (inherited from the mother). Neither changes the GCSE picture: the genome is stored in the nucleus.'
     },
     terms: ['nucleus', 'chromosome', 'dna', 'gene'],
     misconceptions: ['M1'],
+    controls: ['journey'],
+    options: { journey: 0, gene: false },
     hotspots: [
-      H('h-body', 'body', 'From body to molecule', 'This stop crosses six scales: body (about 1.7 m), cell (about 20 µm), nucleus (about 6 µm), chromosome (a few µm when condensed), DNA (2 nm wide). The scale is given in each label.', { check: q('Put these in order from largest to smallest.', ['cell → nucleus → chromosome → gene', 'gene → chromosome → nucleus → cell', 'nucleus → cell → gene → chromosome', 'chromosome → cell → gene → nucleus'], 0, 'A cell contains a nucleus, which contains chromosomes, which carry genes.') }),
+      H('h-body', 'body', 'From body to molecule', 'The journey crosses six scales. All sizes are approximate and vary: body about 1.7 m; a body cell roughly 10–30 µm; a nucleus about 5–10 µm; a condensed chromosome a few µm long; DNA about 2 nm wide.', { check: q('Put these in order from largest to smallest.', ['cell → nucleus → chromosome → gene', 'gene → chromosome → nucleus → cell', 'nucleus → cell → gene → chromosome', 'chromosome → cell → gene → nucleus'], 0, 'A cell contains a nucleus, which contains chromosomes, which carry genes.') }),
       H('h-nucleus', 'nucleus', 'The nucleus', 'The nucleus contains the genetic material. In body cells the chromosomes are normally found in pairs.', { spec: ['4.1.2.1'] })
     ]
   },
   {
-    id: 'c1-nucleus', cp: 'cp1', title: 'Inside the nucleus: chromatin', env: 'genome', view: 'nucleus', scale: 'cell', length: 'core', level: 'core', spec: ['4.1.2.1', '4.6.1.4'],
+    id: 'c1-nucleus', cp: 'cp1', title: 'Inside the nucleus: long, thin chromosomes', env: 'genome', view: 'nucleus', scale: 'cell', length: 'core', level: 'core', spec: ['4.1.2.1', '4.6.1.4'],
     text: {
-      gcse: 'When a cell is not dividing, its chromosomes are long and thin, spread through the nucleus. They are still there: they are just too thin to see as separate rods with a light microscope. Just before a cell divides, each chromosome coils up tightly and becomes short and thick, which is how chromosomes are usually drawn.',
+      gcse: 'When a cell is not dividing, its 46 chromosomes are long, thin threads spread throughout the nucleus. They are still there: they are just too thin to see as separate rods with a light microscope. Just before a cell divides, each chromosome is copied and coils up until it is short and thick, which is how chromosomes are usually drawn. Use the button to watch this happen.',
       ks3: 'Chromosomes are always in the nucleus. Most of the time they are long and thin. Before a cell divides they coil up and become easy to see.',
-      advanced: 'The loose form is called chromatin. Each chromosome occupies its own region (a "territory") of the nucleus. The nucleolus makes parts of ribosomes.'
+      advanced: 'The loose form is called chromatin. Each chromosome occupies its own region (a "territory") of the nucleus; the model shows this in a simplified way, with far shorter, thicker threads than real chromatin. The nucleolus makes parts of ribosomes.'
     },
     terms: ['chromosome', 'chromatin'],
     misconceptions: ['M2'],
+    controls: ['condense'],
     hotspots: [
       H('h-chromatin', 'chromatin', 'Long, thin chromosomes', 'Each thread is part of one chromosome: DNA wound round proteins. A human nucleus contains 46 chromosomes.', { misconceptions: ['M2'], check: q('When does a cell have chromosomes?', ['All the time; they become short and thick before division', 'Only when it is dividing', 'Only in the sex organs', 'Only in the egg and sperm'], 0, 'Chromosomes are always present; they condense before division.') }),
       H('h-envelope', 'envelope', 'Nuclear envelope', 'A double membrane surrounds the nucleus. Pores let molecules in and out, including the template copies used to make proteins (Checkpoint 5).', { level: 'support' })
@@ -57,36 +60,36 @@ export const STOPS = [
   {
     id: 'c1-karyotype', cp: 'cp1', title: '46 chromosomes in 23 pairs', env: 'genome', view: 'karyotype', scale: 'organelle', length: 'express', level: 'core', spec: ['4.1.2.1', '4.6.1.8'],
     text: {
-      gcse: 'A karyotype shows a person\'s chromosomes arranged in pairs. Ordinary human body cells contain 23 pairs: 46 chromosomes. One chromosome of each pair came from the mother (in the egg) and one from the father (in the sperm). The two chromosomes of a pair carry the same genes in the same places, but may carry different versions (alleles) of those genes. Each chromosome here is drawn as it looks just before division: two identical copies (sister chromatids) joined at the centromere. Two joined chromatids are ONE chromosome, not a pair.',
+      gcse: 'A karyotype shows a person\'s chromosomes arranged in pairs. Ordinary human body cells contain 23 pairs: 46 chromosomes. One chromosome of each pair came from the mother (in the egg) and one from the father (in the sperm). The two chromosomes of a pair carry the same genes in the same places, but may carry different versions (alleles) of those genes. Each chromosome here is drawn as it looks just before division: copied, so it is two identical copies joined together. An X shape is ONE copied chromosome, not a pair.',
       ks3: 'Humans have 46 chromosomes in 23 pairs. You got one of each pair from your mother and one from your father.',
-      advanced: 'Chromosomes are numbered roughly from largest (1) to smallest. Chromosome 21 is actually slightly smaller than 22. The centromere position (central or near one end) helps identify each one.'
+      advanced: 'The two identical copies are sister chromatids, joined at the centromere; the two chromosomes of a pair are a homologous pair. Chromosomes are numbered roughly from largest (1) to smallest (open the chromosome inspector to see the numbers). Chromosome 21 is actually slightly smaller than 22. The centromere position (central or near one end) helps identify each one.'
     },
-    terms: ['chromosome', 'homologous', 'chromatid', 'centromere'],
+    terms: ['chromosome', 'allele'],
     misconceptions: ['M3', 'M4', 'M5'],
     lab: 'chromosomeCount',
-    controls: ['sex'],
-    options: { sex: 'XX' },
+    controls: ['sex', 'chrNumbers'],
+    options: { sex: 'XX', numbers: false },
     hotspots: [
-      H('h-pair1', 'pair1', 'A homologous pair', 'Pair 1: two chromosomes, one from each parent, carrying the same genes. Each is drawn with two sister chromatids because it has been copied ready for division.', { misconceptions: ['M5'], check: q('An X-shaped chromosome in a karyotype is made of…', ['two identical sister chromatids: one chromosome', 'a pair of chromosomes from the mother and father', 'two different genes', 'one chromatid and one gene'], 0, 'Sister chromatids are identical copies; homologous chromosomes come from different parents.', 'AO2') }),
+      H('h-pair1', 'pair1', 'A pair of chromosomes', 'Pair 1: two chromosomes, one from each parent, carrying the same genes. Each is drawn as an X because it has been copied ready for division. (Advanced: a homologous pair; each X is two sister chromatids.)', { misconceptions: ['M5'], check: q('An X-shaped chromosome in a karyotype is…', ['one chromosome that has been copied: two identical copies joined together', 'a pair of chromosomes from the mother and father', 'two different genes', 'one copy and one gene'], 0, 'The two arms are identical copies of one chromosome; the two chromosomes of a pair come from different parents.', 'AO2') }),
       H('h-sexchr', 'sexChromosomes', 'Pair 23: the sex chromosomes', '22 pairs control characteristics only. Pair 23 carries the genes that determine sex: XX in females, XY in males. Switch between XX and XY below.', { spec: ['4.6.1.8'], check: q('How many pairs of chromosomes control characteristics only (not sex)?', ['22', '23', '46', '44'], 0, '22 pairs + 1 pair of sex chromosomes = 23 pairs.') }),
       H('h-number', 'karyotype', 'Is a bigger number better?', 'Chromosome number does not show how complex an organism is: a potato has 48 chromosomes and a dog 78.', { level: 'support', misconceptions: ['M4'] })
     ]
   },
   {
-    id: 'c1-packaging', cp: 'cp1', title: 'Packing 2 metres of DNA', env: 'genome', view: 'packaging', scale: 'molecule', length: 'full', level: 'support', spec: ['4.6.1.4'],
+    id: 'c1-packaging', cp: 'cp1', title: 'Packing about 2 metres of DNA', env: 'genome', view: 'packaging', scale: 'molecule', length: 'full', level: 'support', spec: ['4.6.1.4'],
     text: {
-      gcse: 'If the DNA from one of your cells were unwound and joined end to end, it would be about 2 metres long, yet it fits in a nucleus about 6 µm across. DNA is wound around proteins, coiled, and coiled again. Follow the ladder from a chromosome to the double helix: every chromosome is one continuous DNA molecule.',
+      gcse: 'A typical human diploid nucleus contains approximately two metres of DNA (all 46 chromosomes joined end to end), yet the nucleus is only about 6 µm across (sizes vary). DNA is wound around proteins, coiled, and coiled again. Follow the ladder from a chromosome to the double helix: every chromosome is one continuous DNA molecule.',
       ks3: 'DNA is very long and thin. It is wound up tightly so it fits inside the nucleus.',
       advanced: 'DNA wraps about 1.7 turns round eight histone proteins to form a nucleosome ("beads on a string"); nucleosomes coil into fibres that fold into loops.'
     },
     terms: ['dna'],
     hotspots: [
       H('h-wound', 'wound', 'DNA wound round proteins', 'Winding round proteins (histones: beyond GCSE) shortens DNA about seven times. Further coiling packs it much more.', { level: 'beyond' }),
-      H('h-helix-ladder', 'dna', 'One molecule', 'However tightly it is packed, each chromosome is still one double-stranded DNA molecule, with genes along its length.', { check: q('What is a chromosome made of?', ['One long DNA molecule (with proteins)', 'Many separate genes joined by protein', 'Protein only', 'Two DNA molecules from each parent'], 0, 'One chromosome = one DNA molecule (two chromatids after copying).') })
+      H('h-helix-ladder', 'dna', 'One molecule', 'However tightly it is packed, each chromosome is still one double-stranded DNA molecule, with genes along its length.', { check: q('What is a chromosome made of?', ['One long DNA molecule (with proteins)', 'Many separate genes joined by protein', 'Protein only', 'Two DNA molecules from each parent'], 0, 'One chromosome = one DNA molecule (two identical copies after copying).') })
     ]
   },
   {
-    id: 'c1-genome', cp: 'cp1', title: 'The human genome', env: 'genome', view: 'overview', scale: 'organism', length: 'core', level: 'core', spec: ['4.6.1.4'],
+    id: 'c1-genome', cp: 'cp1', title: 'The human genome', env: 'genome', view: 'overview', scale: 'organism', length: 'core', level: 'core', spec: ['4.6.1.4'], options: { gene: true },
     text: {
       gcse: 'The genome of an organism is the entire genetic material of that organism. The whole human genome has now been studied (sequenced). Understanding it matters for three reasons: searching for genes linked to different types of disease; understanding and treating inherited disorders; and tracing human migration patterns from the past, by comparing DNA from people living in different places today.',
       ks3: 'The genome is all of an organism\'s DNA. Scientists have read the whole human genome. This helps find genes linked to disease and helps us learn where our ancestors lived.',
@@ -104,14 +107,14 @@ export const STOPS = [
   {
     id: 'c2-helix', cp: 'cp2', title: 'The double helix', env: 'dna', view: 'overview', scale: 'molecule', length: 'express', level: 'core', spec: ['4.6.1.4', '4.6.1.5'],
     text: {
-      gcse: 'DNA is a polymer made of two strands that twist around each other to form a double helix. Each strand has a backbone of alternating sugar and phosphate sections (outside), and a base attached to each sugar (inside). The bases on one strand pair with bases on the other, holding the two strands together like the rungs of a twisted ladder. The model is drawn to scale: about 2 nm wide, and one full turn every 10.5 base pairs.',
+      gcse: 'DNA is a polymer made of two strands that twist around each other to form a double helix. Each strand has a backbone of alternating sugar and phosphate sections (outside), and a base attached to each sugar (inside). The bases on one strand pair with bases on the other, holding the two strands together like the rungs of a twisted ladder. The ring marks one nucleotide, the repeating unit (next stop). Open the scale inspector to see how small the helix is.',
       ks3: 'DNA has two strands twisted into a double helix, like a twisted ladder. The sides are sugar and phosphate; the rungs are pairs of bases.',
-      advanced: 'B-DNA is right-handed. The strands are antiparallel: one runs 5′→3′ upwards, the other 5′→3′ downwards. Because the sugars of a base pair are not opposite each other, the helix has a wide major groove and a narrow minor groove, where proteins can "read" the bases.'
+      advanced: 'The model is drawn to scale: about 2 nm wide, with one full turn every 10.5 base pairs (about 3.6 nm). B-DNA is right-handed. The strands are antiparallel: one runs 5′→3′ upwards, the other 5′→3′ downwards. Because the sugars of a base pair are not opposite each other, the helix has a wide major groove and a narrow minor groove, where proteins can "read" the bases.'
     },
     terms: ['dna', 'polymer', 'doubleHelix', 'base'],
     misconceptions: ['M1'],
-    controls: ['dnaSpin', 'dnaPart'],
-    options: { spin: true, part: 'all' },
+    controls: ['dnaSpin', 'dnaPart', 'dnaScale'],
+    options: { spin: true, part: 'all', scale: false },
     hotspots: [
       H('h-backbone', 'backbone', 'Sugar–phosphate backbone', 'Alternating sugar and phosphate sections make the long strands. The backbone is continuous: it does not break between genes.', { spec: ['4.6.1.5'], sep: true, check: q('The backbone of each DNA strand is made of…', ['alternating sugar and phosphate', 'alternating A and T', 'amino acids', 'bases joined end to end'], 0, 'Sugar and phosphate alternate; bases are attached to the sugars.') }),
       H('h-basepair', 'basepair', 'Bases inside', 'The four bases are A, T, C and G. Each base is attached to a sugar on one strand and pairs with a base on the other strand.', { spec: ['4.6.1.5'], sep: true }),
@@ -122,16 +125,16 @@ export const STOPS = [
   {
     id: 'c2-nucleotide', cp: 'cp2', title: 'Nucleotides: the repeating units', env: 'dna', view: 'nucleotide', scale: 'molecule', length: 'core', level: 'core', sep: true, spec: ['4.6.1.5'],
     text: {
-      gcse: 'DNA is a polymer made from four different nucleotides. Each nucleotide is a common sugar and a phosphate group, with one of four different bases attached to the sugar. The inspector shows one real nucleotide: deoxyadenosine monophosphate, the nucleotide with the base adenine (A). You do not need to know the structures of the bases, only that there are four (A, C, G, T).',
+      gcse: 'DNA is a polymer made from four different nucleotides. Each nucleotide is a common sugar and a phosphate group, with one of four different bases attached to the sugar. The simple model shows the three parts as shapes: phosphate (circle), sugar (pentagon) and base (rectangle). Only the base differs between the four nucleotides (A, C, G or T). An optional detailed model shows the real molecule; you do not need to know the structures of the bases or identify any atoms.',
       ks3: 'DNA is made of small units called nucleotides. Each one has a sugar, a phosphate and a base.',
-      advanced: 'The sugar is deoxyribose. The base is joined to carbon 1′ of the sugar and the phosphate to carbon 5′. In the strand, the 3′ oxygen of one sugar bonds to the phosphate of the next nucleotide. Adenine and guanine have two rings (purines); thymine and cytosine have one (pyrimidines).'
+      advanced: 'The detailed model is deoxyadenosine monophosphate (dAMP), the nucleotide with adenine. The sugar is deoxyribose. The base is joined to carbon 1′ of the sugar and the phosphate to carbon 5′. In the strand, the 3′ oxygen of one sugar bonds to the phosphate of the next nucleotide. Adenine and guanine have two rings (purines); thymine and cytosine have one (pyrimidines).'
     },
     terms: ['nucleotide', 'base', 'polymer'],
-    controls: ['dnaPart'],
-    options: { spin: false, part: 'all' },
+    controls: ['nucleotideView', 'dnaPart'],
+    options: { spin: false, part: 'all', nucleotideView: 'schematic' },
     lab: 'nucleotideBuilder',
     hotspots: [
-      H('h-nuc-phosphate', 'phosphate', 'Phosphate group', 'Phosphorus (orange) with four oxygens (red). It links the sugar of one nucleotide to the sugar of the next.', { sep: true }),
+      H('h-nuc-phosphate', 'phosphate', 'Phosphate group', 'The phosphate group links the sugar of one nucleotide to the sugar of the next, making the backbone. (Detailed model: one phosphorus atom with four oxygens; you do not need to know this.)', { sep: true }),
       H('h-nuc-sugar', 'sugar', 'Sugar', 'A five-carbon sugar (deoxyribose: beyond GCSE). The same sugar is in every DNA nucleotide.', { sep: true, check: q('What part is the same in all four DNA nucleotides?', ['The sugar and the phosphate', 'The base', 'The base and the sugar', 'Nothing'], 0, 'Only the base differs.', 'AO1') }),
       H('h-nuc-base', 'base', 'Base', 'This base is adenine (A). The four nucleotides differ only in their base.', { sep: true })
     ]
@@ -147,7 +150,7 @@ export const STOPS = [
     terms: ['complementary', 'base'],
     misconceptions: ['M13'],
     controls: ['hbonds', 'dnaSpin'],
-    options: { spin: false, hbonds: false, part: 'all' },
+    options: { spin: false, hbonds: false, part: 'all', scale: false, gene: false },
     lab: 'basePairBuilder',
     hotspots: [
       H('h-pair-rule', 'basepair', 'A–T and C–G', 'Look along the rungs: every A faces a T and every C faces a G.', { level: 'higher', sep: true, misconceptions: ['M13'], check: q('One strand reads A T T G C. What is the complementary strand?', ['T A A C G', 'A T T G C', 'U A A C G', 'G C C A T'], 0, 'A↔T, C↔G.', 'AO2') }),
@@ -181,8 +184,8 @@ export const STOPS = [
     },
     terms: ['meiosis', 'gamete', 'diploid', 'haploid'],
     misconceptions: ['M7'],
-    controls: ['meiosisStep'],
-    options: { mode: 'meiosis', jump: 0, crossover: false, alleles: true },
+    controls: ['meiosisStep', 'alleles'],
+    options: { mode: 'meiosis', jump: 0, crossover: false, alleles: false },
     hotspots: [
       H('h-diploid', 'cell', 'Diploid body cell', 'Three pairs of chromosomes: teal plain ones came from the mother, amber banded ones from the father.', { check: q('A human sperm cell contains…', ['23 chromosomes', '46 chromosomes', '23 pairs of chromosomes', '92 chromosomes'], 0, 'Gametes have one set: 23 chromosomes (not 23 pairs).', 'AO1') }),
       H('h-halve', 'pair', 'Halving', 'Meiosis produces cells with ONE chromosome from each pair.', { check: q('Why must meiosis halve the chromosome number?', ['So that fertilisation restores the normal number', 'So gametes can move faster', 'To make cells identical', 'Because half the genes are not needed'], 0, 'Gametes fuse at fertilisation; halving keeps the number constant from one generation to the next.', 'AO2') })
@@ -191,35 +194,35 @@ export const STOPS = [
   {
     id: 'c3-divisions', cp: 'cp3', title: 'Copy, then divide twice', env: 'meiosis', view: 'overview', scale: 'cell', length: 'express', level: 'core', spec: ['4.6.1.2'],
     text: {
-      gcse: 'When a cell divides to form gametes: copies of the genetic information are made; the cell divides twice; four gametes are formed, each with a single set of chromosomes. Step through the stages and watch the counters: after copying there are still 6 chromosomes but 12 chromatids. After the first division each cell has 3 chromosomes, one from each pair. After the second division the sister chromatids have separated into four cells. You do not need to learn the names of the stages.',
+      gcse: 'When a cell divides to form gametes: copies of the genetic information are made; the cell divides twice; four gametes are formed, each with a single set of chromosomes. Step through and watch the counters: after copying there are still 6 chromosomes, but each is now two identical copies joined together. After the first division each cell has 3 chromosomes, one from each pair. After the second division the copies have separated into four cells. You do not need to learn the names of the stages.',
       ks3: 'The cell copies its chromosomes, then divides twice. This makes four sex cells.',
-      advanced: 'Meiosis I separates homologous chromosomes (prophase I, metaphase I, anaphase I, telophase I); meiosis II separates sister chromatids, like mitosis. There is no DNA replication between the two divisions.'
+      advanced: 'Each copied chromosome is two sister chromatids. Meiosis I separates homologous chromosomes (prophase I, metaphase I, anaphase I, telophase I); meiosis II separates sister chromatids, like mitosis. There is no DNA replication between the two divisions.'
     },
-    terms: ['meiosis', 'chromatid', 'homologous'],
+    terms: ['meiosis', 'gamete', 'chromosome'],
     misconceptions: ['M6', 'M7'],
-    controls: ['meiosisStep'],
-    options: { mode: 'meiosis', jump: 1, crossover: false, alleles: true },
+    controls: ['meiosisStep', 'alleles'],
+    options: { mode: 'meiosis', jump: 1, crossover: false, alleles: false },
     lab: 'meiosisSequence',
     hotspots: [
-      H('h-copy', 'chromosome', 'Copies made', 'DNA replication doubles the amount of DNA and the number of chromatids, but not the number of chromosomes: the copies stay joined at the centromere.', { misconceptions: ['M6'], check: q('After DNA replication, a human cell about to undergo meiosis has…', ['46 chromosomes and 92 chromatids', '92 chromosomes', '23 chromosomes', '46 chromatids'], 0, 'Replication doubles chromatids; chromosomes are counted by centromeres.', 'AO2') }),
-      H('h-equator', 'equator', 'Lining up and pulling apart', 'In the first division the chromosomes of each pair go to opposite ends; in the second, the two chromatids of each chromosome separate.', { level: 'support' }),
+      H('h-copy', 'chromosome', 'Copies made', 'Copying the genetic information doubles the amount of DNA, but not the number of chromosomes: each copy stays joined to its original.', { misconceptions: ['M6'], check: q('After its DNA is copied, a human cell about to make gametes has…', ['46 chromosomes, each made of two identical copies', '92 chromosomes', '23 chromosomes', '46 separate copies only'], 0, 'The copies stay joined, so there are still 46 chromosomes until the copies separate.', 'AO2') }),
+      H('h-equator', 'equator', 'Lining up and pulling apart', 'In the first division the chromosomes of each pair go to opposite ends; in the second, the two copies of each chromosome separate.', { level: 'support' }),
       H('h-four', 'gamete', 'Four gametes', 'Meiosis makes four haploid cells. In humans, each has 23 chromosomes.', { misconceptions: ['M7'], check: q('How many cells are produced from one cell by meiosis?', ['4', '2', '1', '8'], 0, 'Two divisions → four cells.') })
     ]
   },
   {
     id: 'c3-assortment', cp: 'cp3', title: 'Why every gamete is different', env: 'meiosis', view: 'equator', scale: 'cell', length: 'core', level: 'core', spec: ['4.6.1.2', '4.6.1.1'],
     text: {
-      gcse: 'All gametes are genetically different from each other. One reason: in the first division, each pair lines up independently, so which chromosome of each pair goes into which cell is random. With 3 pairs there are 2 × 2 × 2 = 8 possible combinations; with 23 pairs there are 2²³, over 8 million. Use "New random arrangement" and compare the alleles in each gamete. Without crossing over, the two gametes from each first-division cell are identical, but across many cells all 8 combinations appear.',
+      gcse: 'All gametes are genetically different from each other. One reason: in the first division, each pair lines up independently, so which chromosome of each pair goes into which cell is random. With 3 pairs there are 2 × 2 × 2 = 8 possible combinations; with 23 pairs there are 2²³, over 8 million. Use "New random arrangement" and compare the alleles in each gamete. Across many cells, all 8 combinations appear.',
       ks3: 'The chromosomes are shared out in a random way, so each sex cell gets a different mix.',
-      advanced: 'This is independent assortment (Mendel\'s second law, for genes on different chromosomes).'
+      advanced: 'This is independent assortment (Mendel\'s second law, for genes on different chromosomes). Without crossing over, the two gametes from each first-division cell are identical; crossing over makes all four different.'
     },
-    terms: ['variation', 'independentAssortment'],
+    terms: ['variation', 'gamete'],
     misconceptions: ['M8'],
     controls: ['meiosisStep', 'reroll'],
     options: { mode: 'meiosis', jump: 3, crossover: false, alleles: true },
     lab: 'assortment',
     hotspots: [
-      H('h-orient', 'equator', 'Random lining up', 'Each pair\'s orientation is chosen at random by the simulation, independently of the other pairs. The scene, the counters and the gamete labels all use the same result.', { check: q('A species has 4 pairs of chromosomes. How many combinations of chromosomes can its gametes have from independent assortment alone?', ['16', '8', '4', '2'], 0, '2⁴ = 16.', 'AO2') }),
+      H('h-orient', 'equator', 'Random lining up', 'Which way each pair lines up is random, and independent of the other pairs. The scene, the counters and the gamete labels all use the same result.', { check: q('A species has 4 pairs of chromosomes. How many combinations of chromosomes can its gametes have from the random lining up of pairs alone?', ['16', '8', '4', '2'], 0, '2⁴ = 16.', 'AO2') }),
       H('h-gamete-alleles', 'gamete', 'Read the gametes', 'Each gamete label lists the alleles on its chromosomes (A/a and B/b on pair 1, D/d on pair 2, E/e on pair 3).', { misconceptions: ['M8'] })
     ]
   },
@@ -246,11 +249,11 @@ export const STOPS = [
     },
     terms: ['mitosis', 'meiosis'],
     misconceptions: ['M7'],
-    controls: ['meiosisMode', 'meiosisStep'],
-    options: { mode: 'mitosis', jump: 0 },
+    controls: ['meiosisMode', 'meiosisStep', 'alleles'],
+    options: { mode: 'mitosis', jump: 0, alleles: false },
     lab: 'mitosisMeiosisSort',
     hotspots: [
-      H('h-mito', 'cell', 'Mitosis: two identical cells', 'The two daughter cells get one chromatid of every chromosome, so both have all 6 chromosomes.', { check: q('Which statement is true of meiosis but NOT mitosis?', ['It produces genetically different cells', 'It involves copying DNA', 'It happens in plants', 'It produces new cells'], 0, 'Both copy DNA; only meiosis makes non-identical cells.', 'AO1') }),
+      H('h-mito', 'cell', 'Mitosis: two identical cells', 'The two daughter cells get one copy of every chromosome, so both have all 6 chromosomes.', { check: q('Which statement is true of meiosis but NOT mitosis?', ['It produces genetically different cells', 'It involves copying DNA', 'It happens in plants', 'It produces new cells'], 0, 'Both copy DNA; only meiosis makes non-identical cells.', 'AO1') }),
       H('h-oogenesis', 'gamete', 'In real ovaries', 'In females, the divisions are uneven: one large egg and small cells that break down. In males, four sperm form.', { level: 'beyond' })
     ]
   },
@@ -337,59 +340,59 @@ export const STOPS = [
 
   // ───────────────────────── CHECKPOINT 5 — proteins
   {
-    id: 'c5-code', cp: 'cp5', title: 'The triplet code', env: 'protein', view: 'nucleus', scale: 'molecule', length: 'express', level: 'core', sep: true, spec: ['4.6.1.5'],
+    id: 'c5-code', cp: 'cp5', title: 'Stage 1 · Genetic instructions: the triplet code', env: 'protein', view: 'instructions', scale: 'molecule', length: 'express', level: 'core', sep: true, spec: ['4.6.1.5'],
     text: {
-      gcse: 'A sequence of three bases is the code for a particular amino acid. The order of bases in a gene controls the order in which amino acids are assembled to produce a particular protein. The model gene is 42 bases: 14 triplets. The first (ATG) codes for the amino acid methionine and marks the start; the last (TAA) means stop. The 12 triplets between them, plus the start, give 13 amino acids.',
+      gcse: 'A sequence of three bases is the code for a particular amino acid. The order of bases in a gene controls the order in which amino acids are assembled to produce a particular protein. The highlighted three bases (G C T) code for one amino acid. The model gene is 42 bases long: 14 triplets. Thirteen of them code for the 13 amino acids of the model protein; the last triplet codes for no amino acid, because it marks the end of the gene.',
       ks3: 'The bases are read in groups of three. Each group of three is the code for one amino acid.',
-      advanced: 'There are 4³ = 64 triplets but only 20 amino acids, so most amino acids have more than one triplet (the code is degenerate). Three triplets are stop signals.'
+      advanced: 'The triplets of the copy (mRNA) are called codons. The first, AUG (ATG in the gene), codes for methionine and is the start codon; the last, UAA, is a stop codon. There are 4³ = 64 triplets but only 20 amino acids, so most amino acids have more than one codon (the code is degenerate). Three of the 64 codons are stop signals, which code for no amino acid.'
     },
     terms: ['triplet', 'aminoAcid', 'protein'],
     lab: 'codonReader',
-    controls: ['proteinStep'],
-    options: { jump: 0, labels: true },
+    controls: ['proteinStage'],
+    options: { pStage: 0, labels: true },
     hotspots: [
-      H('h-triplet', 'gene', 'Three bases = one amino acid', 'ATG GCT AAA… → Met Ala Lys…', { sep: true, check: q('A gene is 900 bases long (including the stop triplet). How many amino acids does it code for?', ['299', '300', '900', '2700'], 0, '900 ÷ 3 = 300 triplets; one is the stop, so 299 amino acids.', 'AO2') }),
+      H('h-triplet', 'gene', 'Three bases = one amino acid', 'Each group of three bases codes for one amino acid: GCT → Ala, AAA → Lys…', { sep: true, check: q('A section from the middle of a gene is 900 bases long. How many amino acids does this section code for?', ['300', '900', '2700', '450'], 0, 'Three bases code for one amino acid: 900 ÷ 3 = 300.', 'AO2') }),
       H('h-order', 'chain', 'Order matters', 'Change the order of bases and you can change the order of amino acids, and so the protein\'s shape.', { sep: true })
     ]
   },
   {
-    id: 'c5-synthesis', cp: 'cp5', title: 'Protein synthesis', env: 'protein', view: 'overview', scale: 'molecule', length: 'express', level: 'higher', sep: true, spec: ['4.6.1.5'],
+    id: 'c5-synthesis', cp: 'cp5', title: 'Stages 2–3 · Copying the gene, then building the protein', env: 'protein', view: 'overview', scale: 'molecule', length: 'express', level: 'higher', sep: true, spec: ['4.6.1.5'],
     text: {
-      gcse: 'Proteins are made in the cytoplasm on ribosomes, according to a template. The template is a copy of the base sequence of the gene, made in the nucleus. It is small enough to leave the nucleus through a pore. At the ribosome, carrier molecules each bring a specific amino acid to add to the growing chain in the correct order, set by the triplets of the template. Press Play and follow the readout. In the copy, the base U (uracil) is used in place of T.',
+      gcse: 'Stage 2, copying: a copy (template) of the gene\'s base sequence is made in the nucleus. It is small enough to leave the nucleus. Stage 3, building: proteins are made in the cytoplasm on ribosomes, according to the template. Carrier molecules each bring a specific amino acid to add to the growing chain in the correct order, set by the triplets of the template. Only the triplet being read is highlighted. Use the stage control or Play.',
       ks3: 'A copy of the gene goes to a ribosome. The ribosome joins amino acids in the right order to build a protein.',
       higher: 'Higher Tier: this description of protein synthesis is HT content. You are not expected to know the names mRNA or tRNA.',
-      advanced: 'Beyond GCSE: making the template is transcription; the template is messenger RNA (mRNA). Reading it at the ribosome is translation. The carrier molecules are transfer RNA (tRNA), each with an anticodon complementary to a codon.'
+      advanced: 'Beyond GCSE: making the template is transcription; the template is messenger RNA (mRNA), which uses the base U (uracil) in place of T. Reading it at the ribosome is translation. The carrier molecules are transfer RNA (tRNA), each with an anticodon complementary to a codon of the mRNA. Translation starts at the start codon AUG and ends at a stop codon.'
     },
     terms: ['ribosome', 'template', 'carrierMolecule'],
     misconceptions: ['M14'],
-    controls: ['proteinStep', 'proteinPlay'],
-    options: { jump: 1, labels: true },
+    controls: ['proteinStage', 'proteinPlay'],
+    options: { pStage: 1, labels: true },
     lab: 'proteinSequence',
     hotspots: [
-      H('h-template', 'template', 'The template', 'A copy of the gene\'s base sequence (mRNA: beyond GCSE). It uses U in place of T.', { level: 'higher', sep: true, misconceptions: ['M14'], check: q('Why is a template copy of the gene made, rather than the DNA leaving the nucleus?', ['The copy can leave the nucleus to the ribosome; the DNA stays protected inside', 'DNA cannot be read', 'Ribosomes are inside the nucleus', 'The copy is stronger than DNA'], 0, 'The DNA stays in the nucleus; the template carries the code to the ribosome.', 'AO2') }),
+      H('h-template', 'template', 'The template', 'A copy of the gene\'s base sequence. It carries the code from the nucleus to a ribosome. (Advanced: it is mRNA, and uses U in place of T.)', { level: 'higher', sep: true, misconceptions: ['M14'], check: q('Why is a template copy of the gene made, rather than the DNA leaving the nucleus?', ['The copy can leave the nucleus to the ribosome; the DNA stays protected inside', 'DNA cannot be read', 'Ribosomes are inside the nucleus', 'The copy is stronger than DNA'], 0, 'The DNA stays in the nucleus; the template carries the code to the ribosome.', 'AO2') }),
       H('h-ribosome', 'ribosome', 'Ribosome', 'Ribosomes join amino acids in the order set by the template.', { level: 'higher', sep: true }),
       H('h-carrier', 'carrier', 'Carrier molecules', 'Each carrier brings one specific amino acid (tRNA: beyond GCSE).', { level: 'higher', sep: true, check: q('What do carrier molecules do in protein synthesis?', ['Bring specific amino acids to the ribosome in the correct order', 'Copy the DNA', 'Carry the protein out of the cell', 'Cut the DNA'], 0, 'They bring amino acids to add to the growing chain.') })
     ]
   },
   {
-    id: 'c5-folding', cp: 'cp5', title: 'Folding gives each protein its job', env: 'protein', view: 'enzyme', scale: 'molecule', length: 'core', level: 'higher', sep: true, spec: ['4.6.1.5'],
+    id: 'c5-folding', cp: 'cp5', title: 'Stage 4 · Folding: shape gives each protein its job', env: 'protein', view: 'folding', scale: 'molecule', length: 'core', level: 'higher', sep: true, spec: ['4.6.1.5'],
     text: {
-      gcse: 'When the chain of amino acids is complete, it folds up to form a unique shape. This shape enables the protein to do its job. Proteins can be enzymes (an active site that fits a substrate), hormones (a shape that fits receptors on target cells) or structural proteins such as collagen (strong fibres in skin, tendons and bone). Not all proteins are enzymes.',
+      gcse: 'When the chain of amino acids is complete, it folds up to form a unique shape. This shape enables the protein to do its job. Proteins can be enzymes (an active site that fits a substrate), hormones (a shape that fits receptors on target cells) or structural proteins such as collagen (strong fibres in skin, tendons and bone). Not all proteins are enzymes. The animation is a model: it shows that a chain folds into a specific shape, but it does not predict how a real protein folds.',
       ks3: 'The chain folds into a special shape. The shape lets the protein do its job.',
       higher: 'Higher Tier: folding into a unique shape is HT content.',
       advanced: 'Folding depends on interactions between amino acids: hydrophobic ones tend to be buried inside. Levels of structure: primary (sequence), secondary (helices and sheets), tertiary (overall fold), quaternary (several chains).'
     },
     terms: ['enzyme', 'activeSite', 'protein'],
     misconceptions: ['M15'],
-    controls: ['proteinStep'],
-    options: { jump: 5, labels: true },
+    controls: ['proteinStage'],
+    options: { pStage: 3, labels: true },
     hotspots: [
       H('h-active', 'activeSite', 'Active site', 'In the model, the 5th, 6th and 7th amino acids (Phe, His, Glu) line the active site, where the substrate fits.', { level: 'higher', sep: true }),
       H('h-types', 'enzyme', 'Not just enzymes', 'Enzymes, hormones (e.g. insulin) and structural proteins (collagen) are all proteins.', { level: 'higher', sep: true, misconceptions: ['M15'], check: q('Which of these is a structural protein named in the specification?', ['Collagen', 'Insulin', 'Amylase', 'Glucose'], 0, 'Collagen is structural; insulin is a hormone; amylase is an enzyme; glucose is not a protein.') })
     ]
   },
   {
-    id: 'c5-gene-trait', cp: 'cp5', title: 'From gene to characteristic', env: 'protein', view: 'chain', scale: 'molecule', length: 'full', level: 'core', spec: ['4.6.1.4', '4.6.1.6'],
+    id: 'c5-gene-trait', cp: 'cp5', title: 'From gene to characteristic', env: 'protein', view: 'enzyme', scale: 'molecule', length: 'full', level: 'core', spec: ['4.6.1.4', '4.6.1.6'],
     text: {
       gcse: 'Genes do not make characteristics directly. A gene codes for a protein; the protein\'s job (for example an enzyme making a pigment) helps produce the characteristic. The alleles present (the genotype) operate at a molecular level to develop characteristics that can be expressed as a phenotype. Example: an allele that codes for a working pigment enzyme gives purple flowers; an allele that codes for a faulty enzyme gives white flowers.',
       ks3: 'Genes make proteins. Proteins make characteristics, like flower colour.',
@@ -397,9 +400,9 @@ export const STOPS = [
     },
     terms: ['genotype', 'phenotype'],
     misconceptions: ['M16'],
-    options: { jump: 4, labels: true },
+    options: { pStage: 3, labels: true },
     hotspots: [
-      H('h-chain-trait', 'chain', 'Protein → characteristic', 'gene → protein → characteristic (phenotype).', { misconceptions: ['M16'], check: q('A plant has an allele that codes for a faulty pigment enzyme. Which is the most likely result?', ['Less or no pigment is made', 'The plant has no genes', 'More chromosomes are made', 'The pigment becomes an enzyme'], 0, 'The enzyme cannot make the pigment.', 'AO2') })
+      H('h-chain-trait', 'enzyme', 'Protein → characteristic', 'gene → protein → characteristic (phenotype).', { misconceptions: ['M16'], check: q('A plant has an allele that codes for a faulty pigment enzyme. Which is the most likely result?', ['Less or no pigment is made', 'The plant has no genes', 'More chromosomes are made', 'The pigment becomes an enzyme'], 0, 'The enzyme cannot make the pigment.', 'AO2') })
     ]
   },
 
@@ -629,18 +632,19 @@ export const STOPS = [
     ]
   },
   {
-    id: 'c8-frameshift', cp: 'cp8', title: 'Adding or removing a base', env: 'mutation', view: 'overview', scale: 'molecule', length: 'core', level: 'beyond', spec: ['4.6.1.5'],
+    id: 'c8-frameshift', cp: 'cp8', title: 'Adding or removing a base', env: 'mutation', view: 'overview', scale: 'molecule', length: 'core', level: 'higher', sep: true, spec: ['4.6.1.5'],
     text: {
-      gcse: 'Insert or delete one base and every triplet after the change is read differently: a frameshift. The amino acids before the change are unaffected; after it, they change, often reaching an early stop. The protein usually cannot fold into its working shape. Inserting or deleting three bases removes or adds one whole amino acid without shifting the frame.',
+      gcse: 'AQA suggests modelling insertions and deletions to illustrate mutations. Insert or delete one base and every triplet after the change is read differently. The amino acids coded before the change are unaffected; after it, they change, and an early stop signal is often reached. The protein usually cannot fold into its working shape. Inserting or deleting three bases adds or removes one whole amino acid.',
+      higher: 'Higher Tier (Separate Biology): mutations; this is the AQA modelling activity for insertions and deletions.',
       ks3: 'Adding or removing one letter changes how all the next letters are read.',
-      advanced: 'Frameshift and in-frame deletions both occur in cystic fibrosis alleles; ΔF508 is an in-frame deletion of three bases.'
+      advanced: 'A one-base insertion or deletion is called a frameshift, because the reading frame from the start codon shifts. Frameshift and in-frame deletions both occur in cystic fibrosis alleles; ΔF508 is an in-frame deletion of three bases.'
     },
     terms: ['mutation'],
     controls: ['mutate'],
     options: { seq: 'ATGGCTAAAGCTTCCATGAATGGCTGTCTGGTCGCGACTAA' },
     lab: 'mutationLab',
     hotspots: [
-      H('h-frame', 'triplet', 'Reading frame', 'Triplets are read from the start codon in groups of three, with no gaps.', { level: 'beyond', check: q('One base is deleted near the start of a gene. Which amino acids are likely to change?', ['All of those coded after the deletion', 'Only the first', 'Only the last', 'None'], 0, 'Every triplet after it shifts.', 'AO2') })
+      H('h-frame', 'triplet', 'Read in threes', 'The bases are read from the start of the gene in groups of three, with no gaps.', { level: 'higher', sep: true, check: q('One base is deleted near the start of a gene. Which amino acids are likely to change?', ['All of those coded after the deletion', 'Only the first', 'Only the last', 'None'], 0, 'Every triplet after it shifts.', 'AO2') })
     ]
   },
   {
@@ -710,19 +714,19 @@ export const STOPS = [
   {
     id: 'c9-ge-steps', cp: 'cp9', title: 'How genetic engineering is done', env: 'biotech', view: 'cutGene', scale: 'molecule', length: 'express', level: 'higher', spec: ['4.6.2.4'],
     text: {
-      gcse: 'Enzymes are used to isolate the required gene. A restriction enzyme cuts DNA at a specific base sequence, leaving short single-stranded ends ("sticky ends"). The SAME enzyme cuts open a vector, usually a bacterial plasmid (a small ring of DNA) or a virus, so the sticky ends match. Another enzyme, ligase, joins the gene into the plasmid. The vector is used to insert the gene into the required cells. Genes are transferred to the cells of animals, plants or microorganisms at an early stage in their development so that they develop with the desired characteristics. Step through the seven stations.',
+      gcse: 'Enzymes are used to isolate the required gene. The gene is inserted into a vector, which is usually a bacterial plasmid (a small ring of DNA) or a virus. The vector is used to insert the gene into the required cells. Genes are transferred to the cells of animals, plants or microorganisms at an early stage in their development so that they develop with the desired characteristics. Step through the seven stations.',
       ks3: 'Enzymes cut out a gene and join it into a small ring of DNA. The ring is put into a bacterium, which then makes the protein.',
-      higher: 'Higher Tier: the main steps of genetic engineering are HT content. The names restriction enzyme and ligase are useful but the specification just says "enzymes".',
-      advanced: 'Human genes contain introns that bacteria cannot remove, so the inserted insulin gene is made from a copy without introns (cDNA, made using reverse transcriptase). Marker genes (e.g. antibiotic resistance) identify bacteria that took up the plasmid.'
+      higher: 'Higher Tier: the main steps of genetic engineering are HT content. The specification just says "enzymes": you do not need the names of particular enzymes.',
+      advanced: 'A restriction enzyme cuts DNA at a specific base sequence, leaving short single-stranded "sticky ends"; the same enzyme cuts open the plasmid so the sticky ends match, and the enzyme ligase joins the gene in (recombinant DNA). Human genes contain introns that bacteria cannot remove, so the inserted insulin gene is made from a copy without introns (cDNA, made using reverse transcriptase). Marker genes (e.g. antibiotic resistance) identify bacteria that took up the plasmid.'
     },
-    terms: ['restrictionEnzyme', 'ligase', 'plasmid', 'vector'],
+    terms: ['plasmid', 'vector'],
     controls: ['geStep'],
     options: { step: 1 },
     lab: 'geSequence',
     hotspots: [
-      H('h-enzyme', 'enzyme', 'Cutting enzymes', 'Restriction enzymes cut at specific sequences.', { level: 'higher', check: q('Why is the same restriction enzyme used to cut the gene and the plasmid?', ['So the sticky ends match and can join', 'Because only one enzyme exists', 'To destroy the plasmid', 'To copy the gene'], 0, 'Matching (complementary) sticky ends pair up.', 'AO2') }),
+      H('h-enzyme', 'enzyme', 'Enzymes isolate the gene', 'Enzymes cut the required gene out of the DNA, and cut open the vector so the gene can be inserted.', { level: 'higher', check: q('What are enzymes used for in genetic engineering?', ['To isolate the required gene and insert it into a vector', 'To make the bacteria reproduce', 'To copy every gene in the genome', 'To kill the bacterial cells'], 0, 'Enzymes isolate (cut out) the gene; the gene is then inserted into a vector.') }),
       H('h-plasmid', 'plasmid', 'Plasmid: the vector', 'A small ring of DNA from a bacterium, used to carry the gene in.', { level: 'higher', check: q('In genetic engineering, a vector is…', ['something used to carry the gene into the cell, e.g. a plasmid or a virus', 'the gene itself', 'the enzyme that cuts DNA', 'the protein made'], 0, 'Vector: plasmid or virus.') }),
-      H('h-ligase', 'ligase', 'Ligase', 'Joins the gene into the plasmid backbone: recombinant DNA.', { level: 'higher' }),
+      H('h-ligase', 'ligase', 'Restriction enzymes and ligase (beyond GCSE)', 'A restriction enzyme leaves sticky ends; ligase joins the gene into the plasmid backbone: recombinant DNA.', { level: 'beyond', check: q('Why is the same restriction enzyme used to cut the gene and the plasmid?', ['So the sticky ends match and can join', 'Because only one enzyme exists', 'To destroy the plasmid', 'To copy the gene'], 0, 'Matching (complementary) sticky ends pair up.', 'AO2') }),
       H('h-early', 'crop', 'At an early stage', 'Genes are put into cells at an early stage of development, so every cell of the organism develops with the gene.', { level: 'higher' })
     ]
   },
@@ -803,6 +807,39 @@ export const STOPS = [
   }
 ];
 
+/**
+ * V1.1 principal labels: the 3–5 scene labels (labelKey) that explain each stop's one objective. Everything else is
+ * hidden until the pupil chooses "All labels", opens an inspector, or picks Advanced Exploration (labels of tier 'adv').
+ * Readouts that are part of the specimen (Punnett entries, status lines) are always shown and are not counted here.
+ */
+export const STOP_LABELS = {
+  'c1-arrival': ['journey', 'body', 'cell', 'cell-nucleus', 'nucleus', 'chromatin', 'chromosome', 'dna', 'gene'],
+  'c1-nucleus': ['nucleus', 'chromatin', 'envelope', 'nuc-model', 'condense', 'nucleolus'],
+  'c1-karyotype': ['karyotype', 'sex', 'pair'],
+  'c1-packaging': ['pack-title', 'chromosome', 'fibre', 'dna', 'wound', 'histone'],
+  'c1-genome': ['body', 'cell', 'nucleus', 'chromosome', 'dna'],
+  'c2-helix': ['helix', 'backbone', 'bases', 'nucleotide', 'gene', 'ends', 'grooves'],
+  'c2-nucleotide': ['n-title', 'n-phosphate', 'n-sugar', 'n-base'],
+  'c2-pairing': ['pairs', 'bases', 'backbone', 'ends'],
+  'c2-gene': ['gene', 'helix', 'backbone'],
+  'c8-noncoding': ['gene', 'noncoding', 'helix'],
+  'c5-code': ['gene', 'triplet', 'aa', 'nucleus-t'],
+  'c5-synthesis': ['template', 'ribosome', 'carrier', 'chain', 'nucleus-t', 'cyto-t'],
+  'c5-folding': ['enzyme', 'hormone', 'collagen', 'fold-note'],
+  'c5-gene-trait': ['enzyme', 'fold-note'],
+  // meiosis: allele letters, cell counts and gamete readouts are part of the specimen (data labels)
+  'c3-why': [], 'c3-divisions': [], 'c3-assortment': [], 'c3-crossing': [], 'c3-compare': [],
+  // garden: parents, Punnett entries and offspring counts are data labels
+  'c6-terms': [], 'c6-punnett': [], 'c6-probability': [], 'c6-mendel': [], 'c6-many-genes': [],
+  'c9-debrief': ['body', 'cell', 'nucleus', 'chromosome', 'dna'],
+  'c9-ge': ['ge-title', 'ge-gene', 'ge-insulin', 'ge-bact'],
+  'c9-ge-steps': ['ge-title', 'ge-gene', 'ge-cut', 'ge-plasmid', 'ge-recomb', 'ge-bact', 'ge-ends'],
+  'c9-gm-crops': ['ge-title', 'ge-crop'],
+  'c8-lab': ['*'], 'c8-substitution': ['*'], 'c8-frameshift': ['*']
+};
+// station scenes (reproduction, clinic, variation, breeding, cloning, gallery, debrief): each view frames one station,
+// so its own labels are the principal ones ('*', nearest first, still capped at 3–5)
+for (const s of STOPS) s.labels = STOP_LABELS[s.id] || ['*'];
 /** Expedition length membership. */
 export const LENGTH_RANK = { express: 0, core: 1, full: 2 };
 export function stopsFor({ length = 'core', pathway = 'foundation' } = {}) {
