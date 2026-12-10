@@ -48,6 +48,7 @@ export class Engine {
     this.frameTimes = [];
     this._resize = () => this.resize();
     window.addEventListener('resize', this._resize);
+    if ('ResizeObserver' in window) { this._ro = new ResizeObserver(() => this.resize()); this._ro.observe(container); }
     this.resize();
     this.renderer.setAnimationLoop(() => this.frame());
   }
@@ -127,6 +128,7 @@ export class Engine {
   flyTo(pose, duration = 1.8) {
     const toPos = new THREE.Vector3(...pose.pos), toTarget = new THREE.Vector3(...pose.target);
     const fov = pose.fov || 50;
+    if (this.tween) { const old = this.tween; this.tween = null; old.resolve(); }
     if (this.reducedMotion || duration <= 0) {
       this.camera.position.copy(toPos); this.controls.target.copy(toTarget);
       this.camera.fov = fov; this.camera.updateProjectionMatrix();
@@ -140,6 +142,12 @@ export class Engine {
         toPos, toTarget, toFov: fov, resolve
       };
     });
+  }
+
+  /** Stop a camera move where it is (manual input always wins over an automatic move). */
+  cancelTween() {
+    const tw = this.tween; if (!tw) return;
+    this.tween = null; this._resetControlMomentum(); this.controls.update(); tw.resolve();
   }
 
   frame() {

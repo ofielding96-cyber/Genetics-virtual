@@ -236,7 +236,7 @@ export function striationTexture(n = 8) {
 export function backdrop(group, top = '#1a2350', bottom = '#05070f', radius = 120) {
   const tex = canvasTexture(4, 256, (g) => { const grd = g.createLinearGradient(0, 0, 0, 256); grd.addColorStop(0, top); grd.addColorStop(1, bottom); g.fillStyle = grd; g.fillRect(0, 0, 4, 256); });
   const s = new THREE.Mesh(new THREE.SphereGeometry(radius, 24, 16), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, depthWrite: false, fog: false }));
-  s.renderOrder = -10; group.add(s); return s;
+  s.renderOrder = -10; s.userData.noFrame = true; group.add(s); return s;
 }
 /** Soft lighting rig. */
 export function lightRig(group, { sky = 0xeef2ff, ground = 0x2a2040, intensity = 1, key = 0xfff4e4, keyPos = [6, 10, 8] } = {}) {

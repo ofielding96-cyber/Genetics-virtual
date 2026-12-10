@@ -205,5 +205,32 @@ export function buildGenome({ quality = 'high' } = {}) {
     },
     dispose() { }
   };
+  /* camera direction: one specimen per station, each framed on its own (explicit scale change between stations);
+     the journey control drives the timeline; 'overview' keeps the whole hierarchy in one view */
+  const geneBox = () => { const yc = 0.3 + (GENE[0] + GENE[1] - 25) / 2 * 0.34 * 0.9, hl = (GENE[1] - GENE[0]) * 0.34 * 0.9 / 2 + 0.2; return new THREE.Box3(V(HX - 2.6, yc - hl, -1), V(HX + 1.0, yc + hl, 1)); };
+  const T = {
+    body: { objs: () => [body], label: 'the human body', scale: 'organism' },
+    cell: { objs: () => [cell], label: 'a body cell', scale: 'cell' },
+    nucleus: { objs: () => [ng], label: 'the nucleus', scale: 'organelle', solid: false },
+    karyotype: { objs: () => [board], label: 'the karyotype', scale: 'organelle', fill: 0.82 },
+    sex: { objs: () => [...sexPair.slice(0, 2), sexX2], label: 'the sex chromosomes', scale: 'organelle', fill: 0.5 },
+    chromosome: { objs: () => [big], label: 'one chromosome', scale: 'organelle', fill: 0.62 },
+    dna: { objs: () => [helix.group], label: 'the DNA double helix', scale: 'molecule' },
+    gene: { box: geneBox, label: 'a gene', scale: 'molecule', fill: 0.7 },
+    packaging: { objs: () => [pk], label: 'chromosome to DNA', scale: 'organelle' },
+    hierarchy: { objs: () => [body, cell, ng, board, pk], label: 'the whole hierarchy', fill: 0.9, dir: [0.03, 0.06, 1] }
+  };
+  env.camera = {
+    views: { body: 'body', cell: 'cell', nucleus: 'nucleus', karyotype: 'karyotype', sex: 'sex', chromosome: 'chromosome', dna: 'dna', gene: 'gene', packaging: 'packaging' },
+    current: (view, stop) => (stop?.options?.journey != null ? JOURNEY[S.journey].view : null),
+    target: k => T[k] || null,
+    specimen: view => (T[view] ? view : 'hierarchy'),
+    scaleOf: k => T[k]?.scale || null,
+    presets: [
+      { id: 'hier', label: 'Whole hierarchy (not to scale)', target: 'hierarchy' },
+      ...JOURNEY.map(j => ({ id: j.id, label: j.name, target: j.view })),
+      { id: 'karyo', label: 'Karyotype: 23 pairs', target: 'karyotype' }
+    ]
+  };
   return env;
 }

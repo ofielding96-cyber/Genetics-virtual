@@ -47,7 +47,7 @@ export function buildBreeding({ quality = 'high' } = {}) {
     setLabelText(statLab, `diversity ${(st.diversity * 100).toFixed(0)}% · with two harmful alleles ${st.affected.toFixed(1)}% · ${S.select ? `${S.parents} best chosen as parents (rings)` : 'parents chosen at random'}`);
   }
   reset();
-  return {
+  const env = {
     group, fog, background: 0x061412, minDistance: 2, maxDistance: 50, near: 0.05, far: 300,
     legend: [{ label: 'Grain heads (larger = higher value)', color: 0xd9b45a }, { label: 'Ring: chosen to breed', color: 0xf2c14e }, { label: '◆ two copies of a harmful recessive allele', color: 0xe0604f }],
     legendNote: 'A simplified model: many genes each add a little to the characteristic, plus environmental variation. Selection changes how common existing alleles are; it does not create new alleles.',
@@ -65,4 +65,7 @@ export function buildBreeding({ quality = 'high' } = {}) {
     getState() { const st = S.history[S.history.length - 1]; return { scenario: S.scenario, label: S.pop.sc.label, unit: S.pop.sc.unit, target: S.pop.sc.target, gen: st.gen, parents: S.parents, select: S.select, latest: st, history: S.history.map(h => ({ gen: h.gen, mean: +h.mean.toFixed(3), diversity: +h.diversity.toFixed(3), affected: +h.affected.toFixed(2), reachTarget: +h.reachTarget.toFixed(1) })) }; },
     dispose() { }
   };
+  /* camera direction: an environment designed for free exploration (optional: every station is also one choice away) */
+  env.camera = { roam: { bounds: [-13, -7, 13, 13], y: 1.7, start: 'overview', speed: 4.5 }, stations: [{ label: 'The whole field', view: 'overview' }, { label: 'Close to the plants', view: 'close' }] };
+  return env;
 }

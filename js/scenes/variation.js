@@ -46,7 +46,7 @@ export function buildVariation({ quality = 'high' } = {}) {
   }
   draw();
   lab('Discontinuous variation: e.g. blood group, pea flower colour, eye colour (in categories)', V(11.5, 1.6, -2), { kind: 'small' });
-  return {
+  const env = {
     group, fog, background: 0x061412, minDistance: 2, maxDistance: 50, near: 0.05, far: 300,
     legend: [{ label: 'Plant beds: heights from the dataset', color: GPAL.leaf }, { label: 'Histogram bars', color: 0xf2a541 }],
     legendNote: 'Model data (generated): clones are genetically identical, so differences between the sun and shade beds are environmental. Seedlings differ genetically, so their heights vary more in the same conditions.',
@@ -61,4 +61,7 @@ export function buildVariation({ quality = 'high' } = {}) {
     getState() { const r = k => ({ mean: +meanOf(data[k]).toFixed(2), min: Math.min(...data[k]), max: Math.max(...data[k]), n: data[k].length }); return { show: S.show, clonesSun: r('clonesSun'), clonesShade: r('clonesShade'), seedsSun: r('seedsSun') }; },
     dispose() { }
   };
+  /* camera direction: an environment designed for free exploration (optional: every station is also one choice away) */
+  env.camera = { roam: { bounds: [-16, -3.5, 16, 15], y: 1.7, start: 'overview', speed: 4.5 }, stations: [{ label: 'Overview', view: 'overview' }, { label: 'The three beds', view: 'beds' }, { label: 'Histogram', view: 'chart' }] };
+  return env;
 }

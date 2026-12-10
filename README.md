@@ -42,6 +42,7 @@ Mitosis and stem cells are taught in the Cellular Expedition, hormones and IVF i
 - Settings for reduced motion, high contrast, large text, a dyslexia-friendly font, read-aloud and syllable splitting.
 - Every 3D view has a text list of its hotspots. Every graph has a text description.
 - Labels (V1.1): each stop shows 3–5 key labels for its one objective; the **🏷 Labels** button cycles Key labels / All labels / Labels off. Labels never overlap, never cover the specimen's centre, and leader lines never cross.
+- Camera (V1.2): the camera follows each stage of an animation (**Auto follow**). The toolbar on the right of the 3D view gives **Inspect** (turn, zoom and pan around the specimen; click a structure to centre on it), **Overview**, **Focus**, **Reset**, **Specimen**, inspection views and **Go to…**. The garden, variation beds, breeding field and history gallery also offer **Explore** (W A S D or arrows, drag to look, on-screen buttons, Return to start). Nothing compulsory needs spatial navigation, and auto follow can be switched off in Settings. With Reduce motion on, camera moves are cuts.
 - Information is never carried by colour alone (letters, patterns and labels too), and nothing flashes.
 - There is a low-graphics mode (`?quality=low` or Settings) and a text-only fallback if WebGL is unavailable.
 
@@ -86,10 +87,10 @@ docs/                 curriculum, science, QA, testing and deployment documents,
 node --test tests/*.test.mjs
 ```
 
-Browser scripts in `tests/` (`app.mjs`, `modes.mjs`, `a11y.mjs`, `perf.mjs`) need a local server on port 8123 and Playwright. See [docs/TESTING.md](docs/TESTING.md) for how to run them and the results.
+Browser scripts in `tests/` (`app.mjs`, `modes.mjs`, `a11y.mjs`, `perf.mjs`, `labels.mjs`, `camera-audit.mjs`, `camera-flow.mjs`) need a local server on port 8123 and Playwright. See [docs/TESTING.md](docs/TESTING.md) for how to run them and the results.
 
 ## Documents
 
-[Curriculum matrix](docs/CURRICULUM_MATRIX.md) · [Curriculum audit](docs/CURRICULUM_AUDIT.md) · [Scientific design](docs/SCIENTIFIC_DESIGN.md) · [Misconceptions](docs/MISCONCEPTIONS.md) · [Assessment coverage](docs/ASSESSMENT_COVERAGE.md) · [Investigations](docs/INVESTIGATIONS.md) · [Visual acceptance](docs/VISUAL_ACCEPTANCE.md) · [Testing](docs/TESTING.md) · [Performance](docs/PERFORMANCE.md) · [QA summary](docs/QA_SUMMARY.md) · [Limitations](docs/LIMITATIONS.md) · [Attribution](docs/ATTRIBUTION.md) · [Deployment](docs/DEPLOYMENT.md) · [Changelog](CHANGELOG.md)
+[Curriculum matrix](docs/CURRICULUM_MATRIX.md) · [Curriculum audit](docs/CURRICULUM_AUDIT.md) · [Scientific design](docs/SCIENTIFIC_DESIGN.md) · [Misconceptions](docs/MISCONCEPTIONS.md) · [Assessment coverage](docs/ASSESSMENT_COVERAGE.md) · [Investigations](docs/INVESTIGATIONS.md) · [Visual acceptance](docs/VISUAL_ACCEPTANCE.md) · [Camera audit](docs/CAMERA_AUDIT.md) · [Camera architecture](docs/CAMERA_ARCHITECTURE.md) · [Testing](docs/TESTING.md) · [Performance](docs/PERFORMANCE.md) · [QA summary](docs/QA_SUMMARY.md) · [Limitations](docs/LIMITATIONS.md) · [Attribution](docs/ATTRIBUTION.md) · [Deployment](docs/DEPLOYMENT.md) · [Changelog](CHANGELOG.md)
 
 AQA is not affiliated with this app. Specification statements are paraphrased for mapping.

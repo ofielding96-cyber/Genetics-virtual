@@ -60,7 +60,7 @@ export function buildGallery({ quality = 'high' } = {}) {
   const codon = labelSprite('AUG UUC CAU…', { kind: 'small' }); codon.position.set(X[4], 3.2, 0.3); group.add(codon);
   lab('1960s: the genetic code · 2003: Human Genome Project', V(X[4], 5.2, 0), { kind: 'title' });
   lab('many scientists in many countries working together', V(X[4], 4.6, 0.4), { kind: 'small' });
-  return {
+  const env = {
     group, fog, background: 0x060c0d, minDistance: 2, maxDistance: 50, near: 0.05, far: 300,
     legend: [{ label: 'Timeline (floor)', color: 0xf2a541 }],
     legendNote: 'Objects are original models made for this expedition; no historical photographs or figures are reproduced.',
@@ -71,4 +71,7 @@ export function buildGallery({ quality = 'high' } = {}) {
     getState() { return { exhibits: 5 }; },
     dispose() { }
   };
+  /* camera direction: an environment designed for free exploration (optional: every station is also one choice away) */
+  env.camera = { roam: { bounds: [-20, 0.8, 20, 9], y: 1.7, start: 'overview', speed: 4.5 }, stations: [{ label: 'The whole gallery', view: 'overview' }, { label: 'Mendel', view: 'mendel' }, { label: 'Chromosomes seen', view: 'chromosomes' }, { label: 'Genes on chromosomes', view: 'genes' }, { label: 'The double helix', view: 'dna' }, { label: 'The human genome', view: 'genome' }] };
+  return env;
 }

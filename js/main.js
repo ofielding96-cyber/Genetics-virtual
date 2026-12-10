@@ -6,6 +6,7 @@
  * intro and investigation routing are new for this expedition.
  */
 import { Engine, webglAvailable, THREE } from './core/engine.js';
+import { CameraDirector } from './core/director.js';
 import { ENVIRONMENTS, loadEnvironment } from './scenes/index.js';
 import { PARTICLE_KEY } from './scenes/common.js';
 import { STOPS, CHECKPOINTS, SCALES, SCALE_LABELS, MISSIONS, stopsFor, levelVisible } from './data/stops.js';
@@ -76,13 +77,18 @@ window.__app = app;
  * pathway allows (independent exploration); 'off'. The pathway sets the curriculum tier of labels (see js/ui/labels.js).
  */
 const LABEL_MODES = ['key', 'all', 'off'];
+let director = null, camFrame = null;
 const LABEL_MODE_TEXT = { key: 'Key labels', all: 'All labels', off: 'Labels off' };
 /** Curriculum tier used by scenes and labels: KS3 and Foundation hide HT detail; only Advanced Exploration shows 'adv'. */
 const tierOf = p => (p === 'ks3' ? 'foundation' : p);
 function applyLabelContext() {
   const stop = current && stopById(current);
   const view = stop && env?.views?.[stop.view];
-  labels?.setContext({ mode: settings.labelMode, tier: tierOf(app.pathway), keys: stop?.labels || [], focus: view?.focus || null });
+  // the camera director's current framing (bounds of the specimen in view) sets the protected focus and the focus area
+  const f = camFrame && camFrame.box ? camFrame : null;
+  const focus = f ? [f.center.x, f.center.y, f.center.z, Math.max(0.2, f.rx), Math.max(0.2, f.ry)] : view?.focus || null;
+  const focusBox = f ? (() => { const s = f.size; return f.box.clone().expandByScalar(Math.max(1.2, Math.max(s.x, s.y, s.z) * 0.45)); })() : null;
+  labels?.setContext({ mode: settings.labelMode, tier: tierOf(app.pathway), keys: stop?.labels || [], focus, focusBox });
   if (env && stop) env.setOption?.('tier', tierOf(app.pathway));
   if (markerEls.length) applyMarkerCap();
 }
@@ -96,6 +102,8 @@ function applySettings() {
   settings.labels = settings.labelMode !== 'off';
   b.toggle('large-text', !!settings.largeText); b.toggle('dyslexia', !!settings.dyslexia); b.toggle('no-labels', !settings.labels);
   if (engine) engine.reducedMotion = !!settings.reducedMotion;
+  if (settings.autoFollow == null) settings.autoFollow = true;
+  if (director && director.autoFollow !== !!settings.autoFollow) director.setAutoFollow(!!settings.autoFollow);
   env?.setOption?.('labels', !!settings.labels);
   applyLabelContext();
   if (labels) requestAnimationFrame(() => labels.measure());
@@ -107,6 +115,7 @@ applySettings();
 function settingsDialog() {
   const rows = [
     checkbox({ label: t('settingsReduced'), checked: settings.reducedMotion, onChange: v => { settings.reducedMotion = v; applySettings(); } }),
+    checkbox({ label: 'Camera auto follow: the camera follows each stage of an animation (turn off for a still camera you control)', checked: settings.autoFollow !== false, onChange: v => { settings.autoFollow = v; applySettings(); } }),
     checkbox({ label: t('settingsContrast'), checked: settings.highContrast, onChange: v => { settings.highContrast = v; applySettings(); } }),
     checkbox({ label: t('settingsLarge'), checked: settings.largeText, onChange: v => { settings.largeText = v; applySettings(); engine?.resize(); } }),
     checkbox({ label: t('settingsDyslexia'), checked: settings.dyslexia, onChange: v => { settings.dyslexia = v; applySettings(); } }),
@@ -146,7 +155,7 @@ async function showEnvironment(id, stop) {
         const k = e.maxDistance && d > e.maxDistance ? e.maxDistance / d : 1; return { ...v, pos: p.map((c, i) => v.target[i] + (c - v.target[i]) * k) }; };
       const built = await engine.setEnvironment(id, builder, {}, { entry });
       if (engine.envId !== id) return;
-      env = built; envId = id; overrides = new Set(); legend(env); labels?.setScene(env.group);
+      env = built; envId = id; overrides = new Set(); legend(env); labels?.setScene(env.group); camFrame = null; director?.setEnv(env);
       env.setOption?.('labels', !!settings.labels);
     } catch (e) {
       console.error(e); $('#loading').textContent = 'This environment could not be loaded. The text and activities still work.'; return;
@@ -168,7 +177,7 @@ const fmtBig = x => x >= 1e6 ? (x / 1e6).toFixed(0) + ' million' : x >= 1000 ? M
 function updateHud(id, stop) {
   const E = ENVIRONMENTS[id];
   $('#env-title').textContent = E.title;
-  const sc = stop?.scale || E.scale;
+  const sc = (director?.key && env?.camera?.scaleOf?.(director.key)) || stop?.scale || E.scale; // the framed station's scale where stations differ
   const btnScale = $('#btn-scale'); if (btnScale) btnScale.querySelector('.tl').textContent = 'Scale: ' + SCALE_LABELS[sc];
   $('#ladder').replaceChildren(...SCALES.map(s => {
     const target = s === sc ? null : scaleTarget(s, stop);
@@ -206,14 +215,58 @@ function focusAnchor(name) {
   const cam = engine.camera, tgt = engine.controls.target;
   const dir = cam.position.clone().sub(tgt); const d = dir.length(); dir.normalize();
   const nd = Math.max(engine.controls.minDistance * 1.5, d * 0.6);
-  engine.flyTo({ pos: a.clone().add(dir.multiplyScalar(nd)).toArray(), target: a.toArray(), fov: cam.fov }, settings.reducedMotion ? 0 : 1.2);
+  const pose = { pos: a.clone().add(dir.multiplyScalar(nd)).toArray(), target: a.toArray(), fov: cam.fov };
+  if (director) director.takeOver(pose, 1.2); else engine.flyTo(pose, settings.reducedMotion ? 0 : 1.2);
 }
 
 /* ────────────────────────────── markers and labels */
+/* ────────────────────────────── camera toolbar */
+/** Bands of the 3-D view covered by HUD (title, camera toolbar, labels button, key): framing keeps the specimen clear of them. */
+function hudInsets(W, H) {
+  const view = $('.view'); if (!view) return {}; const vr = view.getBoundingClientRect();
+  let top = 8, bottom = 8, right = 8;
+  for (const e of view.querySelectorAll('.hud-tl > :not(.scale-menu)')) { if (e.offsetParent === null) continue; const r = e.getBoundingClientRect(); top = Math.max(top, r.bottom - vr.top + 6); }
+  const tr = $('#camtools'); if (tr && tr.offsetParent !== null) { const r = tr.getBoundingClientRect(); right = Math.max(right, vr.right - r.left + 6); }
+  for (const e of view.querySelectorAll('.hud-br > *, .hud-bl > *, .hud-pad')) { if (e.offsetParent === null) continue; const r = e.getBoundingClientRect(); bottom = Math.max(bottom, Math.min(H * 0.3, vr.bottom - r.top + 6)); }
+  return { top: Math.min(top, H * 0.3), bottom, left: 8, right: Math.min(right, W * 0.3) };
+}
+const CAM_ACTIONS = {
+  'cam-follow': () => director.setAutoFollow(director.mode !== 'follow' ? true : false),
+  'cam-inspect': () => director.inspect(), 'cam-overview': () => director.overview(), 'cam-focus': () => director.focusCurrent(),
+  'cam-reset': () => director.reset(), 'cam-full': () => director.fullSpecimen(),
+  'cam-explore': () => director.setFree(director.mode !== 'free'), 'cam-home': () => director.returnToStart(),
+  'cam-panel': () => { const on = !document.body.classList.contains('panel-collapsed'); document.body.classList.toggle('panel-collapsed', on); $('#cam-panel').setAttribute('aria-pressed', on ? 'true' : 'false'); $('#cam-panel .tl').textContent = on ? 'Show text' : 'Hide text'; announce(on ? 'Text panel hidden: the 3D view is larger.' : 'Text panel shown.'); }
+};
+function initCamTools() {
+  const bar = $('#camtools'); if (!bar) return; bar.hidden = false;
+  for (const [id, fn] of Object.entries(CAM_ACTIONS)) $('#' + id)?.addEventListener('click', () => { if (director) fn(); });
+  $('#cam-preset')?.addEventListener('change', e => { if (e.target.value) director.preset(e.target.value); });
+  $('#cam-station')?.addEventListener('change', e => { if (e.target.value !== '') director.station(+e.target.value); e.target.value = ''; });
+  for (const b of $$('#cam-pad [data-move]')) {
+    const k = b.dataset.move; const on = e => { e.preventDefault(); director.hold(k, true); }, off = () => director.hold(k, false);
+    b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); director.hold(k, true); setTimeout(off, 350); } });
+  }
+}
+function syncCamTools(st) {
+  const bar = $('#camtools'); if (!bar || !st) return;
+  const pr = (id, on) => $('#' + id)?.setAttribute('aria-pressed', on ? 'true' : 'false');
+  pr('cam-follow', st.mode === 'follow'); pr('cam-inspect', st.mode === 'inspect'); pr('cam-explore', st.mode === 'free');
+  $('#cam-follow .tl').textContent = st.mode === 'follow' ? 'Auto follow' : 'Resume follow';
+  bar.dataset.mode = st.mode;
+  const tier = tierOf(app.pathway);
+  const okTier = p => !p.tier || (p.tier === 'adv' ? tier === 'advanced' : p.tier === 'ht' ? (tier === 'higher' || tier === 'advanced') : true);
+  const presets = (st.presets || []).filter(okTier);
+  const ps = $('#cam-preset'); if (ps) { ps.hidden = !presets.length; ps.replaceChildren(h('option', { value: '' }, 'Inspection views…'), ...presets.map(p => h('option', { value: p.id, selected: p.id === st.preset ? true : null }, p.label))); }
+  const ss = $('#cam-station'); if (ss) { const list = st.stations || []; ss.hidden = !list.length; ss.replaceChildren(h('option', { value: '' }, 'Go to…'), ...list.map((s, i) => h('option', { value: i }, s.label))); }
+  $('#cam-explore').hidden = !st.roam; $('#cam-home').hidden = st.mode !== 'free'; $('#cam-pad').hidden = st.mode !== 'free';
+  const sel = $('#cam-selected'); if (sel) { sel.hidden = !st.selected; sel.textContent = st.selected ? 'Centred on: ' + st.selected : ''; }
+}
+
 /** Rectangles (relative to the 3-D view) that labels must keep clear of: every HUD element that is showing. */
 function getHudRects() {
   const view = $('.view'); if (!view) return []; const vr = view.getBoundingClientRect();
-  return [...view.querySelectorAll('.hud > *, #loading, #cinematic')].filter(e => !e.hidden && e.offsetParent !== null).map(e => {
+  return [...view.querySelectorAll('.hud > *, .hud-tr > *, #loading, #cinematic')].filter(e => !e.hidden && e.offsetParent !== null).map(e => {
     const r = e.getBoundingClientRect(); return { x: r.left - vr.left, y: r.top - vr.top, w: r.width, h: r.height, hud: true };
   }).filter(r => r.w > 0 && r.h > 0);
 }
@@ -317,7 +370,8 @@ function playButton(stop, { label = 'Play', key = 'playing', initial } = {}) {
   return b;
 }
 /** A stepper for a staged scene: ◀ select ▶, keeping the select in step with the scene. */
-function stepper({ label, names, value, onSet, getStep }) {
+function stepper({ label, names, value, onSet: set0, getStep }) {
+  const onSet = v => { set0(v); director?.guide(); };
   const sel = select({ label, value, options: names.map((n, i) => [i, `${i + 1}. ${n}`]), onChange: v => onSet(+v) });
   const selEl = sel.querySelector('select');
   const move = d => { const cur = getStep?.() ?? +selEl.value; const nv = Math.max(0, Math.min(names.length - 1, cur + d)); selEl.value = nv; onSet(nv); announce(`Step ${nv + 1}: ${names[nv]}`); };
@@ -334,7 +388,7 @@ function controlFor(k, stop) {
   switch (k) {
     /* genome: the organisation journey (V1.1) */
     case 'journey': {
-      const fly = v => { const vw = env?.views?.[v]; if (vw && envId === 'genome') engine.flyTo(vw, settings.reducedMotion ? 0 : 1.4); };
+      const fly = v => { if (envId !== 'genome') return; if (v === 'overview') { director ? director.overview() : env?.views?.overview && engine.flyTo(env.views.overview, settings.reducedMotion ? 0 : 1.4); return; } director?.guide(); };
       const more = h('details', { class: 'more' }, h('summary', {}, 'More detail about this step'), h('p', { id: 'journey-more' }, JOURNEY[o.journey ?? 0].more));
       const go = v => { set('journey', v); fly(JOURNEY[v].view); const mp = more.querySelector('p'); mp.textContent = JOURNEY[v].more; };
       return h('div', {}, stepper({ label: 'Journey', names: JOURNEY.map(j => j.name), value: o.journey ?? 0, onSet: go, getStep: () => envId === 'genome' ? env?.getState?.().journey : null }),
@@ -422,7 +476,7 @@ function controlFor(k, stop) {
         h('p', { class: 'hint' }, t('simulated')));
     }
     /* biotech and cloning */
-    case 'geStep': return h('div', {}, stepper({ label: 'Step', names: GE_STEPS.map(s => geName(s, tierOf(app.pathway))), value: o.step ?? 0, onSet: v => { set('step', v); const vw = env?.views?.[GE_STEPS[v].id]; if (vw && engine) engine.flyTo(vw, settings.reducedMotion ? 0 : 1.2); }, getStep: () => envId === 'biotech' ? env?.getState?.().step : null }));
+    case 'geStep': return h('div', {}, stepper({ label: 'Step', names: GE_STEPS.map(s => geName(s, tierOf(app.pathway))), value: o.step ?? 0, onSet: v => { set('step', v); if (director) director.guide(); else { const vw = env?.views?.[GE_STEPS[v].id]; if (vw && engine) engine.flyTo(vw, settings.reducedMotion ? 0 : 1.2); } }, getStep: () => envId === 'biotech' ? env?.getState?.().step : null }));
     case 'acc': return h('div', {}, stepper({ label: 'Adult cell cloning', names: ACC_STEPS, value: o.acc ?? 0, onSet: v => set('acc', v), getStep: () => envId === 'cloning' ? env?.getState?.().acc : null }),
       h('p', { class: 'hint' }, 'The clone gets its nucleus (its genes) from the body cell donor — not from the egg donor or the host mother.'));
   }
@@ -508,7 +562,8 @@ async function goto(stopId, { fly = true } = {}) {
   if (env) {
     applyStopOptions(stop); applyLabelContext();
     const view = env.views[stop.view] || env.views.overview;
-    if (fly) await engine.flyTo(view, settings.reducedMotion ? 0 : 1.6); else engine.flyTo(view, 0);
+    const pose = director ? director.enterStop(stop.view, view, stop) || view : view;
+    if (fly) await engine.flyTo(pose, settings.reducedMotion ? 0 : 1.6); else engine.flyTo(pose, 0);
     buildMarkers(stop); applyLabelContext(); updateHud(stop.env, stop);
   }
 }
@@ -621,6 +676,7 @@ function onKey(e) {
   if (/^[1-9]$/.test(k)) { const c = CHECKPOINTS[+k - 1]; const s = route.find(x => x.cp === c.id) || STOPS.find(x => x.cp === c.id); if (s && (app.mode === 'free' || session.mission || state.visited[s.id])) goto(s.id); else announce('Guided mode: that checkpoint is ahead on your route.'); }
 }
 function orbitKey(k) {
+  director?.manual();
   const c = engine.controls, cam = engine.camera; const off = cam.position.clone().sub(c.target);
   const sph = new THREE.Spherical().setFromVector3(off);
   if (k === 'arrowleft') sph.theta -= 0.12; if (k === 'arrowright') sph.theta += 0.12;
@@ -655,6 +711,42 @@ async function enterApp(firstStop, { intro = false, lab = null } = {}) {
   if (hasGL && !engine) {
     engine = new Engine($('#gl'), { quality, reducedMotion: !!settings.reducedMotion });
     labels = new LabelManager($('#labels'), { getHudRects }); applyLabelContext(); window.__labels = labels;
+    let lastScale = null, lastEnv = null;
+    const onCam = st => { // an explicit scale change when the camera moves between stations drawn at different magnifications
+      const sc = st.key && env?.camera?.scaleOf?.(st.key);
+      if (lastEnv === envId && sc && lastScale && sc !== lastScale && director.mode === 'follow') playTransition(lastScale, sc);
+      if (sc) lastScale = sc; lastEnv = envId; syncCamTools(st);
+    };
+    director = new CameraDirector(engine, { getInsets: hudInsets, onChange: onCam, announce,
+      onFrame: info => { camFrame = info; applyLabelContext(); } });
+    director.autoFollow = settings.autoFollow !== false; director.mode = director.autoFollow ? 'follow' : 'inspect';
+    window.__director = director; initCamTools();
+    // test/audit helper: how the current framing sits in the usable view
+    window.measure = () => {
+      const d = director, e = engine, info = d.info; const el = e.container; const W = el.clientWidth, H = el.clientHeight; const ins = hudInsets(W, H);
+      const res = { mode: d.mode, key: d.key, labels: labels?.report?.().length ?? 0, view: [W, H] };
+      if (!info?.box) return res;
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const b = info.box;
+      for (let k = 0; k < 8; k++) { const v = new THREE.Vector3(k & 1 ? b.max.x : b.min.x, k & 2 ? b.max.y : b.min.y, k & 4 ? b.max.z : b.min.z); const q = e.project(v); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
+      const uw = W - ins.left - ins.right, uh = H - ins.top - ins.bottom;
+      res.fw = Math.round(100 * (x1 - x0) / uw); res.fh = Math.round(100 * (y1 - y0) / uh); res.fill = Math.max(res.fw, res.fh);
+      res.clipped = x0 < -2 || y0 < -2 || x1 > W + 2 || y1 > H + 2; res.rect = [x0, y0, x1, y1].map(Math.round); res.usable = [ins.left, ins.top, W - ins.right, H - ins.bottom].map(Math.round);
+      // the same specimen seen from the stop's original hand-placed view (before the camera direction update)
+      const stop = stopById(current); const v = env?.views?.[stop?.view];
+      if (v) {
+        const cam = e.camera, sp = cam.position.clone(), st = e.controls.target.clone(), sf = cam.fov;
+        cam.position.set(...v.pos); cam.fov = v.fov || 50; cam.updateProjectionMatrix(); cam.lookAt(new THREE.Vector3(...v.target)); cam.updateMatrixWorld(true);
+        let a0 = 1e9, b0 = 1e9, a1 = -1e9, b1 = -1e9, behind = false;
+        for (let k = 0; k < 8; k++) { const q = new THREE.Vector3(k & 1 ? b.max.x : b.min.x, k & 2 ? b.max.y : b.min.y, k & 4 ? b.max.z : b.min.z).project(cam); if (q.z > 1) behind = true; const px = (q.x * 0.5 + 0.5) * W, py = (-q.y * 0.5 + 0.5) * H; a0 = Math.min(a0, px); a1 = Math.max(a1, px); b0 = Math.min(b0, py); b1 = Math.max(b1, py); }
+        cam.position.copy(sp); cam.fov = sf; cam.updateProjectionMatrix(); cam.lookAt(st); cam.updateMatrixWorld(true);
+        const cxs = Math.max(0, Math.min(a1, W) - Math.max(a0, 0)), cys = Math.max(0, Math.min(b1, H) - Math.max(b0, 0));
+        res.before = { fw: Math.round(100 * (a1 - a0) / uw), fh: Math.round(100 * (b1 - b0) / uh), clipped: behind || a0 < -2 || b0 < -2 || a1 > W + 2 || b1 > H + 2,
+          underHud: Math.round(100 * Math.max(0, Math.min(a1, W) - Math.max(a0, W - ins.right)) * cys / Math.max(1, (a1 - a0) * (b1 - b0))),
+          offCentre: Math.round(100 * Math.hypot((a0 + a1) / 2 - (ins.left + uw / 2), (b0 + b1) / 2 - (ins.top + uh / 2)) / uw), visibleShare: Math.round(100 * cxs * cys / Math.max(1, (a1 - a0) * (b1 - b0))) };
+        res.before.fill = Math.max(res.before.fw, res.before.fh);
+      }
+      return res;
+    };
     engine.onFrame(dt => { updateMarkers(); if (current && env) updateScaleBarThrottled(); });
     $('.view').setAttribute('tabindex', '0'); $('.view').setAttribute('aria-describedby', 'env-title view-alt');
     window.__engine = engine;

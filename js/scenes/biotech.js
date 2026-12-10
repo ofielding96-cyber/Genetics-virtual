@@ -102,7 +102,7 @@ export function buildBiotech({ quality = 'high' } = {}) {
     bd.forEach(([a, r, y, ph], i) => { P.set(Math.cos(a + S.T * 0.2) * r, y + 0.1 * Math.sin(S.T + ph * 6), Math.sin(a + S.T * 0.2) * r); Q.setFromAxisAngle(V(0, 0, 1), ph * 6 + S.T); M.compose(P, Q, Sc); bm.setMatrixAt(i, M); }); bm.instanceMatrix.needsUpdate = true;
   }
   apply();
-  return {
+  const env = {
     group, fog, background: 0x031012, minDistance: 2, maxDistance: 90, near: 0.05, far: 400,
     legend: [{ label: 'Human insulin gene', color: GPAL.gene }, { label: 'Bacterial plasmid DNA', color: GPAL.plasmid }, { label: 'Marker gene (enrichment)', color: 0xd8574a }, { label: 'Restriction enzyme', color: 0xe0604f }, { label: 'Ligase', color: 0x5fd6c4 }],
     legendNote: 'Schematic and not to scale. The plasmid is the vector here; viruses can also be vectors. Stations are numbered in order.',
@@ -113,4 +113,17 @@ export function buildBiotech({ quality = 'high' } = {}) {
     getState() { return { step: S.step, stepId: GE_STEPS[S.step].id, name: geName(GE_STEPS[S.step], S.tier), sameEnzymeBothCuts: true, stickyEndsMatch: true, introns: false }; },
     dispose() { }
   };
+  /* camera direction: each step's station fills the view (source DNA → gene cut out → vector → recombinant DNA →
+     recipient bacteria → expression; GM crop); the row of stations is the optional Overview */
+  const stations = [s0, s1, s2, s3, s4, s5, s6];
+  // the whole station: its parts, the highlight ring and the step title above it
+  const T = Object.fromEntries(GE_STEPS.map((g, i) => [g.id, { box: () => new THREE.Box3().setFromObject(stations[i]).union(new THREE.Box3(V(X[i] - 3.9, -2.6, -1.2), V(X[i] + 3.9, 4.9, 1.2))), label: geName(g, S.tier), fill: 0.8, solid: false }]));
+  T.row = { objs: () => stations, label: 'all seven steps', fill: 0.92 };
+  env.camera = {
+    current: view => (view === 'overview' || GE_STEPS.some(g => g.id === view) ? GE_STEPS[S.step].id : null),
+    target: k => T[k] || null,
+    specimen: () => GE_STEPS[S.step].id,
+    presets: [{ id: 'row', label: 'All steps in order (overview)', target: 'row' }, ...GE_STEPS.map((g, i) => ({ id: g.id, label: `${i + 1}. ${geName(g, 'higher')}`, target: g.id, options: { step: i } }))]
+  };
+  return env;
 }

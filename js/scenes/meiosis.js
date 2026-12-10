@@ -272,5 +272,33 @@ export function buildMeiosis({ quality = 'high' } = {}) {
     },
     dispose() { }
   };
+  /* camera direction: one stable target per stage, taken from the cell layout of that stage (never the particles):
+     replication in the parent cell → pairing (close-up on pair 1 at the crossing-over stop) → first division →
+     two cells → second division → pull back to all four gametes. While a stage is changing, the frame holds both
+     layouts, then settles (track), so cells never leave the picture. */
+  const cellsBox = k => { const cp = cellPose(k, S.mode); const b = new THREE.Box3(); for (const [x, y, R] of cp.c) b.union(new THREE.Box3(V(x - R, y - R, -R), V(x + R, y + R, R))); return b; };
+  const chrBox = ids => () => { const b = new THREE.Box3(); for (const id of ids) { const m = byId[id].mesh; if (m.visible) b.expandByObject(m); } return b.isEmpty() ? cellsBox(Math.round(S.stage)) : b; };
+  const T = {};
+  const stageSpec = k => (T['s' + k + S.mode] ||= { box: () => cellsBox(k).union(cellsBox(Math.floor(S.stage))).union(cellsBox(Math.ceil(S.stage))), track: true, solid: false, label: stageName(stagesOf()[k], S.tier) });
+  Object.assign(T, {
+    pair1: { box: chrBox(['1M-a', '1M-b', '1P-a', '1P-b']), track: true, fill: 0.6, label: 'one homologous pair' },
+    chr: { box: chrBox(['1M-a']), fill: 0.45, label: 'one chromosome' },
+    rep: { box: chrBox(['1M-a', '1M-b']), fill: 0.45, label: 'one replicated chromosome' },
+    pair: { box: chrBox(['1M-a', '1M-b', '1P-a', '1P-b']), fill: 0.55, label: 'a homologous pair' },
+    whole: { box: () => cellsBox(Math.round(S.target)), solid: false, label: 'the whole cell' }
+  });
+  env.camera = {
+    current: view => { const k = Math.round(S.target); return view === 'pair' && S.mode === 'meiosis' && k === 2 ? 'pair1' : `${S.mode}:${k}`; },
+    target: key => { if (T[key]) return T[key]; const m = /^(meiosis|mitosis):(\d)$/.exec(key); return m ? stageSpec(+m[2]) : null; },
+    specimen: () => `${S.mode}:${Math.round(S.target)}`,
+    presets: [
+      { id: 'chr', label: 'Complete chromosome (before copying)', target: 'chr', options: { mode: 'meiosis', jump: 0, alleles: false } },
+      { id: 'rep', label: 'Replicated chromosome', target: 'rep', options: { mode: 'meiosis', jump: 1, alleles: false } },
+      { id: 'sis', label: 'Sister chromatids (the two copies)', target: 'rep', options: { mode: 'meiosis', jump: 1, alleles: false }, fill: 0.85 },
+      { id: 'pair', label: 'Homologous pair', target: 'pair', options: { mode: 'meiosis', jump: 2, alleles: false } },
+      { id: 'alleles', label: 'Allele locations on a pair', target: 'pair', options: { mode: 'meiosis', jump: 2, alleles: true } },
+      { id: 'four', label: 'All four gametes', target: 'whole', options: { mode: 'meiosis', jump: 8 } }
+    ]
+  };
   return env;
 }

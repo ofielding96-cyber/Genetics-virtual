@@ -18,6 +18,17 @@ This document records the modelling decisions behind each environment. The aim i
   - the readouts state this without the word "codon" (except on Advanced Exploration);
   - the folded shape is schematic, and the scene says it does not predict folding.
 
+## V1.2: camera direction
+
+The camera now directs attention to the biology; the models are unchanged. The design, modes and reusable contract are in [CAMERA_ARCHITECTURE.md](CAMERA_ARCHITECTURE.md). The camera audit is in [CAMERA_AUDIT.md](CAMERA_AUDIT.md).
+
+The scientific points of the camera direction:
+
+- **Scale.** The genome journey frames one station at a time. Each move between magnifications shows the scale-change banner (for example *Whole organism → Cell, zoom in*). The "whole hierarchy" preset is labelled *not to scale*. The camera never implies that the stations are side by side at their real relative sizes.
+- **Chromosome identity is kept.** Meiosis framing follows the cell layout of each stage. Every chromatid keeps its own object, colour and alleles, and the close-up presets name a specific pair (pair 1).
+- **Translation stays readable.** The ribosome is drawn see-through (a cutaway), so the current triplet, the carrier and the new bond are visible; a preset draws it solid. Amino acids stay visible throughout.
+- **GCSE and Advanced Exploration detail stay separate.** Advanced presets (hydrogen bonds, atoms of a nucleotide, grooves) are offered only on the Advanced Exploration pathway.
+
 ## One model, many views
 
 Everything that involves a sequence, a chromosome, a cross or a population is computed in **`js/sim/genetics.js`**. That file contains pure functions with no DOM and no Three.js. The 3D scenes, activities, simulators, investigations and answer keys all call the same functions, so an animation can never disagree with the numbers beside it or with the marked answer. The core is unit-tested in `tests/genetics.test.mjs` (17 tests).

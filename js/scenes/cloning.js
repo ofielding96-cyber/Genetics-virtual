@@ -84,7 +84,7 @@ export function buildCloning({ quality = 'high' } = {}) {
     setLabelText(accLab, `${k + 1}/5 · ${ACC_STEPS[k]}`);
   }
   apply();
-  return {
+  const env = {
     group, fog, background: 0x041011, minDistance: 2, maxDistance: 70, near: 0.05, far: 300,
     legend: [{ label: 'Egg / embryo cells', color: GPAL.egg }, { label: 'Egg nucleus (removed)', color: 0xc86a8a }, { label: 'Body-cell nucleus (from the animal cloned)', color: 0x4f8fe0 }],
     legendNote: 'Not to scale. All four methods produce offspring genetically identical to one parent (clones).',
@@ -95,4 +95,20 @@ export function buildCloning({ quality = 'high' } = {}) {
     getState() { return { acc: S.acc, step: ACC_STEPS[S.acc], cloneIdenticalTo: 'body-cell donor' }; },
     dispose() { }
   };
+  /* camera direction: one bay per method; adult cell cloning frames each step (egg and nucleus → body-cell nucleus
+     inserted → electric shock → embryo → embryo in the host mother) */
+  const box = (...os) => () => { s3.updateMatrixWorld(true); const b = new THREE.Box3(); os.forEach(o => { if (o.visible) b.expandByObject(o); }); return b.expandByScalar(0.45); };
+  const ACC = [box(egg, eggNuc, needle), box(egg, bodyCell, needle, bNuc), box(egg, spark), box(embryo), box(embryo, host)];
+  const T = { cuttings: { objs: () => [s0], label: 'cuttings' }, tissue: { objs: () => [s1], label: 'tissue culture', solid: false }, embryo: { objs: () => [s2], label: 'embryo transplants' },
+    adult: { objs: () => [s3], label: 'adult cell cloning', solid: false }, all: { objs: () => [s0, s1, s2, s3], label: 'all four methods', fill: 0.92 } };
+  ACC.forEach((b, i) => { T['acc' + i] = { box: b, label: ACC_STEPS[i], fill: 0.62, solid: false }; });
+  env.camera = {
+    views: { cuttings: 'cuttings', tissue: 'tissue', embryo: 'embryo' },
+    current: view => (view === 'adult' ? 'acc' + S.acc : null),
+    target: k => T[k] || null,
+    specimen: view => (view === 'adult' ? 'adult' : T[view] ? view : 'all'),
+    presets: [{ id: 'all', label: 'All four methods (overview)', target: 'all' }, { id: 'cuttings', label: 'Cuttings', target: 'cuttings' }, { id: 'tissue', label: 'Tissue culture', target: 'tissue' }, { id: 'embryo', label: 'Embryo transplants', target: 'embryo' },
+      ...ACC_STEPS.map((t, i) => ({ id: 'acc' + i, label: `Adult cell cloning ${i + 1}: ${['egg cell and its nucleus', 'body-cell nucleus inserted', 'electric shock', 'embryo', 'embryo in the host mother'][i]}`, target: 'acc' + i, options: { acc: i } }))]
+  };
+  return env;
 }

@@ -213,6 +213,35 @@ export function buildDNAScene({ quality = 'high' } = {}) {
     base: () => pc.base.clone()
   };
   // anchors are persistent Vector3s (the app keeps references) refreshed every frame as the helix spins
+  /* camera direction: the helix is a ~2 nm cylinder; framing boxes are taken along its axis (it spins, its bounds do not) */
+  const hb = (y0, y1, x0 = -1.15, x1 = 1.15) => () => new THREE.Box3(V(x0, y0, -1.15), V(x1, y1, 1.15));
+  const T = {
+    whole: { box: hb(yBot - 0.4, yTop + 0.4), label: 'the whole DNA molecule' },
+    turns: { box: hb(0.6 - 3.6, 0.6 + 3.6), label: 'two turns of the double helix' },
+    backbone: { box: hb(-4.2, 1.8), label: 'the sugar–phosphate backbone' },
+    pairs: { box: hb(-3.9, -0.9), label: 'base pairs', fill: 0.78 },
+    top: { box: hb(yBot, yTop), label: 'the helix seen end-on', dir: [0.001, 1, 0.001] },
+    gene: { box: () => new THREE.Box3(V(-2.0, gA - 0.2, -1.15), V(1.15, gB + 0.2, 1.15)), label: 'the gene section' },
+    hbonds: { box: hb(-2.6, -0.6), label: 'hydrogen bonds between base pairs', fill: 0.8 },
+    nucleotide: { box: () => new THREE.Box3(V(NX - 3.0, NY - 1.6, -0.9), V(NX + 3.0, NY + 2.9, 0.9)), label: 'one nucleotide', fill: 0.78 },
+    grooves: { box: hb(0.4, 4.4), label: 'the major and minor grooves', dir: [0.75, 0.05, 0.66] }
+  };
+  env.camera = {
+    views: { overview: 'whole', helix: 'turns', pairs: 'pairs', top: 'top', gene: 'gene', nucleotide: 'nucleotide', grooves: 'grooves' },
+    target: k => T[k] || null,
+    specimen: view => (view === 'nucleotide' ? 'nucleotide' : 'whole'),
+    presets: [
+      { id: 'helix', label: 'Complete double helix', target: 'whole', options: { part: 'all', hbonds: false } },
+      { id: 'backbone', label: 'Sugar–phosphate backbone', target: 'backbone', options: { part: 'backbone', hbonds: false } },
+      { id: 'pairs', label: 'Base pairs', target: 'pairs', options: { part: 'bases', hbonds: false } },
+      { id: 'gene', label: 'Gene region', target: 'gene', options: { part: 'all', gene: true } },
+      { id: 'nucleotide', label: 'One nucleotide', target: 'nucleotide', options: { nucleotideView: 'schematic', part: 'all' } },
+      { id: 'top', label: 'End-on view', target: 'top', options: { part: 'all' } },
+      { id: 'hbonds', label: 'Hydrogen bonds (Advanced Exploration)', tier: 'adv', target: 'hbonds', options: { part: 'all', hbonds: true } },
+      { id: 'detailed', label: 'Atoms of a nucleotide (Advanced Exploration)', tier: 'adv', target: 'nucleotide', options: { nucleotideView: 'detailed', part: 'all' } },
+      { id: 'grooves', label: 'Major and minor grooves (Advanced Exploration)', tier: 'adv', target: 'grooves', options: { part: 'all' } }
+    ]
+  };
   const refresh = () => { group.updateMatrixWorld(true); for (const [k, f] of Object.entries(liveAnchors)) (env.anchors[k] ||= V()).copy(f()); };
   refresh();
   const upd = env.update; env.update = dt => { upd(dt); refresh(); };

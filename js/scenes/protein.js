@@ -45,7 +45,7 @@ export function buildProtein({ quality = 'high' } = {}) {
   lightRig(group, { sky: 0xeafff9, ground: 0x10282a, keyPos: [6, 12, 14] });
   const fog = new THREE.FogExp2(0x031012, 0.01);
   const tr = translate(MODEL_GENE); const rna = codingToRNA(MODEL_GENE); const cods = triplets(rna); const nAA = tr.aa.length; // 13 amino acids + stop
-  const S = { step: 0, target: 0, codon: 0, playing: false, T: 0, labels: true, tier: 'higher' };
+  const S = { step: 0, target: 0, codon: 0, playing: false, T: 0, labels: true, tier: 'higher', cutaway: true };
   const lab = (t, p, o) => { const l = labelSprite(t, o); l.position.copy(p); group.add(l); return l; };
 
   // ── nucleus (cut-away) with the DNA lying horizontally
@@ -79,6 +79,8 @@ export function buildProtein({ quality = 'high' } = {}) {
   // ── ribosome (two subunits), carrier molecules, amino-acid chain
   const ribo = new THREE.Group(); group.add(ribo);
   const rMat = bioMat({ color: GPAL.ribosome, roughness: 0.6, mottle: 0.3 });
+  // cutaway (camera direction): the ribosome is drawn see-through so the triplet, carrier and new bond stay visible
+  const applyCutaway = () => { rMat.transparent = S.cutaway; rMat.opacity = S.cutaway ? 0.42 : 1; rMat.depthWrite = !S.cutaway; rMat.needsUpdate = true; };
   const big = new THREE.Mesh(blobGeo(0.9, { seg: 28, amp: 0.08, sx: 1.3, sy: 0.8 }), rMat); big.position.y = 0.75; const small = new THREE.Mesh(blobGeo(0.6, { seg: 24, amp: 0.08, sx: 1.3, sy: 0.6 }), rMat); small.position.y = -0.45;
   [big, small].forEach(m => { m.userData.pick = 'ribosome: joins amino acids in the order set by the template'; ribo.add(m); });
   const carrierGeo = (() => { const g = new THREE.CylinderGeometry(0.12, 0.16, 0.9, 8); g.translate(0, 0.45, 0); return g; })();
@@ -178,7 +180,7 @@ export function buildProtein({ quality = 'high' } = {}) {
     setLabelText(readout, s < 3 ? `Model gene: ${MODEL_GENE.length} bases = ${cods.length} triplets: ${nAA} code for amino acids, the last marks the end`
       : made >= nAA ? `Chain complete: ${nAA} amino acids. The last triplet codes for no amino acid: it ends the chain${adv() ? ' (stop codon UAA)' : ''}.` : `Amino acids joined: ${made} of ${nAA}`);
   }
-  apply();
+  apply(); applyCutaway();
   const env = {
     group, fog, background: 0x031012, minDistance: 2, maxDistance: 50, near: 0.05, far: 300,
     legend: [{ label: 'Copy of the gene (template)', color: GPAL.U }, { label: 'Ribosome', color: GPAL.ribosome }, { label: 'Carrier molecule (tRNA: beyond GCSE)', color: GPAL.carrier }, { label: 'Amino acids (bead colour = type; names shown)', color: 0xd9b45a }, { label: 'Enzyme (folded protein)', color: GPAL.enzyme }],
@@ -207,6 +209,7 @@ export function buildProtein({ quality = 'high' } = {}) {
       else if (k === 'codon') { S.step = S.target = 3; S.codon = clamp(+v, 0, nAA + 1); }
       else if (k === 'playing') { S.playing = !!v; if (S.playing && S.step >= 5) { S.step = S.target = 0; S.codon = 0; } if (S.playing && S.target < 3) S.target = 3; }
       else if (k === 'labels') S.labels = !!v;
+      else if (k === 'cutaway') { S.cutaway = !!v; applyCutaway(); }
       else if (k === 'reduced') S.reduced = !!v;
       apply();
     },
@@ -215,6 +218,47 @@ export function buildProtein({ quality = 'high' } = {}) {
       return { pStage: stageOf(S.step), stageId: PROTEIN_STAGES[stageOf(S.step)].id, stageCount: 4, step: Math.round(S.step), stepId: PROTEIN_STEPS[clamp(Math.round(S.step), 0, 5)].id, gene: MODEL_GENE, template: rna, codons: cods, protein: tr.aa.map(aa3), aminoAcidsJoined: made, complete: made >= nAA, stopCodon: cods[cods.length - 1] };
     },
     dispose() { }
+  };
+  /* camera direction: the camera follows the process — the gene's triplet in the nucleus → the copy being made and
+     leaving through the pore → translation in the cytoplasm (a window of the template that moves on every four
+     triplets: stable targets, restrained movement; the nucleus is out of frame) → the complete chain → folding. */
+  const B = (x0, y0, z0, x1, y1, z1) => new THREE.Box3(V(x0, y0, z0), V(x1, y1, z1));
+  const objBox = (...os) => { const b = new THREE.Box3(); os.flat().forEach(o => { if (o && o.visible !== false) b.expandByObject(o); }); return b; };
+  const madeNow = () => (S.step < 3 ? 0 : S.step >= 4 ? nAA : Math.min(nAA, Math.floor(S.codon)));
+  const kNow = () => (S.step < 3 ? 0 : S.step < 4 ? Math.min(nAA, Math.floor(S.codon)) : nAA);
+  const winBox = w => { const x = TMPL_OUT.x; return B(x + codonX(4 * w) - 2.4, TMPL_OUT.y - 0.9, -0.9, x + codonX(4 * w + 4) + 1.0, TMPL_OUT.y + 3.4, 1.2); };
+  const T = {
+    instructions: { box: () => { group.updateMatrixWorld(true); const p = tripBox.position; return B(p.x - 3.0, p.y - 2.1, -1, p.x + 3.0, p.y + 1.4, 1); }, label: 'one triplet of the gene' },
+    copying: { box: () => { const b = objBox(pore); if (tmpl.visible) b.union(objBox(tmpl)); if (S.step < 1.3) b.union(B(NX - 4, -1.2, -1, NX + 1, 2.2, 1)); return b; }, track: true, label: 'the copy of the gene leaving the nucleus' },
+    chain: { box: () => objBox(beads.filter(b => b.visible), ribo.visible ? ribo : null), track: true, label: 'the complete chain' },
+    folding: { box: () => { const b = objBox(envelope, substrate, beads); if (examples.visible) b.union(objBox(examples)); return b; }, track: true, solid: false, label: 'the folded protein and its job' },
+    enzyme: { box: () => objBox(envelope, substrate), label: 'the enzyme and its substrate', fill: 0.6 },
+    ribo: { box: () => objBox(ribo, carriers, curBox).union(B(ribo.position.x - 1.4, TMPL_OUT.y - 0.5, -0.4, ribo.position.x + 1.4, TMPL_OUT.y + 0.3, 0.4)), label: 'the ribosome', fill: 0.6 },
+    codon: { box: () => { const x = TMPL_OUT.x + codonX(kNow()); return B(x - 0.75, TMPL_OUT.y - 0.45, -0.3, x + 0.95, TMPL_OUT.y + 1.6, 1.0); }, label: 'a triplet and its carrier', fill: 0.78 },
+    bond: { box: () => { const m = madeNow(); return objBox(beads.slice(Math.max(0, m - 2), m + 1).filter(b => b.visible)).expandByScalar(0.35); }, label: 'the bond joining two amino acids', fill: 0.7 },
+    growing: { box: () => objBox(beads.filter(b => b.visible), ribo), track: true, label: 'the growing chain' }
+  };
+  for (let w = 0; w < 5; w++) T['build' + w] = { box: () => winBox(w), label: 'the ribosome reading the template', duration: 1.8 };
+  env.camera = {
+    current: view => {
+      const s = S.step;
+      if (s < 0.6) return 'instructions';
+      if (s < 2.6) return 'copying';
+      if (s < 4) return 'build' + Math.min(4, Math.floor(kNow() / 4));
+      if (s < 4.5) return 'chain';
+      return view === 'enzyme' ? 'enzyme' : 'folding';
+    },
+    target: k => T[k] || null,
+    specimen: () => (S.step >= 4.5 ? 'folding' : S.step >= 2.6 ? 'growing' : 'copying'),
+    presets: [
+      { id: 'ribo', label: 'Ribosome overview', target: 'ribo', options: { pStage: 2, playing: false, codon: 4, cutaway: true } },
+      { id: 'codon', label: 'Triplet and carrier close-up', target: 'codon', options: { pStage: 2, playing: false, codon: 5.3, cutaway: true } },
+      { id: 'bond', label: 'Amino acids joining (bond) close-up', target: 'bond', options: { pStage: 2, playing: false, codon: 6.5, cutaway: true } },
+      { id: 'growing', label: 'Growing chain', target: 'growing', options: { pStage: 2, playing: false, codon: 9.5, cutaway: true } },
+      { id: 'complete', label: 'Completed chain', target: 'chain', options: { jump: 4, playing: false } },
+      { id: 'fold', label: 'Folded protein (turn it to inspect)', target: 'enzyme', options: { pStage: 3 } },
+      { id: 'solid', label: 'Ribosome drawn solid', target: 'ribo', options: { cutaway: false } }
+    ]
   };
   return env;
 }

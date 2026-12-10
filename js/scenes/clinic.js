@@ -90,7 +90,7 @@ export function buildClinic({ quality = 'high' } = {}) {
     extra.visible = S.poly; setLabelText(polyLab, S.poly ? 'Dd or DD: polydactyly (6 digits)' : 'dd: five digits');
   }
   apply();
-  return {
+  const env = {
     group, fog, background: 0x041011, minDistance: 2, maxDistance: 80, near: 0.05, far: 300,
     legend: [{ label: 'Working CFTR channel protein', color: 0x4fbf9f }, { label: 'Faulty protein (CF)', color: 0x9a6a5a }, { label: 'Chloride ions', color: 0x8fe08f }, { label: 'X chromosome', color: 0xe7b16a }, { label: 'Y chromosome', color: 0x6fc6d8 }],
     legendNote: 'Simplified: in CF the faulty protein usually does not reach the membrane, so chloride ions (and water) are not moved out of cells and the mucus becomes thick. Stations are at different scales.',
@@ -108,4 +108,6 @@ export function buildClinic({ quality = 'high' } = {}) {
     getState() { return { cf: S.cf, cfPhenotype: phenotypeOf(S.cf, 'cf'), carrier: S.cf === 'Ff', poly: S.poly, sexRatio: sx.phenotypeRatio, pBoy: 0.5 }; },
     dispose() { }
   };
+  env.camera = { stations: [{ label: 'Overview', view: 'overview' }, { label: 'Cystic fibrosis', view: 'cf' }, { label: 'The faulty channel', view: 'channel' }, { label: 'Polydactyly', view: 'hand' }, { label: 'Embryo screening', view: 'screening' }, { label: 'Sex determination', view: 'sex' }] };
+  return env;
 }

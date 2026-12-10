@@ -21,6 +21,8 @@
  *    (one expanded hotspot at a time);
  *  - mode 'all' (Show all labels): every label allowed by the pathway, plus every hotspot title, collision-managed;
  *  - mode 'off': no scene labels; the selected hotspot is still named;
+ *  - camera-aware (camera direction update): ctx.focusBox (a Box3 from the camera director's current framing) hides
+ *    principal labels whose anchor lies outside the area being framed; the framing also replaces view.focus;
  *  - the principal specimen (view.focus: [x, y, z, radius] in world units) is kept clear: no label box may sit on its
  *    projected core; labels move outside it with leader lines, and leader lines may not cross one another.
  */
@@ -162,7 +164,10 @@ export class LabelManager {
     }
     const mode = this.ctx.mode;
     const wantHs = it => it.selected || it.hover || mode === 'all';
-    const order = all.filter(it => it.live && it.inView && !it.blank && !it.dup && !(it.kind === 'scene' && (it.occluded || !this.allowScene(it))) && !(it.kind === 'hotspot' && !wantHs(it))).sort((a, b) => score(b) - score(a));
+    // camera focus area (from the camera director's framing): in key mode, principal labels outside it are not shown
+    const fb = mode === 'key' ? this.ctx.focusBox : null;
+    const outFocus = it => !!fb && !it.obj.userData.labelData && !fb.containsPoint(it.world);
+    const order = all.filter(it => it.live && it.inView && !it.blank && !it.dup && !(it.kind === 'scene' && (it.occluded || !this.allowScene(it) || outFocus(it))) && !(it.kind === 'hotspot' && !wantHs(it))).sort((a, b) => score(b) - score(a));
     // the principal specimen: its projected core is an obstacle for every label box
     this.focusRect = null;
     if (this.focusV) {

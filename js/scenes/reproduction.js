@@ -147,5 +147,6 @@ export function buildReproduction({ quality = 'high' } = {}) {
     getState() { const k = clamp(Math.round(S.fert), 0, 2); return { fert: k, text: TEXT[k], eggN: 23, spermN: 23, zygote2n: 46, site: 'oviduct' }; },
     dispose() { }
   };
+  env.camera = { stations: [{ label: 'Overview', view: 'overview' }, { label: 'Fertilisation', view: 'fertilisation' }, { label: 'Runners', view: 'runners' }, { label: 'Tubers', view: 'tubers' }, { label: 'Yeast', view: 'yeast' }, { label: 'Bacteria', view: 'bacteria' }, { label: 'Both types', view: 'both' }] };
   return env;
 }

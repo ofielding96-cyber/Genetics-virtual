@@ -14,7 +14,7 @@ The app is a static site with **no build step, no backend and no external reques
 
 - Any static web server works, for example `npx http-server -p 8080 .` or `python3 -m http.server 8080`.
 - Opening `index.html` directly from the file system (`file://`) does **not** work, because browsers block ES modules there. Use a local server.
-- The ZIP made for distribution (`genetic-expedition-v1.1.zip`) contains the whole site. Unzip it and serve the folder.
+- The ZIP made for distribution (`genetic-expedition-v1.2.zip`) contains the whole site. Unzip it and serve the folder.
 
 ## URL parameters
 

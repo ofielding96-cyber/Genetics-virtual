@@ -37,6 +37,28 @@
       <div class="hud hud-tl"><div id="env-title" class="env-title"></div><div class="scale-menu"><button class="btn small scale-btn" id="btn-scale" aria-expanded="false" aria-controls="ladder" aria-haspopup="true"><span aria-hidden="true">🔍</span> <span class="tl">Scale</span> ▾</button><ol id="ladder" class="ladder" aria-label="Biological scale: choose a level to visit a stop at that scale" hidden></ol></div></div>
       <div class="hud hud-bl"><div id="scalebar" class="scalebar" aria-hidden="true"><span class="bar"></span><span class="lab"></span></div></div>
       <div class="hud hud-br"><button class="btn small" id="btn-labels" aria-pressed="true" title="Show or hide labels in the 3D view (L)"><span aria-hidden="true">🏷️</span> <span class="tl">Labels on</span></button><details id="legend" class="legend"><summary>Key</summary><ul></ul><p class="hint"></p></details></div>
+      <div class="hud hud-tr camtools" id="camtools" role="toolbar" aria-label="Camera" hidden>
+        <button class="cam-btn" id="cam-follow" aria-pressed="true" title="Auto follow: the camera frames each stage of the biology for you"><span aria-hidden="true">🎬</span><span class="tl">Auto follow</span></button>
+        <button class="cam-btn" id="cam-inspect" aria-pressed="false" title="Inspect: drag to turn the specimen, scroll or pinch to zoom, right-drag to pan; click a structure to centre on it"><span aria-hidden="true">🔍</span><span class="tl">Inspect</span></button>
+        <button class="cam-btn" id="cam-overview" title="Overview: the whole environment"><span aria-hidden="true">🗺️</span><span class="tl">Overview</span></button>
+        <button class="cam-btn" id="cam-focus" title="Focus: frame the current structure"><span aria-hidden="true">◎</span><span class="tl">Focus</span></button>
+        <button class="cam-btn" id="cam-reset" title="Reset view: back to this stop's view"><span aria-hidden="true">↺</span><span class="tl">Reset</span></button>
+        <button class="cam-btn" id="cam-full" title="Full specimen: the whole of the specimen in view"><span aria-hidden="true">⛶</span><span class="tl">Specimen</span></button>
+        <button class="cam-btn" id="cam-panel" aria-pressed="false" title="Hide or show the text panel to enlarge the 3D view"><span aria-hidden="true">⇔</span><span class="tl">Hide text</span></button>
+        <div class="cam-row2">
+          <select id="cam-preset" class="cam-sel" aria-label="Inspection views" title="Inspection views of this specimen" hidden></select>
+          <select id="cam-station" class="cam-sel" aria-label="Go to a point of interest" title="Go to a point of interest (no movement needed)" hidden></select>
+          <button class="cam-btn" id="cam-explore" aria-pressed="false" title="Explore: walk around with W A S D or the arrow keys, drag to look" hidden><span aria-hidden="true">🚶</span><span class="tl">Explore</span></button>
+          <button class="cam-btn" id="cam-home" title="Return to the start point" hidden><span aria-hidden="true">⌂</span><span class="tl">Return to start</span></button>
+          <span id="cam-selected" class="cam-selected" role="status" hidden></span>
+        </div>
+      </div>
+      <div class="hud hud-pad" id="cam-pad" role="group" aria-label="Movement buttons" hidden>
+        <button class="pad-btn up" data-move="f" aria-label="Move forward" title="Move forward (W or ↑)">▲</button>
+        <button class="pad-btn left" data-move="l" aria-label="Move left" title="Move left (A or ←)">◀</button>
+        <button class="pad-btn right" data-move="r" aria-label="Move right" title="Move right (D or →)">▶</button>
+        <button class="pad-btn down" data-move="b" aria-label="Move back" title="Move back (S or ↓)">▼</button>
+      </div>
       <div id="transition" class="transition" aria-hidden="true"><div class="tz"><span class="from"></span><span class="arr">→</span><span class="to"></span><span class="mag"></span></div></div>
       <div id="loading" class="loading" hidden role="status">Loading environment…</div>
       <div id="cinematic" class="cinematic" hidden><p class="cap" aria-live="polite"></p><button class="btn" id="skip-intro">Skip intro</button></div>

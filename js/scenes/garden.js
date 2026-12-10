@@ -167,5 +167,7 @@ export function buildGarden({ quality = 'high' } = {}) {
     },
     dispose() { }
   };
+  /* camera direction: an environment designed for free exploration (optional: every station is also one choice away) */
+  env.camera = { roam: { bounds: [-14, -6, 14, 16], y: 1.7, start: 'overview', speed: 4.5 }, stations: [{ label: 'The whole garden', view: 'overview' }, { label: 'The two parent plants', view: 'parents' }, { label: 'Parent plant 1', view: 'parent1' }, { label: 'Punnett square board', view: 'punnett' }, { label: 'Offspring bed', view: 'offspring' }] };
   return env;
 }
