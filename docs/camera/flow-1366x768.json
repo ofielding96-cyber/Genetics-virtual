@@ -1,0 +1,4451 @@
+{
+ "viewport": [
+  1366,
+  768
+ ],
+ "flags": [],
+ "fails": [],
+ "errors": [],
+ "rows": [
+  {
+   "name": "meiosis",
+   "stage": 0,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "meiosis:0",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 55,
+   "fh": 78,
+   "fill": 78,
+   "clipped": false,
+   "rect": [
+    171,
+    117,
+    621,
+    562
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 70,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 0,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "meiosis:0",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 55,
+   "fh": 78,
+   "fill": 78,
+   "clipped": false,
+   "rect": [
+    171,
+    117,
+    621,
+    562
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 70,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 0,
+   "phase": "end",
+   "mode": "follow",
+   "key": "meiosis:0",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 55,
+   "fh": 78,
+   "fill": 78,
+   "clipped": false,
+   "rect": [
+    171,
+    117,
+    621,
+    562
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 70,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 1,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "meiosis:1",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 55,
+   "fh": 78,
+   "fill": 78,
+   "clipped": false,
+   "rect": [
+    171,
+    117,
+    621,
+    562
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 70,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 1,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "meiosis:1",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 55,
+   "fh": 78,
+   "fill": 78,
+   "clipped": false,
+   "rect": [
+    171,
+    117,
+    621,
+    562
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 70,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 1,
+   "phase": "end",
+   "mode": "follow",
+   "key": "meiosis:1",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 55,
+   "fh": 78,
+   "fill": 78,
+   "clipped": false,
+   "rect": [
+    171,
+    117,
+    621,
+    562
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 70,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 2,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "meiosis:2",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 35,
+   "fh": 68,
+   "fill": 68,
+   "clipped": false,
+   "rect": [
+    266,
+    94,
+    550,
+    480
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 43,
+    "fh": 83,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 10,
+    "visibleShare": 100,
+    "fill": 83
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 2,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "meiosis:2",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 41,
+   "fh": 80,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    239,
+    110,
+    574,
+    565
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 43,
+    "fh": 83,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 10,
+    "visibleShare": 100,
+    "fill": 83
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 2,
+   "phase": "end",
+   "mode": "follow",
+   "key": "meiosis:2",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 41,
+   "fh": 80,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    239,
+    110,
+    574,
+    565
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 43,
+    "fh": 83,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 10,
+    "visibleShare": 100,
+    "fill": 83
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 3,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "meiosis:3",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 38,
+   "fh": 69,
+   "fill": 69,
+   "clipped": false,
+   "rect": [
+    260,
+    120,
+    569,
+    515
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 39,
+    "fh": 72,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 12,
+    "visibleShare": 100,
+    "fill": 72
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 3,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "meiosis:3",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 44,
+   "fh": 80,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    230,
+    109,
+    587,
+    565
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 39,
+    "fh": 72,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 12,
+    "visibleShare": 100,
+    "fill": 72
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 3,
+   "phase": "end",
+   "mode": "follow",
+   "key": "meiosis:3",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 19,
+   "fh": 81,
+   "fill": 81,
+   "clipped": false,
+   "rect": [
+    331,
+    109,
+    488,
+    569
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 22,
+    "fh": 91,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 8,
+    "visibleShare": 100,
+    "fill": 91
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 4,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "meiosis:4",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 74,
+   "fh": 85,
+   "fill": 85,
+   "clipped": false,
+   "rect": [
+    95,
+    124,
+    694,
+    607
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 86,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 2,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 4,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "meiosis:4",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 68,
+   "fh": 78,
+   "fill": 78,
+   "clipped": false,
+   "rect": [
+    120,
+    117,
+    672,
+    562
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 86,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 2,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 4,
+   "phase": "end",
+   "mode": "follow",
+   "key": "meiosis:4",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 79,
+   "fh": 74,
+   "fill": 79,
+   "clipped": false,
+   "rect": [
+    75,
+    129,
+    719,
+    550
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 81,
+    "fh": 75,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 81
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 5,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "meiosis:5",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 98,
+   "fh": 74,
+   "fill": 98,
+   "clipped": false,
+   "rect": [
+    1,
+    127,
+    793,
+    552
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 99,
+    "fh": 75,
+    "clipped": false,
+    "underHud": 8,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 5,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "meiosis:5",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 80,
+   "fh": 61,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    75,
+    165,
+    725,
+    514
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 99,
+    "fh": 75,
+    "clipped": false,
+    "underHud": 8,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 5,
+   "phase": "end",
+   "mode": "follow",
+   "key": "meiosis:5",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 80,
+   "fh": 61,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    75,
+    165,
+    725,
+    514
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 99,
+    "fh": 75,
+    "clipped": false,
+    "underHud": 8,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 6,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "meiosis:6",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 78,
+   "fh": 51,
+   "fill": 78,
+   "clipped": false,
+   "rect": [
+    87,
+    195,
+    718,
+    484
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 95,
+    "fh": 62,
+    "clipped": false,
+    "underHud": 6,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 95
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 6,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "meiosis:6",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 80,
+   "fh": 52,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    77,
+    191,
+    727,
+    488
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 95,
+    "fh": 62,
+    "clipped": false,
+    "underHud": 6,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 95
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 6,
+   "phase": "end",
+   "mode": "follow",
+   "key": "meiosis:6",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 80,
+   "fh": 52,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    77,
+    191,
+    727,
+    488
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 95,
+    "fh": 62,
+    "clipped": false,
+    "underHud": 6,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 95
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 7,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "meiosis:7",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 80,
+   "fh": 65,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    76,
+    154,
+    728,
+    524
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 95,
+    "fh": 77,
+    "clipped": false,
+    "underHud": 6,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 95
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 7,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "meiosis:7",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 80,
+   "fh": 65,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    77,
+    155,
+    727,
+    523
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 95,
+    "fh": 77,
+    "clipped": false,
+    "underHud": 6,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 95
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 7,
+   "phase": "end",
+   "mode": "follow",
+   "key": "meiosis:7",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 80,
+   "fh": 65,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    77,
+    155,
+    727,
+    523
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 95,
+    "fh": 77,
+    "clipped": false,
+    "underHud": 6,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 95
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 8,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "meiosis:8",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 72,
+   "fh": 77,
+   "fill": 77,
+   "clipped": false,
+   "rect": [
+    110,
+    119,
+    699,
+    558
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 86,
+    "fh": 91,
+    "clipped": false,
+    "underHud": 2,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 91
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 8,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "meiosis:8",
+   "labels": 5,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 75,
+   "fh": 79,
+   "fill": 79,
+   "clipped": false,
+   "rect": [
+    100,
+    112,
+    707,
+    564
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 86,
+    "fh": 91,
+    "clipped": false,
+    "underHud": 2,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 91
+   }
+  },
+  {
+   "name": "meiosis",
+   "stage": 8,
+   "phase": "end",
+   "mode": "follow",
+   "key": "meiosis:8",
+   "labels": 5,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 75,
+   "fh": 79,
+   "fill": 79,
+   "clipped": false,
+   "rect": [
+    100,
+    112,
+    707,
+    564
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 86,
+    "fh": 91,
+    "clipped": false,
+    "underHud": 2,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 91
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 0,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "mitosis:0",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 55,
+   "fh": 78,
+   "fill": 78,
+   "clipped": false,
+   "rect": [
+    171,
+    117,
+    621,
+    562
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 70,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 0,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "mitosis:0",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 55,
+   "fh": 78,
+   "fill": 78,
+   "clipped": false,
+   "rect": [
+    171,
+    117,
+    621,
+    562
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 70,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 0,
+   "phase": "end",
+   "mode": "follow",
+   "key": "mitosis:0",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 55,
+   "fh": 78,
+   "fill": 78,
+   "clipped": false,
+   "rect": [
+    171,
+    117,
+    621,
+    562
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 70,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 1,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "mitosis:1",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 55,
+   "fh": 78,
+   "fill": 78,
+   "clipped": false,
+   "rect": [
+    171,
+    117,
+    621,
+    562
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 70,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 1,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "mitosis:1",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 55,
+   "fh": 78,
+   "fill": 78,
+   "clipped": false,
+   "rect": [
+    171,
+    117,
+    621,
+    562
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 70,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 1,
+   "phase": "end",
+   "mode": "follow",
+   "key": "mitosis:1",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 55,
+   "fh": 78,
+   "fill": 78,
+   "clipped": false,
+   "rect": [
+    171,
+    117,
+    621,
+    562
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 70,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 2,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "mitosis:2",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 35,
+   "fh": 67,
+   "fill": 67,
+   "clipped": false,
+   "rect": [
+    266,
+    94,
+    549,
+    478
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 43,
+    "fh": 83,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 10,
+    "visibleShare": 100,
+    "fill": 83
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 2,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "mitosis:2",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 41,
+   "fh": 80,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    239,
+    110,
+    574,
+    565
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 43,
+    "fh": 83,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 10,
+    "visibleShare": 100,
+    "fill": 83
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 2,
+   "phase": "end",
+   "mode": "follow",
+   "key": "mitosis:2",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 14,
+   "fh": 80,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    355,
+    109,
+    467,
+    567
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 16,
+    "fh": 96,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 8,
+    "visibleShare": 100,
+    "fill": 96
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 3,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "mitosis:3",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 68,
+   "fh": 79,
+   "fill": 79,
+   "clipped": false,
+   "rect": [
+    117,
+    123,
+    674,
+    577
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 85,
+    "fh": 99,
+    "clipped": false,
+    "underHud": 1,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 3,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "mitosis:3",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 65,
+   "fh": 62,
+   "fill": 65,
+   "clipped": false,
+   "rect": [
+    134,
+    163,
+    666,
+    516
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 80,
+    "fh": 75,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 80
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 3,
+   "phase": "end",
+   "mode": "follow",
+   "key": "mitosis:3",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 80,
+   "fh": 75,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    73,
+    126,
+    720,
+    553
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 80,
+    "fh": 75,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 80
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 4,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "mitosis:4",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 99,
+   "fh": 75,
+   "fill": 99,
+   "clipped": true,
+   "rect": [
+    -4,
+    125,
+    798,
+    554
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 99,
+    "fh": 75,
+    "clipped": false,
+    "underHud": 8,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 4,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "mitosis:4",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 80,
+   "fh": 61,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    75,
+    165,
+    725,
+    514
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 99,
+    "fh": 75,
+    "clipped": false,
+    "underHud": 8,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "mitosis",
+   "stage": 4,
+   "phase": "end",
+   "mode": "follow",
+   "key": "mitosis:4",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 80,
+   "fh": 61,
+   "fill": 80,
+   "clipped": false,
+   "rect": [
+    75,
+    165,
+    725,
+    514
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 99,
+    "fh": 75,
+    "clipped": false,
+    "underHud": 8,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 99
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 0,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "instructions",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 62,
+   "fh": 41,
+   "fill": 62,
+   "clipped": true,
+   "rect": [
+    -599,
+    104,
+    -92,
+    336
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 32,
+    "fh": 23,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 39,
+    "visibleShare": 89,
+    "fill": 32
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 0,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "instructions",
+   "labels": 0,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 70,
+   "fh": 58,
+   "fill": 70,
+   "clipped": false,
+   "rect": [
+    63,
+    165,
+    635,
+    496
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 32,
+    "fh": 23,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 39,
+    "visibleShare": 89,
+    "fill": 32
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 0,
+   "phase": "end",
+   "mode": "follow",
+   "key": "instructions",
+   "labels": 0,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 72,
+   "fh": 59,
+   "fill": 72,
+   "clipped": false,
+   "rect": [
+    112,
+    170,
+    698,
+    508
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 32,
+    "fh": 23,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 39,
+    "visibleShare": 89,
+    "fill": 32
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 1,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "copying",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 108,
+   "fh": 57,
+   "fill": 108,
+   "clipped": true,
+   "rect": [
+    289,
+    220,
+    1166,
+    546
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 44,
+    "fh": 23,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 24,
+    "visibleShare": 100,
+    "fill": 44
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 1,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "copying",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 72,
+   "fh": 38,
+   "fill": 72,
+   "clipped": false,
+   "rect": [
+    116,
+    230,
+    701,
+    449
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 44,
+    "fh": 23,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 24,
+    "visibleShare": 100,
+    "fill": 44
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 1,
+   "phase": "end",
+   "mode": "follow",
+   "key": "copying",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 72,
+   "fh": 18,
+   "fill": 72,
+   "clipped": false,
+   "rect": [
+    140,
+    291,
+    728,
+    394
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 46,
+    "fh": 12,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 21,
+    "visibleShare": 100,
+    "fill": 46
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 2,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "build0",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 48,
+   "fh": 47,
+   "fill": 48,
+   "clipped": false,
+   "rect": [
+    57,
+    171,
+    445,
+    441
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 29,
+    "fh": 29,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 10,
+    "visibleShare": 100,
+    "fill": 29
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 2,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "build0",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 68,
+   "fh": 68,
+   "fill": 68,
+   "clipped": false,
+   "rect": [
+    106,
+    140,
+    657,
+    527
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 29,
+    "fh": 29,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 10,
+    "visibleShare": 100,
+    "fill": 29
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 2,
+   "phase": "end",
+   "mode": "follow",
+   "key": "build0",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 71,
+   "fh": 71,
+   "fill": 71,
+   "clipped": false,
+   "rect": [
+    115,
+    134,
+    694,
+    542
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 29,
+    "fh": 29,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 10,
+    "visibleShare": 100,
+    "fill": 29
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 3,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "build1",
+   "labels": 4,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 71,
+   "fh": 71,
+   "fill": 71,
+   "clipped": false,
+   "rect": [
+    368,
+    134,
+    947,
+    542
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 29,
+    "fh": 29,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 20,
+    "visibleShare": 100,
+    "fill": 29
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 3,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "build1",
+   "labels": 4,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 71,
+   "fh": 71,
+   "fill": 71,
+   "clipped": false,
+   "rect": [
+    147,
+    134,
+    726,
+    542
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 29,
+    "fh": 29,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 20,
+    "visibleShare": 100,
+    "fill": 29
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 3,
+   "phase": "end",
+   "mode": "follow",
+   "key": "build1",
+   "labels": 4,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 71,
+   "fh": 71,
+   "fill": 71,
+   "clipped": false,
+   "rect": [
+    115,
+    134,
+    694,
+    542
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 29,
+    "fh": 29,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 20,
+    "visibleShare": 100,
+    "fill": 29
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 4,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "build2",
+   "labels": 4,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 71,
+   "fh": 71,
+   "fill": 71,
+   "clipped": false,
+   "rect": [
+    368,
+    134,
+    947,
+    542
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 30,
+    "fh": 29,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 32,
+    "visibleShare": 100,
+    "fill": 30
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 4,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "build2",
+   "labels": 4,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 71,
+   "fh": 71,
+   "fill": 71,
+   "clipped": false,
+   "rect": [
+    159,
+    134,
+    739,
+    542
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 30,
+    "fh": 29,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 32,
+    "visibleShare": 100,
+    "fill": 30
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 4,
+   "phase": "end",
+   "mode": "follow",
+   "key": "build2",
+   "labels": 4,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 71,
+   "fh": 71,
+   "fill": 71,
+   "clipped": false,
+   "rect": [
+    115,
+    134,
+    694,
+    542
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 30,
+    "fh": 29,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 32,
+    "visibleShare": 100,
+    "fill": 30
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 5,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "build3",
+   "labels": 4,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 71,
+   "fh": 71,
+   "fill": 71,
+   "clipped": false,
+   "rect": [
+    368,
+    134,
+    947,
+    542
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 31,
+    "fh": 29,
+    "clipped": false,
+    "underHud": 28,
+    "offCentre": 44,
+    "visibleShare": 100,
+    "fill": 31
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 5,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "build3",
+   "labels": 4,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 71,
+   "fh": 71,
+   "fill": 71,
+   "clipped": false,
+   "rect": [
+    157,
+    134,
+    737,
+    542
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 31,
+    "fh": 29,
+    "clipped": false,
+    "underHud": 28,
+    "offCentre": 44,
+    "visibleShare": 100,
+    "fill": 31
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 5,
+   "phase": "end",
+   "mode": "follow",
+   "key": "build3",
+   "labels": 4,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 71,
+   "fh": 71,
+   "fill": 71,
+   "clipped": false,
+   "rect": [
+    115,
+    134,
+    694,
+    542
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 31,
+    "fh": 29,
+    "clipped": false,
+    "underHud": 28,
+    "offCentre": 44,
+    "visibleShare": 100,
+    "fill": 31
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 6,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "chain",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 63,
+   "fh": 93,
+   "fill": 93,
+   "clipped": true,
+   "rect": [
+    12,
+    -60,
+    523,
+    474
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 27,
+    "fh": 38,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 36,
+    "visibleShare": 100,
+    "fill": 38
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 6,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "chain",
+   "labels": 5,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 49,
+   "fh": 73,
+   "fill": 73,
+   "clipped": false,
+   "rect": [
+    202,
+    124,
+    602,
+    540
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 27,
+    "fh": 38,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 36,
+    "visibleShare": 100,
+    "fill": 38
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 6,
+   "phase": "end",
+   "mode": "follow",
+   "key": "chain",
+   "labels": 5,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 49,
+   "fh": 72,
+   "fill": 72,
+   "clipped": false,
+   "rect": [
+    210,
+    132,
+    605,
+    543
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 27,
+    "fh": 38,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 36,
+    "visibleShare": 100,
+    "fill": 38
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 7,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "folding",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 63,
+   "fh": 64,
+   "fill": 64,
+   "clipped": false,
+   "rect": [
+    447,
+    49,
+    961,
+    414
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 37,
+    "fh": 33,
+    "clipped": true,
+    "underHud": 48,
+    "offCentre": 55,
+    "visibleShare": 86,
+    "fill": 37
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 7,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "folding",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 71,
+   "fh": 71,
+   "fill": 71,
+   "clipped": false,
+   "rect": [
+    125,
+    133,
+    700,
+    537
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 37,
+    "fh": 33,
+    "clipped": true,
+    "underHud": 48,
+    "offCentre": 55,
+    "visibleShare": 86,
+    "fill": 37
+   }
+  },
+  {
+   "name": "protein",
+   "stage": 7,
+   "phase": "end",
+   "mode": "follow",
+   "key": "folding",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 71,
+   "fh": 71,
+   "fill": 71,
+   "clipped": false,
+   "rect": [
+    115,
+    136,
+    691,
+    541
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 37,
+    "fh": 33,
+    "clipped": true,
+    "underHud": 48,
+    "offCentre": 55,
+    "visibleShare": 86,
+    "fill": 37
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 0,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "gene",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 53,
+   "fh": 85,
+   "fill": 85,
+   "clipped": false,
+   "rect": [
+    184,
+    95,
+    615,
+    580
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 13,
+    "fh": 16,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 34,
+    "visibleShare": 100,
+    "fill": 16
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 0,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "gene",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 53,
+   "fh": 85,
+   "fill": 85,
+   "clipped": false,
+   "rect": [
+    184,
+    95,
+    615,
+    580
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 13,
+    "fh": 16,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 34,
+    "visibleShare": 100,
+    "fill": 16
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 0,
+   "phase": "end",
+   "mode": "follow",
+   "key": "gene",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 53,
+   "fh": 85,
+   "fill": 85,
+   "clipped": false,
+   "rect": [
+    184,
+    95,
+    615,
+    580
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 13,
+    "fh": 16,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 34,
+    "visibleShare": 100,
+    "fill": 16
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 1,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "cutGene",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 54,
+   "fh": 72,
+   "fill": 72,
+   "clipped": true,
+   "rect": [
+    711,
+    117,
+    1149,
+    527
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 11,
+    "fh": 15,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 20,
+    "visibleShare": 100,
+    "fill": 15
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 1,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "cutGene",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 57,
+   "fh": 85,
+   "fill": 85,
+   "clipped": false,
+   "rect": [
+    192,
+    92,
+    657,
+    580
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 11,
+    "fh": 15,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 20,
+    "visibleShare": 100,
+    "fill": 15
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 1,
+   "phase": "end",
+   "mode": "follow",
+   "key": "cutGene",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 58,
+   "fh": 86,
+   "fill": 86,
+   "clipped": false,
+   "rect": [
+    172,
+    91,
+    640,
+    582
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 11,
+    "fh": 15,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 20,
+    "visibleShare": 100,
+    "fill": 15
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 2,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "cutPlasmid",
+   "labels": 0,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 66,
+   "fh": 86,
+   "fill": 86,
+   "clipped": true,
+   "rect": [
+    758,
+    91,
+    1296,
+    582
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 10,
+    "fh": 15,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 6,
+    "visibleShare": 100,
+    "fill": 15
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 2,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "cutPlasmid",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 58,
+   "fh": 86,
+   "fill": 86,
+   "clipped": false,
+   "rect": [
+    206,
+    91,
+    674,
+    582
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 10,
+    "fh": 15,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 6,
+    "visibleShare": 100,
+    "fill": 15
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 2,
+   "phase": "end",
+   "mode": "follow",
+   "key": "cutPlasmid",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 58,
+   "fh": 86,
+   "fill": 86,
+   "clipped": false,
+   "rect": [
+    172,
+    91,
+    640,
+    582
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 10,
+    "fh": 15,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 6,
+    "visibleShare": 100,
+    "fill": 15
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 3,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "ligase",
+   "labels": 0,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 66,
+   "fh": 86,
+   "fill": 86,
+   "clipped": true,
+   "rect": [
+    757,
+    91,
+    1295,
+    582
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 10,
+    "fh": 15,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 8,
+    "visibleShare": 100,
+    "fill": 15
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 3,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "ligase",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 58,
+   "fh": 86,
+   "fill": 86,
+   "clipped": false,
+   "rect": [
+    189,
+    91,
+    657,
+    582
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 10,
+    "fh": 15,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 8,
+    "visibleShare": 100,
+    "fill": 15
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 3,
+   "phase": "end",
+   "mode": "follow",
+   "key": "ligase",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 58,
+   "fh": 86,
+   "fill": 86,
+   "clipped": false,
+   "rect": [
+    172,
+    91,
+    640,
+    582
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 10,
+    "fh": 15,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 8,
+    "visibleShare": 100,
+    "fill": 15
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 4,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "insert",
+   "labels": 0,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 66,
+   "fh": 86,
+   "fill": 86,
+   "clipped": true,
+   "rect": [
+    757,
+    91,
+    1295,
+    582
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 10,
+    "fh": 15,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 21,
+    "visibleShare": 100,
+    "fill": 15
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 4,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "insert",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 58,
+   "fh": 86,
+   "fill": 86,
+   "clipped": false,
+   "rect": [
+    194,
+    91,
+    662,
+    582
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 10,
+    "fh": 15,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 21,
+    "visibleShare": 100,
+    "fill": 15
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 4,
+   "phase": "end",
+   "mode": "follow",
+   "key": "insert",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 58,
+   "fh": 86,
+   "fill": 86,
+   "clipped": false,
+   "rect": [
+    172,
+    91,
+    640,
+    582
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 10,
+    "fh": 15,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 21,
+    "visibleShare": 100,
+    "fill": 15
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 5,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "fermenter",
+   "labels": 0,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 70,
+   "fh": 94,
+   "fill": 94,
+   "clipped": true,
+   "rect": [
+    752,
+    84,
+    1321,
+    622
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 11,
+    "fh": 16,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 35,
+    "visibleShare": 100,
+    "fill": 16
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 5,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "fermenter",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 54,
+   "fh": 86,
+   "fill": 86,
+   "clipped": false,
+   "rect": [
+    203,
+    92,
+    642,
+    583
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 11,
+    "fh": 16,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 35,
+    "visibleShare": 100,
+    "fill": 16
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 5,
+   "phase": "end",
+   "mode": "follow",
+   "key": "fermenter",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 54,
+   "fh": 86,
+   "fill": 86,
+   "clipped": false,
+   "rect": [
+    186,
+    92,
+    623,
+    582
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 11,
+    "fh": 16,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 35,
+    "visibleShare": 100,
+    "fill": 16
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 6,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "crop",
+   "labels": 0,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 61,
+   "fh": 84,
+   "fill": 84,
+   "clipped": true,
+   "rect": [
+    788,
+    98,
+    1285,
+    578
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 12,
+    "fh": 16,
+    "clipped": false,
+    "underHud": 52,
+    "offCentre": 50,
+    "visibleShare": 100,
+    "fill": 16
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 6,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "crop",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 54,
+   "fh": 86,
+   "fill": 86,
+   "clipped": false,
+   "rect": [
+    210,
+    91,
+    646,
+    582
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 12,
+    "fh": 16,
+    "clipped": false,
+    "underHud": 52,
+    "offCentre": 50,
+    "visibleShare": 100,
+    "fill": 16
+   }
+  },
+  {
+   "name": "ge",
+   "stage": 6,
+   "phase": "end",
+   "mode": "follow",
+   "key": "crop",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 54,
+   "fh": 86,
+   "fill": 86,
+   "clipped": false,
+   "rect": [
+    188,
+    91,
+    624,
+    582
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 12,
+    "fh": 16,
+    "clipped": false,
+    "underHud": 52,
+    "offCentre": 50,
+    "visibleShare": 100,
+    "fill": 16
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 0,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "acc0",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 59,
+   "fh": 65,
+   "fill": 65,
+   "clipped": false,
+   "rect": [
+    163,
+    150,
+    641,
+    524
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 48,
+    "fh": 53,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 18,
+    "visibleShare": 100,
+    "fill": 53
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 0,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "acc0",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 59,
+   "fh": 65,
+   "fill": 65,
+   "clipped": false,
+   "rect": [
+    163,
+    150,
+    641,
+    524
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 48,
+    "fh": 53,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 18,
+    "visibleShare": 100,
+    "fill": 53
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 0,
+   "phase": "end",
+   "mode": "follow",
+   "key": "acc0",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 59,
+   "fh": 65,
+   "fill": 65,
+   "clipped": false,
+   "rect": [
+    163,
+    150,
+    641,
+    524
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 48,
+    "fh": 53,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 18,
+    "visibleShare": 100,
+    "fill": 53
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 1,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "acc1",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 66,
+   "fh": 71,
+   "fill": 71,
+   "clipped": true,
+   "rect": [
+    -80,
+    113,
+    457,
+    521
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 53,
+    "fh": 58,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 4,
+    "visibleShare": 100,
+    "fill": 58
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 1,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "acc1",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 60,
+   "fh": 66,
+   "fill": 66,
+   "clipped": false,
+   "rect": [
+    152,
+    148,
+    639,
+    524
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 53,
+    "fh": 58,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 4,
+    "visibleShare": 100,
+    "fill": 58
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 1,
+   "phase": "end",
+   "mode": "follow",
+   "key": "acc1",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 60,
+   "fh": 66,
+   "fill": 66,
+   "clipped": false,
+   "rect": [
+    161,
+    150,
+    647,
+    524
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 53,
+    "fh": 58,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 4,
+    "visibleShare": 100,
+    "fill": 58
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 2,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "acc2",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 38,
+   "fh": 59,
+   "fill": 59,
+   "clipped": false,
+   "rect": [
+    389,
+    189,
+    699,
+    524
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 34,
+    "fh": 52,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 11,
+    "visibleShare": 100,
+    "fill": 52
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 2,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "acc2",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 42,
+   "fh": 65,
+   "fill": 65,
+   "clipped": false,
+   "rect": [
+    236,
+    151,
+    581,
+    524
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 34,
+    "fh": 52,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 11,
+    "visibleShare": 100,
+    "fill": 52
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 2,
+   "phase": "end",
+   "mode": "follow",
+   "key": "acc2",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 43,
+   "fh": 65,
+   "fill": 65,
+   "clipped": false,
+   "rect": [
+    230,
+    150,
+    576,
+    524
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 34,
+    "fh": 52,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 11,
+    "visibleShare": 100,
+    "fill": 52
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 3,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "acc3",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 31,
+   "fh": 56,
+   "fill": 56,
+   "clipped": false,
+   "rect": [
+    243,
+    188,
+    499,
+    509
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 25,
+    "fh": 45,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 45
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 3,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "acc3",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 36,
+   "fh": 65,
+   "fill": 65,
+   "clipped": false,
+   "rect": [
+    252,
+    153,
+    547,
+    523
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 25,
+    "fh": 45,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 45
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 3,
+   "phase": "end",
+   "mode": "follow",
+   "key": "acc3",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 37,
+   "fh": 65,
+   "fill": 65,
+   "clipped": false,
+   "rect": [
+    253,
+    150,
+    551,
+    524
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 25,
+    "fh": 45,
+    "clipped": false,
+    "underHud": 0,
+    "offCentre": 9,
+    "visibleShare": 100,
+    "fill": 45
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 4,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "acc4",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 49,
+   "fh": 88,
+   "fill": 88,
+   "clipped": true,
+   "rect": [
+    515,
+    337,
+    916,
+    840
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 35,
+    "fh": 61,
+    "clipped": false,
+    "underHud": 5,
+    "offCentre": 42,
+    "visibleShare": 100,
+    "fill": 61
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 4,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "acc4",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 36,
+   "fh": 66,
+   "fill": 66,
+   "clipped": false,
+   "rect": [
+    267,
+    153,
+    558,
+    531
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 35,
+    "fh": 61,
+    "clipped": false,
+    "underHud": 5,
+    "offCentre": 42,
+    "visibleShare": 100,
+    "fill": 61
+   }
+  },
+  {
+   "name": "cloning",
+   "stage": 4,
+   "phase": "end",
+   "mode": "follow",
+   "key": "acc4",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 36,
+   "fh": 66,
+   "fill": 66,
+   "clipped": false,
+   "rect": [
+    261,
+    149,
+    550,
+    525
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 35,
+    "fh": 61,
+    "clipped": false,
+    "underHud": 5,
+    "offCentre": 42,
+    "visibleShare": 100,
+    "fill": 61
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 0,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "body",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 16,
+   "fh": 72,
+   "fill": 72,
+   "clipped": false,
+   "rect": [
+    350,
+    132,
+    476,
+    543
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 23,
+    "fh": 110,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 12,
+    "visibleShare": 99,
+    "fill": 110
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 0,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "body",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 16,
+   "fh": 72,
+   "fill": 72,
+   "clipped": false,
+   "rect": [
+    350,
+    132,
+    476,
+    543
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 23,
+    "fh": 110,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 12,
+    "visibleShare": 99,
+    "fill": 110
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 0,
+   "phase": "end",
+   "mode": "follow",
+   "key": "body",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 16,
+   "fh": 72,
+   "fill": 72,
+   "clipped": false,
+   "rect": [
+    350,
+    132,
+    476,
+    543
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 23,
+    "fh": 110,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 12,
+    "visibleShare": 99,
+    "fill": 110
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 1,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "cell",
+   "labels": 0,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 76,
+   "fh": 77,
+   "fill": 77,
+   "clipped": true,
+   "rect": [
+    857,
+    92,
+    1475,
+    532
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 168,
+    "fh": 140,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 168,
+    "visibleShare": 0,
+    "fill": 168
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 1,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "cell",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 63,
+   "fh": 92,
+   "fill": 92,
+   "clipped": false,
+   "rect": [
+    169,
+    70,
+    683,
+    598
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 168,
+    "fh": 140,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 168,
+    "visibleShare": 0,
+    "fill": 168
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 1,
+   "phase": "end",
+   "mode": "follow",
+   "key": "cell",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 64,
+   "fh": 93,
+   "fill": 93,
+   "clipped": false,
+   "rect": [
+    122,
+    69,
+    639,
+    601
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 168,
+    "fh": 140,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 168,
+    "visibleShare": 0,
+    "fill": 168
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 2,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "nucleus",
+   "labels": 0,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 84,
+   "fh": 85,
+   "fill": 85,
+   "clipped": true,
+   "rect": [
+    877,
+    92,
+    1560,
+    578
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 241,
+    "fh": 128,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 307,
+    "visibleShare": 0,
+    "fill": 241
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 2,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "nucleus",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 59,
+   "fh": 86,
+   "fill": 86,
+   "clipped": false,
+   "rect": [
+    154,
+    90,
+    632,
+    581
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 241,
+    "fh": 128,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 307,
+    "visibleShare": 0,
+    "fill": 241
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 2,
+   "phase": "end",
+   "mode": "follow",
+   "key": "nucleus",
+   "labels": 3,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 59,
+   "fh": 86,
+   "fill": 86,
+   "clipped": false,
+   "rect": [
+    146,
+    90,
+    624,
+    581
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 241,
+    "fh": 128,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 307,
+    "visibleShare": 0,
+    "fill": 241
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 3,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "chromosome",
+   "labels": 0,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 7,
+   "fh": 38,
+   "fill": 38,
+   "clipped": true,
+   "rect": [
+    2207,
+    217,
+    2265,
+    432
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 21,
+    "fh": 54,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 654,
+    "visibleShare": 0,
+    "fill": 54
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 3,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "chromosome",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 6,
+   "fh": 62,
+   "fill": 62,
+   "clipped": false,
+   "rect": [
+    407,
+    162,
+    456,
+    514
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 21,
+    "fh": 54,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 654,
+    "visibleShare": 0,
+    "fill": 54
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 3,
+   "phase": "end",
+   "mode": "follow",
+   "key": "chromosome",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 6,
+   "fh": 62,
+   "fill": 62,
+   "clipped": false,
+   "rect": [
+    389,
+    161,
+    439,
+    514
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 21,
+    "fh": 54,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 654,
+    "visibleShare": 0,
+    "fill": 54
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 4,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "dna",
+   "labels": 0,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 48,
+   "fh": 160,
+   "fill": 160,
+   "clipped": true,
+   "rect": [
+    1090,
+    -135,
+    1477,
+    779
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 193,
+    "fh": 136,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 795,
+    "visibleShare": 0,
+    "fill": 193
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 4,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "dna",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 13,
+   "fh": 73,
+   "fill": 73,
+   "clipped": false,
+   "rect": [
+    370,
+    128,
+    479,
+    546
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 193,
+    "fh": 136,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 795,
+    "visibleShare": 0,
+    "fill": 193
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 4,
+   "phase": "end",
+   "mode": "follow",
+   "key": "dna",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 13,
+   "fh": 72,
+   "fill": 72,
+   "clipped": false,
+   "rect": [
+    357,
+    132,
+    466,
+    543
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 193,
+    "fh": 136,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 795,
+    "visibleShare": 0,
+    "fill": 193
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 5,
+   "phase": "begin",
+   "mode": "follow",
+   "key": "gene",
+   "labels": 2,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 25,
+   "fh": 34,
+   "fill": 34,
+   "clipped": false,
+   "rect": [
+    265,
+    250,
+    471,
+    443
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 232,
+    "fh": 64,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 784,
+    "visibleShare": 0,
+    "fill": 232
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 5,
+   "phase": "mid",
+   "mode": "follow",
+   "key": "gene",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 48,
+   "fh": 67,
+   "fill": 67,
+   "clipped": false,
+   "rect": [
+    204,
+    147,
+    592,
+    528
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 232,
+    "fh": 64,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 784,
+    "visibleShare": 0,
+    "fill": 232
+   }
+  },
+  {
+   "name": "journey",
+   "stage": 5,
+   "phase": "end",
+   "mode": "follow",
+   "key": "gene",
+   "labels": 1,
+   "view": [
+    966,
+    713
+   ],
+   "fw": 50,
+   "fh": 70,
+   "fill": 70,
+   "clipped": false,
+   "rect": [
+    199,
+    138,
+    603,
+    536
+   ],
+   "usable": [
+    8,
+    53,
+    821,
+    624
+   ],
+   "before": {
+    "fw": 232,
+    "fh": 64,
+    "clipped": true,
+    "underHud": 0,
+    "offCentre": 784,
+    "visibleShare": 0,
+    "fill": 232
+   }
+  }
+ ]
+}

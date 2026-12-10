@@ -112,6 +112,7 @@ export function buildProtein({ quality = 'high' } = {}) {
   exLab('structural protein (collagen): strong fibres', CC.clone().add(V(0, -0.5, 0)), 'collagen');
   exLab('A model: it shows that chains fold into specific shapes; it does not predict real folding', FC.clone().add(V(2.0, -4.0, 0)), 'fold-note');
   const status = lab('', V(-1, 5.4, 0), { kind: 'status' });
+  let placeStatus = null; // set once the camera targets exist
   const readout = lab('', V(3.5, -3.6, 0), { kind: 'small', data: true, free: true });
   lab('Nucleus', V(NX, 5.4, 0), { kind: 'title', key: 'nucleus-t' }); lab('Cytoplasm', V(4.5, 5.0, 0), { kind: 'title', key: 'cyto-t' });
   const adv = () => S.tier === 'advanced';
@@ -176,6 +177,7 @@ export function buildProtein({ quality = 'high' } = {}) {
     envelope.visible = fold > 0.6; envelope.material.opacity = 0.35 * smooth(0.6, 1, fold); substrate.visible = fold > 0.9; siteLab.visible = fold > 0.9;
     const g = stageOf(s);
     setLabelText(status, `Stage ${g + 1} of 4 · ${PROTEIN_STAGES[g].name}`);
+    placeStatus?.(); // the stage caption sits just above whatever the camera is framing
     readout.position.copy(fold > 0.5 ? FC.clone().add(V(0, -1.9, 0)) : V(3.5, -3.6, 0));
     setLabelText(readout, s < 3 ? `Model gene: ${MODEL_GENE.length} bases = ${cods.length} triplets: ${nAA} code for amino acids, the last marks the end`
       : made >= nAA ? `Chain complete: ${nAA} amino acids. The last triplet codes for no amino acid: it ends the chain${adv() ? ' (stop codon UAA)' : ''}.` : `Amino acids joined: ${made} of ${nAA}`);
@@ -239,6 +241,7 @@ export function buildProtein({ quality = 'high' } = {}) {
     growing: { box: () => objBox(beads.filter(b => b.visible), ribo), track: true, label: 'the growing chain' }
   };
   for (let w = 0; w < 5; w++) T['build' + w] = { box: () => winBox(w), label: 'the ribosome reading the template', duration: 1.8 };
+  placeStatus = () => { const t = T[env.camera?.current?.() ?? '']; const b = t?.box?.(); if (b && !b.isEmpty()) status.position.set((b.min.x + b.max.x) / 2, b.max.y + 0.55, 0); };
   env.camera = {
     current: view => {
       const s = S.step;

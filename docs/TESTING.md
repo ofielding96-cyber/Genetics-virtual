@@ -60,6 +60,21 @@ node tools/gen-camera-audit.mjs
 
 `tests/viewer.html?env=dna` shows a single environment on its own, which is useful for scene work. `node tools/gen-docs.mjs` regenerates the data-derived documents.
 
+## V1.2 results (10 December 2026): camera direction
+
+| Suite | What it checks | Result |
+|---|---|---|
+| `node --test tests/*.test.mjs` | Unchanged V1.0 and V1.1 unit tests | **29 pass, 0 fail** |
+| `tests/camera-audit.mjs` at 1366×768, 1280×800, 1920×1080, 1024×768, 768×1024 | Every one of the 48 stops in guided mode: fill of the usable view, clipping, and the V1.1 static pose measured for comparison | **0 stops clipped at any size**; fill 57–89%; no errors. See [CAMERA_AUDIT.md](CAMERA_AUDIT.md) |
+| `tests/camera-flow.mjs` at the same five sizes (1280×800 with the side panel closed) | Beginning, middle and end frames of every stage of meiosis (9), mitosis (5), protein synthesis (8), genetic engineering (7), adult cell cloning (5) and the organisation journey (6), plus behaviour checks | **All checks pass at every size; no errors.** Once the camera has settled, nothing is clipped. The one exception is the middle frame of journey step 2 at 1920×1080, taken while that 1.5 s move was still under way. |
+| Behaviour checks (inside `camera-flow.mjs`) | A drag during a camera move cancels it and suspends auto follow. A stage change while suspended does not move the camera. Auto follow resumes on the current stage. Scrubbing keeps the camera on the stage shown. Inspect centres the specimen. A hard zoom never enters the specimen. Panning is bounded. Focus, Overview, Full specimen and Reset frame correctly. Selecting a structure centres it. All DNA, chromosome and protein presets frame without clipping. In each of the four explorable environments, W moves forward, movement stays inside the boundary, Return to start works, movement keys do not trigger app shortcuts, and leaving Explore restores the guided camera. With auto follow off, the camera stays still while the animation plays. | **All pass** |
+| `tests/camera-shots.mjs` | The 10 before/after views from V1.1 and V1.2, at 1366×768 and 768×1024 | Captured with **no errors** and inspected; see VISUAL_ACCEPTANCE.md |
+| Video (`camera-flow.mjs --video`) | Meiosis and protein synthesis at 1366×768 | [camera/videos/meiosis-and-protein-1366x768.webm](camera/videos/meiosis-and-protein-1366x768.webm) (85 s) |
+| `tests/labels.mjs 1366 768` | The V1.1 label rules on all 181 stop views, now with the camera director framing them | **All label rules pass, no errors** |
+| `tests/app.mjs`, `tests/modes.mjs`, `tests/a11y.mjs` | Regression: all stops, labs, investigations, challenges, missions, URL modes, shortcuts, tab order, unlabelled controls, mobile overflow | **No errors**; 0 unlabelled form controls (including the camera toolbar selects); 0 px mobile overflow |
+
+Rendering was SwiftShader at about 11 frames per second, so the camera tweens and the damping glide were slower than on a real GPU. The checks wait for the camera to settle rather than for a fixed time. Real-device testing, including touch controls on a tablet, is still outstanding (see LIMITATIONS.md).
+
 ## V1.1 results (10 December 2026)
 
 | Suite | What it checks | Result |

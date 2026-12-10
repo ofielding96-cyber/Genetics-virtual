@@ -22,6 +22,7 @@ The scientific models and curriculum content are unchanged. This update changes 
   - **Protein synthesis:** the camera follows the triplet in the gene, then the copy leaving through the pore, then translation in the cytoplasm with the nucleus out of frame. During translation it frames a template window that moves on every four triplets. It then shows the complete chain and the folded protein. The ribosome is drawn see-through, with a preset to make it solid.
   - **Genetic engineering:** opens on step 1 at full size rather than a distant row of small stations; each step is framed from its station.
   - **Adult cell cloning:** each step frames the cells, nuclei, embryo or host mother involved.
+  - While chromosomes pair up and line up, the camera frames the chromosomes rather than the whole cell. Stage captions in meiosis, protein synthesis and cloning sit just above whatever is framed, so they stay in view.
   - Pausing, restarting, playback speed and scrubbing stay in step with the camera.
 - **Inspection presets.**
   - DNA (six GCSE): complete helix, backbone, base pairs, gene region, one nucleotide, end-on.

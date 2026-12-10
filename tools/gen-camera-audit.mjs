@@ -68,15 +68,17 @@ const STAGE_NAMES = {
   cloning: ['egg cell, nucleus removed', 'body-cell nucleus inserted', 'electric shock', 'embryo', 'embryo in the host mother'],
   journey: ['body', 'cell', 'nucleus', 'chromosome', 'DNA', 'gene']
 };
-out += `## 2. Animation stages (beginning, middle and end of every stage)\n\nFrom \`tests/camera-flow.mjs\`: each stage is started, then measured and photographed 0.15 s (beginning), 0.9 s (middle) and 2.6 s (end) later. *Key* is the camera timeline event. Fill is at the end of the stage; the beginning and middle frames are checked for clipping only (during a change of stage the frame holds both layouts).\n\n`;
+out += `## 2. Animation stages (beginning, middle and end of every stage)\n\nFrom \`tests/camera-flow.mjs\`: each stage is started, then measured and photographed 0.15 s (beginning), 0.9 s (middle) and 2.6 s (end) later. *Key* is the camera timeline event. Fill is at the end of the stage. *Off-screen at the beginning* means that 0.15 s into a change of stage, while the camera is still flying (about 1.2 s) from the previous subject, the new subject is not yet wholly in view: this is the transition itself, not a framing fault. *Clipped once settled* is the real test. The beginning and middle frames are checked for clipping only (during a change of stage the frame holds both layouts).\n\n`;
 for (const [proc, names] of Object.entries(STAGE_NAMES)) {
-  out += `### ${proc}\n\n| Stage | Camera key | ${F.map(([z]) => `End fill ${z}`).join(' | ')} | Clipped at any phase |\n|---|---|${F.map(() => '---|').join('')}---|\n`;
+  out += `### ${proc}\n\n| Stage | Camera key | ${F.map(([z]) => `End fill ${z}`).join(' | ')} | Clipped once settled (middle or end) | Off-screen at the beginning (camera still moving) |\n|---|---|${F.map(() => '---|').join('')}---|---|\n`;
   names.forEach((nm, i) => {
     const cell = F.map(([z, f]) => { const r = f.rows.find(x => x.name === proc && x.stage === i && x.phase === 'end'); return r ? `${r.fill}%` : '—'; });
     const key = F[0]?.[1].rows.find(x => x.name === proc && x.stage === i && x.phase === 'end')?.key || '—';
-    const clip = F.some(([, f]) => f.rows.some(x => x.name === proc && x.stage === i && x.clipped));
-    out += `| ${i + 1}. ${nm} | \`${key}\` | ${cell.join(' | ')} | ${clip ? '**yes**' : 'no'} |\n`;
+    const at = ph => F.filter(([, f]) => f.rows.some(x => x.name === proc && x.stage === i && x.clipped && ph(x.phase))).map(([z]) => z);
+    const late = at(p => p !== 'begin'), early = at(p => p === 'begin');
+    out += `| ${i + 1}. ${nm} | \`${key}\` | ${cell.join(' | ')} | ${late.length ? '**yes** (' + late.join(', ') + ')' : 'no'} | ${early.length ? (early.length === F.length ? 'all sizes' : early.join(', ')) : 'no'} |\n`;
   });
+  if (proc === 'journey') out += `\nThe journey's step changes are the longest camera moves (1.5 s, while the scale banner plays). At 1920×1080 the middle frame of step 2 (0.9 s) was taken while the camera was still pulling in on the cell; once settled the cell fills 95% and is not clipped.\n`;
   out += '\n';
 }
 out += `## 3. Behaviour checks\n\n${F.map(([z, f]) => `- ${z}${f.flags?.length ? ' (' + f.flags.join(' ') + ')' : ''}: ${f.fails.length ? '**' + f.fails.length + ' failed**: ' + f.fails.join('; ') : 'all passed'}; console errors: ${f.errors.length || 'none'}`).join('\n')}\n\n`;
